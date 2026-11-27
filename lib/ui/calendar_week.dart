@@ -15,12 +15,17 @@
 // You should have received a copy of the GNU General Public License
 // along with digitales_register.  If not, see <http://www.gnu.org/licenses/>.
 
+import 'package:dr/i18n.dart';
 import 'package:built_collection/built_collection.dart';
 import 'package:dr/app_state.dart';
 import 'package:dr/container/calendar_week_container.dart';
 import 'package:dr/data.dart';
+import 'package:dr/lesson_notes.dart';
 import 'package:dr/main.dart';
+import 'package:dr/planned_absences.dart';
 import 'package:dr/school_time.dart';
+import 'package:dr/stats.dart' show AbsenceMark;
+import 'package:dr/ui/planned_absences_page.dart' show plannedAbsenceColor;
 import 'package:dr/school_year.dart'
     show ExtraSchoolDay, calculateEaster, extraSchoolDay;
 import 'package:dr/ui/last_fetched_overlay.dart';
@@ -54,39 +59,62 @@ class CalendarWeek extends StatelessWidget {
             lastFetched: vm.days.first.lastFetched,
             noInternet: vm.noInternet,
             // Ticks every minute, so lessons grey out as they end (#21).
-            child: SchoolClock(
-              interval: const Duration(minutes: 1),
-              builder: (context, now) => Column(
-                children: <Widget>[
-                  Expanded(
-                    child: Row(
-                      children: vm.days
-                          .map(
-                            (d) => Expanded(
-                              child: CalendarDayWidget(
-                                calendarDay: d,
-                                now: now,
-                                lessonTimes: vm.lessonTimes.toList(),
-                                max: latestHour,
-                                subjectNicks: vm.subjectNicks,
-                                isSelected: vm.selection?.date == d.date,
-                                selectedHour: vm.selection?.date == d.date
-                                    ? vm.selection?.hour
-                                    : null,
-                                colorBackground: vm.colorBackground,
-                                subjectThemes: vm.subjectThemes,
-                              ),
-                            ),
-                          )
-                          .toList(),
-                    ),
-                  ),
-                ],
+            child: ValueListenableBuilder<List<PlannedAbsence>>(
+              valueListenable: PlannedAbsenceStore.current,
+              builder: (context, planned, _) => SchoolClock(
+                interval: const Duration(minutes: 1),
+                builder: (context, now) {
+                  final notes = decodeLessonNotes(vm.lessonNotes);
+                  return Column(
+                    children: <Widget>[
+                      Expanded(
+                        child: Row(
+                          children: vm.days
+                              .map(
+                                (d) => Expanded(
+                                  child: CalendarDayWidget(
+                                    calendarDay: d,
+                                    now: now,
+                                    lessonTimes: vm.lessonTimes.toList(),
+                                    max: latestHour,
+                                    subjectNicks: vm.subjectNicks,
+                                    isSelected: vm.selection?.date == d.date,
+                                    selectedHour: vm.selection?.date == d.date
+                                        ? vm.selection?.hour
+                                        : null,
+                                    colorBackground: vm.colorBackground,
+                                    subjectThemes: vm.subjectThemes,
+                                    absenceMarks: vm.absenceMarks.toMap(),
+                                    notes: notes,
+                                    planned: vm.showPlannedAbsences
+                                        ? planned
+                                            .where((p) => p.isOn(d.date))
+                                            .toList()
+                                        : const [],
+                                  ),
+                                ),
+                              )
+                              .toList(),
+                        ),
+                      ),
+                    ],
+                  );
+                },
               ),
             ),
           );
   }
 }
+
+/// The colour of a lesson's absence mark in the week (#30).
+Color? absenceMarkColor(AbsenceMark mark) => switch (mark) {
+      AbsenceMark.none => null,
+      // Announced in advance counts as justified (#30).
+      AbsenceMark.announced => Colors.green.shade600,
+      AbsenceMark.justified => Colors.green.shade600,
+      AbsenceMark.pending => Colors.orange.shade700,
+      AbsenceMark.notJustified => Colors.red.shade600,
+    };
 
 class _HoursChunk extends StatelessWidget {
   final BuiltMap<String, String> subjectNicks;
@@ -98,10 +126,16 @@ class _HoursChunk extends StatelessWidget {
   final BuiltMap<String, SubjectTheme> subjectThemes;
   final UtcDateTime now;
   final List<LessonTime> lessonTimes;
+  final Map<String, int> absenceMarks;
+  final List<LessonNote> notes;
+  final List<PlannedAbsence> planned;
 
   const _HoursChunk({
     required this.now,
     required this.lessonTimes,
+    required this.absenceMarks,
+    required this.notes,
+    required this.planned,
     required this.subjectNicks,
     required this.hours,
     required this.day,
@@ -147,6 +181,20 @@ class _HoursChunk extends StatelessWidget {
                       isSelected: selectedHour == hours[n ~/ 2].fromHour,
                       isOver: lessonIsOver(
                           day.date, hours[n ~/ 2], lessonTimes, now),
+                      absenceMark: AbsenceMark.values[absenceMarks[
+                              absenceKey(day.date, hours[n ~/ 2].fromHour)] ??
+                          0],
+                      planned: planned.any((p) =>
+                          p.fromHour <= hours[n ~/ 2].toHour &&
+                          p.toHour >= hours[n ~/ 2].fromHour),
+                      hasNote: notes.any((note) =>
+                          note.appliesTo(
+                            day: day.date,
+                            fromHour: hours[n ~/ 2].fromHour,
+                            toHour: hours[n ~/ 2].toHour,
+                            subject: hours[n ~/ 2].subject,
+                          ) &&
+                          !note.isDayNote(day.date)),
                       backgroundColor: colorBackground
                           ? Color(subjectThemes[hours[n ~/ 2].subject]!.color)
                               .withOpacity(0.25)
@@ -183,10 +231,20 @@ class CalendarDayWidget extends StatelessWidget {
   final UtcDateTime now;
   final List<LessonTime> lessonTimes;
 
+  /// See [CalendarWeekViewModel.absenceMarks].
+  final Map<String, int> absenceMarks;
+  final List<LessonNote> notes;
+
+  /// The planned absences of this day.
+  final List<PlannedAbsence> planned;
+
   const CalendarDayWidget({
     super.key,
     required this.now,
     this.lessonTimes = const [],
+    this.absenceMarks = const {},
+    this.notes = const [],
+    this.planned = const [],
     required this.max,
     required this.calendarDay,
     required this.subjectNicks,
@@ -212,25 +270,63 @@ class CalendarDayWidget extends StatelessWidget {
     }
     final extra = extraSchoolDay(calendarDay.date);
     final extraColor = Colors.orange.shade700;
-    return Column(
+    final isToday = calendarDay.date.year == now.year &&
+        calendarDay.date.month == now.month &&
+        calendarDay.date.day == now.day;
+    final accent = Theme.of(context).colorScheme.secondary;
+    final column = Column(
       children: <Widget>[
-        Text(
-          DateFormat("E", "de").format(calendarDay.date),
-          style: extra == null
-              ? null
-              : TextStyle(color: extraColor, fontWeight: FontWeight.bold),
-        ),
+        if (isToday)
+          // A filled pill for today's name and date, so the glow has a
+          // centre (#36).
+          Container(
+            margin: const EdgeInsets.only(top: 2, bottom: 1),
+            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 1),
+            decoration: BoxDecoration(
+              color: accent,
+              borderRadius: BorderRadius.circular(10),
+            ),
+            child: Text(
+              tr("{0} · Heute",
+                  [DateFormat("E", dateLocale).format(calendarDay.date)]),
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: TextStyle(
+                color: ThemeData.estimateBrightnessForColor(accent) ==
+                        Brightness.dark
+                    ? Colors.white
+                    : Colors.black,
+                fontWeight: FontWeight.bold,
+              ),
+            ),
+          )
+        else
+          Text(
+            DateFormat("E", dateLocale).format(calendarDay.date),
+            style: extra == null
+                ? null
+                : TextStyle(color: extraColor, fontWeight: FontWeight.bold),
+          ),
         if (extra == null)
           Text(
-            DateFormat("dd.MM", "de").format(calendarDay.date),
-            style: DefaultTextStyle.of(context).style.copyWith(fontSize: 12),
+            DateFormat("dd.MM", dateLocale).format(calendarDay.date),
+            style: DefaultTextStyle.of(context).style.copyWith(
+                  fontSize: 12,
+                  color: isToday ? accent : null,
+                  fontWeight: isToday ? FontWeight.bold : null,
+                ),
           )
         else
           // In the date's line, so the lessons stay level with the other
           // days: "28.11 · Schulsamstag · wie Fr".
           Tooltip(
-            message: "${extra.name}: ausnahmsweise Schule"
-                "${calendarDay.derivedFrom == null ? "" : "\n${calendarDay.derivedFrom} – noch nicht im Register eingetragen"}",
+            message: tr("{0}: ausnahmsweise Schule" "{1}", [
+              tr(extra.name),
+              calendarDay.derivedFrom == null
+                  ? ""
+                  : tr("\n{0} – noch nicht im Register eingetragen",
+                      [calendarDay.derivedFrom])
+            ]),
             child: Container(
               padding: const EdgeInsets.symmetric(horizontal: 6),
               decoration: BoxDecoration(
@@ -238,9 +334,12 @@ class CalendarDayWidget extends StatelessWidget {
                 borderRadius: BorderRadius.circular(8),
               ),
               child: Text(
-                "${DateFormat("dd.MM", "de").format(calendarDay.date)} · "
-                "${extra.name}"
-                "${calendarDay.derivedFrom == null ? "" : " · wie ${(ExtraSchoolDay.weekdayNames[extra.timetableOf] ?? "").substring(0, 2)}"}",
+                "${DateFormat("dd.MM", dateLocale).format(calendarDay.date)} · "
+                "${tr(extra.name)}"
+                "${calendarDay.derivedFrom == null ? "" : tr(" · wie {0}", [
+                        (ExtraSchoolDay.weekdayNames[extra.timetableOf] ?? "")
+                            .substring(0, 2)
+                      ])}",
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
                 style: DefaultTextStyle.of(context).style.copyWith(
@@ -263,6 +362,9 @@ class CalendarDayWidget extends StatelessWidget {
               child: _HoursChunk(
                 now: now,
                 lessonTimes: lessonTimes,
+                absenceMarks: absenceMarks,
+                notes: notes,
+                planned: planned,
                 hours: chunks[i],
                 subjectNicks: subjectNicks,
                 day: calendarDay,
@@ -298,7 +400,7 @@ class CalendarDayWidget extends StatelessWidget {
                 ),
                 Text(
                   // No lessons entered yet, but there is school.
-                  extra != null ? "Schule" : "Frei",
+                  extra != null ? tr("Schule") : tr("Frei"),
                   textAlign: TextAlign.center,
                   style: Theme.of(context)
                       .textTheme
@@ -309,7 +411,7 @@ class CalendarDayWidget extends StatelessWidget {
                   Padding(
                     padding: const EdgeInsets.all(4),
                     child: Text(
-                      "Stunden noch nicht eingetragen",
+                      tr("Stunden noch nicht eingetragen"),
                       textAlign: TextAlign.center,
                       style: Theme.of(context).textTheme.bodySmall,
                     ),
@@ -319,6 +421,9 @@ class CalendarDayWidget extends StatelessWidget {
           ),
       ],
     );
+    // Today is marked only in its heading (#36): the name and date in the
+    // accent colour, nothing around the lessons.
+    return column;
   }
 }
 
@@ -333,9 +438,21 @@ class HourWidget extends StatelessWidget {
   /// Over already: drawn faded, so "now" is easy to find (#21).
   final bool isOver;
 
+  /// What the register knows about being away in this lesson (#30).
+  final AbsenceMark absenceMark;
+
+  /// Planned for oneself as away (#30).
+  final bool planned;
+
+  /// A note belongs to this lesson (#29).
+  final bool hasNote;
+
   const HourWidget({
     super.key,
     this.isOver = false,
+    this.absenceMark = AbsenceMark.none,
+    this.planned = false,
+    this.hasNote = false,
     required this.hour,
     required this.subjectNicks,
     required this.day,
@@ -345,6 +462,19 @@ class HourWidget extends StatelessWidget {
   });
   @override
   Widget build(BuildContext context) {
+    // The register's own state wins over a plan for the same lesson.
+    final stripeColor = absenceMark != AbsenceMark.none
+        ? absenceMarkColor(absenceMark)
+        : planned
+            ? plannedAbsenceColor
+            : null;
+    final stripeLabel = switch (absenceMark) {
+      AbsenceMark.none => tr("Abwesenheit geplant"),
+      AbsenceMark.announced => tr("Abwesenheit gemeldet"),
+      AbsenceMark.justified => tr("Abwesend (entschuldigt)"),
+      AbsenceMark.pending => tr("Abwesend – noch nicht entschuldigt"),
+      AbsenceMark.notJustified => tr("Abwesend – nicht entschuldigt"),
+    };
     return Flexible(
       flex: hour.length,
       child: ClipRect(
@@ -365,58 +495,118 @@ class HourWidget extends StatelessWidget {
                   : null,
               color: isSelected ? selectedBackgroundColor : backgroundColor,
             ),
-            child: Opacity(
-              opacity: isOver ? 0.4 : 1,
-              child: Center(
-                // Shrinks rather than overflows when a single lesson has
-                // subject, teacher and room to show.
-                child: FittedBox(
-                  fit: BoxFit.scaleDown,
-                  child: Column(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      Text(
-                        subjectNicks[hour.subject.toLowerCase()] ??
-                            hour.subject,
-                        maxLines: 1,
-                        softWrap: false,
+            child: Stack(
+              children: [
+                // #30: away in this lesson – struck through like the sign at
+                // the end of a speed limit; grey when only planned.
+                if (stripeColor != null)
+                  Positioned.fill(
+                    child: Tooltip(
+                      message: stripeLabel,
+                      child: CustomPaint(
+                        painter: AbsenceStripes(stripeColor),
                       ),
-                      if (hour.teachers.isNotEmpty)
-                        const SizedBox(
-                          height: 5,
-                        ),
-                      for (final teacher in hour.teachers)
-                        Text(
-                          teacher.lastName,
-                          maxLines: 1,
-                          softWrap: false,
-                          style: DefaultTextStyle.of(context)
-                              .style
-                              .copyWith(fontSize: 11),
-                        ),
-                      if (hour.rooms.isNotEmpty)
-                        const SizedBox(
-                          height: 5,
-                        ),
-                      for (final room in hour.rooms)
-                        Text(
-                          room,
-                          maxLines: 1,
-                          softWrap: false,
-                          style: DefaultTextStyle.of(context)
-                              .style
-                              .copyWith(fontSize: 11),
-                        ),
-                    ],
+                    ),
                   ),
-                ),
-              ),
+                Positioned.fill(
+                    child: Opacity(
+                  opacity: isOver ? 0.4 : 1,
+                  child: Center(
+                    // Shrinks rather than overflows when a single lesson has
+                    // subject, teacher and room to show.
+                    child: FittedBox(
+                      fit: BoxFit.scaleDown,
+                      child: Column(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          Text(
+                            subjectNicks[hour.subject.toLowerCase()] ??
+                                hour.subject,
+                            maxLines: 1,
+                            softWrap: false,
+                          ),
+                          if (hour.teachers.isNotEmpty)
+                            const SizedBox(
+                              height: 5,
+                            ),
+                          for (final teacher in hour.teachers)
+                            Text(
+                              teacher.lastName,
+                              maxLines: 1,
+                              softWrap: false,
+                              style: DefaultTextStyle.of(context)
+                                  .style
+                                  .copyWith(fontSize: 11),
+                            ),
+                          if (hour.rooms.isNotEmpty)
+                            const SizedBox(
+                              height: 5,
+                            ),
+                          for (final room in hour.rooms)
+                            Text(
+                              room,
+                              maxLines: 1,
+                              softWrap: false,
+                              style: DefaultTextStyle.of(context)
+                                  .style
+                                  .copyWith(fontSize: 11),
+                            ),
+                        ],
+                      ),
+                    ),
+                  ),
+                )),
+                if (hasNote)
+                  Positioned(
+                    bottom: 2,
+                    left: hour.warning ? 7 : 3,
+                    child: Icon(
+                      Icons.sticky_note_2,
+                      size: 12,
+                      color: Theme.of(context).colorScheme.secondary,
+                    ),
+                  ),
+              ],
             ),
           ),
         ),
       ),
     );
   }
+}
+
+/// Parallel strokes from bottom left to top right, like the German sign at
+/// the end of all restrictions.
+class AbsenceStripes extends CustomPainter {
+  const AbsenceStripes(this.color);
+
+  final Color color;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final paint = Paint()
+      ..color = color.withValues(alpha: 0.85)
+      ..strokeWidth = 2
+      ..strokeCap = StrokeCap.round;
+    // Five strokes across the middle of the cell, whatever its shape.
+    final d = size.shortestSide;
+    final cx = size.width / 2, cy = size.height / 2;
+    const gap = 6.0;
+    for (var i = -2; i <= 2; i++) {
+      final o = i * gap;
+      canvas.drawLine(
+        Offset(cx - d / 2 + o, cy + d / 2 + o),
+        Offset(cx + d / 2 + o, cy - d / 2 + o),
+        paint,
+      );
+    }
+    // A faint wash, so the lesson reads as "away" at a glance.
+    canvas.drawRect(
+        Offset.zero & size, Paint()..color = color.withValues(alpha: 0.10));
+  }
+
+  @override
+  bool shouldRepaint(AbsenceStripes oldDelegate) => oldDelegate.color != color;
 }
 
 bool _dateIsNear(UtcDateTime date1, UtcDateTime date2) {

@@ -18,6 +18,7 @@
 /// The row of buttons under an attachment: open, save somewhere, copy.
 library;
 
+import 'package:dr/i18n.dart';
 import 'package:dr/file_actions.dart';
 import 'package:flutter/material.dart';
 
@@ -58,18 +59,20 @@ class AttachmentActions extends StatelessWidget {
         const SizedBox(width: 8),
         _ActionButton(
           icon: Icons.open_in_new,
-          tooltip: "Öffnen",
+          tooltip: tr("Öffnen"),
           onPressed: enabled ? onOpen : null,
         ),
         _ActionButton(
           icon: Icons.download,
-          tooltip: hasSaveAsDialog ? "Speichern unter …" : "Teilen / sichern",
+          tooltip: hasSaveAsDialog
+              ? tr("Speichern unter …")
+              : tr("Teilen / sichern"),
           onPressed: enabled ? onSaveAs : null,
         ),
         if (showCopy)
           _ActionButton(
             icon: Icons.copy,
-            tooltip: "In die Zwischenablage kopieren",
+            tooltip: tr("In die Zwischenablage kopieren"),
             onPressed: enabled ? onCopy : null,
           ),
       ],

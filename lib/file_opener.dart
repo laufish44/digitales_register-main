@@ -34,6 +34,7 @@
 /// go through the platform channel to build a `content://` URI).
 library;
 
+import 'package:dr/i18n.dart';
 import 'dart:developer';
 import 'dart:ffi';
 import 'dart:io';
@@ -66,8 +67,8 @@ Future<OpenFileResult> openFileWithDefaultApp(String path) async {
   log("opening file: $normalized");
 
   if (!File(normalized).existsSync()) {
-    return const OpenFileResult.failure(
-      "Die Datei wurde nicht gefunden. Bitte lade sie erneut herunter.",
+    return OpenFileResult.failure(
+      tr("Die Datei wurde nicht gefunden. Bitte lade sie erneut herunter."),
     );
   }
 
@@ -84,8 +85,8 @@ Future<OpenFileResult> openFileWithDefaultApp(String path) async {
     return OpenFileResult.failure(_describeOpenFileError(result.type));
   } catch (e) {
     log("failed to open $normalized", error: e);
-    return const OpenFileResult.failure(
-      "Die Datei konnte nicht geöffnet werden.",
+    return OpenFileResult.failure(
+      tr("Die Datei konnte nicht geöffnet werden."),
     );
   }
 }
@@ -93,14 +94,15 @@ Future<OpenFileResult> openFileWithDefaultApp(String path) async {
 String _describeOpenFileError(ResultType type) {
   switch (type) {
     case ResultType.fileNotFound:
-      return "Die Datei wurde nicht gefunden. Bitte lade sie erneut herunter.";
+      return tr(
+          "Die Datei wurde nicht gefunden. Bitte lade sie erneut herunter.");
     case ResultType.noAppToOpen:
-      return "Für diesen Dateityp ist keine App installiert.";
+      return tr("Für diesen Dateityp ist keine App installiert.");
     case ResultType.permissionDenied:
-      return "Der Zugriff auf die Datei wurde verweigert.";
+      return tr("Der Zugriff auf die Datei wurde verweigert.");
     case ResultType.error:
     case ResultType.done:
-      return "Die Datei konnte nicht geöffnet werden.";
+      return tr("Die Datei konnte nicht geöffnet werden.");
   }
 }
 
@@ -243,14 +245,16 @@ String _describeWindowsError(int code) {
   switch (code) {
     case _errorFileNotFound:
     case _errorPathNotFound:
-      return "Die Datei wurde nicht gefunden. Bitte lade sie erneut herunter.";
+      return tr(
+          "Die Datei wurde nicht gefunden. Bitte lade sie erneut herunter.");
     case _errorAccessDenied:
-      return "Der Zugriff auf die Datei wurde verweigert.";
+      return tr("Der Zugriff auf die Datei wurde verweigert.");
     case _seErrNoAssoc:
     case _seErrAssocIncomplete:
-      return "Für diesen Dateityp ist kein Programm installiert.";
+      return tr("Für diesen Dateityp ist kein Programm installiert.");
     default:
-      return "Die Datei konnte nicht geöffnet werden (Fehlercode $code).";
+      return tr(
+          "Die Datei konnte nicht geöffnet werden (Fehlercode {0}).", [code]);
   }
 }
 
@@ -262,8 +266,8 @@ Future<OpenFileResult> _openWithExplorer(String path) async {
     return const OpenFileResult.success();
   } catch (e) {
     log("failed to launch explorer.exe for $path", error: e);
-    return const OpenFileResult.failure(
-      "Die Datei konnte nicht geöffnet werden.",
+    return OpenFileResult.failure(
+      tr("Die Datei konnte nicht geöffnet werden."),
     );
   }
 }

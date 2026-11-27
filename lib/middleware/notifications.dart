@@ -31,7 +31,11 @@ final _notificationsMiddleware =
           _applyBackgroundServiceSetting)
       ..add(SettingsActionsNames.setEveningSummaryEnabled, _mirrorSettings)
       ..add(SettingsActionsNames.setEveningSummaryMinutes, _mirrorSettings)
-      ..add(SettingsActionsNames.subjectNicks, _mirrorSettings);
+      ..add(SettingsActionsNames.subjectNicks, _mirrorSettings)
+      ..add(SettingsActionsNames.setExtraEnabled, _mirrorSettings)
+      ..add(SettingsActionsNames.setExamReminderMinutes, _mirrorSettings)
+      ..add(SettingsActionsNames.setMensaReminderMinutes, _mirrorSettings)
+      ..add(SettingsActionsNames.setMensaReminderWeekdays, _mirrorSettings);
 
 Future<void> _mirrorSettings(
     MiddlewareApi<AppState, AppStateBuilder, AppActions> api,
@@ -73,6 +77,15 @@ void _restartEveningSummaryTimer(
         final dynamic data = await wrapper.send("api/calendar/student",
             args: {"startDate": DateFormat("yyyy-MM-dd").format(monday)});
         return data is Map ? Map<String, dynamic>.from(data) : null;
+      },
+    );
+    await DailyReminders.runIfDue(
+      now: DateTime.now(),
+      loadDashboard: () async {
+        final dynamic data = await wrapper.send(
+            "api/student/dashboard/dashboard",
+            args: {"viewFuture": true});
+        return data is List ? data : null;
       },
     );
   }
@@ -219,7 +232,7 @@ Future<void> _applyBackgroundServiceSetting(
   final enabled = api.state.settingsState.backgroundServiceEnabled;
   final ok = await WindowsAutostart.setEnabled(enabled);
   if (!ok) {
-    showSnackBar("Der Autostart konnte nicht geändert werden");
+    showSnackBar(tr("Der Autostart konnte nicht geändert werden"));
     return;
   }
 
@@ -255,6 +268,13 @@ Future<void> _applySettingsToSharedStore(
   await NotificationStore.setEveningSummaryMinutes(
       settings.eveningSummaryMinutes);
   await NotificationStore.setSubjectNicks(settings.subjectNicks.toMap());
+  await NotificationStore.setDailyReminders(DailyReminders.settingsOf(
+    examEnabled: settings.hasExtra(extraExamReminders),
+    examMinutes: settings.examReminderMinutes,
+    mensaEnabled: settings.hasExtra(extraMensaReminder),
+    mensaMinutes: settings.mensaReminderMinutes,
+    mensaWeekdays: settings.mensaReminderWeekdays.toList(),
+  ));
 }
 
 void _restartPollTimer(

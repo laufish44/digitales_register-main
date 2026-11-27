@@ -15,11 +15,11 @@
 // You should have received a copy of the GNU General Public License
 // along with digitales_register.  If not, see <http://www.gnu.org/licenses/>.
 
+import 'package:dr/i18n.dart';
 import 'package:collapsible_sidebar/collapsible_sidebar.dart';
 import 'package:dr/main.dart';
 import 'package:dr/middleware/middleware.dart';
 import 'package:dr/school_year.dart';
-import 'package:dr/ui/mini_window.dart';
 import 'package:dr/utc_date_time.dart';
 import 'package:flutter/material.dart';
 
@@ -41,6 +41,7 @@ class Sidebar extends StatelessWidget {
     required this.showCertificate,
     required this.showMessages,
     required this.showStatistics,
+    required this.showMore,
     required this.showSettings,
     required this.logout,
     required this.otherAccounts,
@@ -67,6 +68,7 @@ class Sidebar extends StatelessWidget {
       showCertificate,
       showMessages,
       showStatistics,
+      showMore,
       showSettings,
       logout,
       addAccount;
@@ -102,8 +104,8 @@ class Sidebar extends StatelessWidget {
                       : index <= otherAccounts.length
                           ? otherAccounts[index - 1]
                           : passwordSavingEnabled
-                              ? "Account hinzufügen"
-                              : "Account wechseln",
+                              ? tr("Account hinzufügen")
+                              : tr("Account wechseln"),
                 ),
               ),
           ],
@@ -123,8 +125,8 @@ class Sidebar extends StatelessWidget {
         ),
       ),
       titleTooltip: username ?? "?",
-      toggleTooltipCollapsed: "Ausklappen",
-      toggleTooltipExpanded: "Einklappen",
+      toggleTooltipCollapsed: tr("Ausklappen"),
+      toggleTooltipExpanded: tr("Einklappen"),
       toggleTitle: const SizedBox(),
       backgroundColor: Theme.of(context).scaffoldBackgroundColor,
       avatar:
@@ -142,43 +144,41 @@ class Sidebar extends StatelessWidget {
           CollapsibleItem(
             isSelected: currentSelected == Pages.homework,
             icon: Icons.assignment,
-            text: "Hausaufgaben",
+            text: tr("Hausaufgaben"),
             onPressed: goHome,
           ),
         CollapsibleItem(
           onPressed: showGrades,
           isSelected: currentSelected == Pages.grades,
-          text: "Noten",
+          text: tr("Noten"),
           icon: Icons.grade,
         ),
         CollapsibleItem(
-            text: "Absenzen",
+            text: tr("Absenzen"),
             icon: Icons.hotel,
             isSelected: currentSelected == Pages.absences,
             onPressed: showAbsences),
         CollapsibleItem(
-          text: "Kalender",
+          text: tr("Kalender"),
           icon: Icons.calendar_today,
           isSelected: currentSelected == Pages.calendar,
           onPressed: showCalendar,
         ),
         CollapsibleItem(
-          text: "Zeugnis",
-          icon: Icons.list,
-          isSelected: currentSelected == Pages.certificate,
-          onPressed: showCertificate,
-        ),
-        CollapsibleItem(
-          text: "Mitteilungen",
+          text: tr("Mitteilungen"),
           icon: Icons.message,
           isSelected: currentSelected == Pages.messages,
           onPressed: showMessages,
         ),
+        // Zeugnis, Statistik and the optional pages live behind "Mehr …", so
+        // the sidebar stays short (#38).
         CollapsibleItem(
-          text: "Statistik",
-          icon: Icons.insights,
-          isSelected: currentSelected == Pages.statistics,
-          onPressed: showStatistics,
+          text: tr("Mehr …"),
+          icon: Icons.apps,
+          isSelected: currentSelected == Pages.more ||
+              currentSelected == Pages.certificate ||
+              currentSelected == Pages.statistics,
+          onPressed: showMore,
         ),
         // The countdowns sit with the navigation because CollapsibleSidebar
         // only lays out items; its `body` is below the fold and never visible
@@ -189,28 +189,21 @@ class Sidebar extends StatelessWidget {
             hasDivider:
                 countdown == holidayCountdown || holidayCountdown == null,
             text: "${countdown.label}: ${countdown.daysLabel}",
-            icon: countdown.label == "Schulende"
+            icon: countdown.label == tr("Schulende")
                 ? Icons.flag_outlined
                 : Icons.beach_access_outlined,
             onPressed: () => showCountdownDate?.call(countdown.date),
           ),
-        if (miniWindowSupported)
-          CollapsibleItem(
-            hasDivider: true,
-            text: "Mini-Fenster",
-            icon: Icons.picture_in_picture_alt_outlined,
-            onPressed: toggleMiniWindow,
-          ),
         CollapsibleItem(
           hasDivider: true,
-          text: "Einstellungen",
+          text: tr("Einstellungen"),
           icon: Icons.settings,
           isSelected: currentSelected == Pages.settings,
           onPressed: showSettings,
         ),
         CollapsibleItem(
           hasDivider: true,
-          text: "Abmelden",
+          text: tr("Abmelden"),
           icon: Icons.logout,
           onPressed: logout,
         ),

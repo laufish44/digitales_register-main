@@ -25,6 +25,7 @@
 library;
 
 import 'package:dr/app_state.dart';
+import 'package:dr/i18n.dart';
 
 /// A break shorter than this is drawn as a hairline, anything longer gets a
 /// visible gap. Five minutes between two lessons is "walk to the next room",
@@ -78,7 +79,7 @@ class LessonTimes {
 
   /// "3. Stunde (09:45–10:35)", or just "3. Stunde" without a known time.
   static String label(Iterable<LessonTime> times, int hour) =>
-      forHour(times, hour)?.fullLabel ?? "$hour. Stunde";
+      forHour(times, hour)?.fullLabel ?? tr("{0}. Stunde", [hour]);
 
   /// The break in minutes before each lesson, keyed by lesson number.
   ///

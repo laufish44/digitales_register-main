@@ -20,6 +20,7 @@
 /// stays usable underneath.
 library;
 
+import 'package:dr/i18n.dart';
 import 'package:dr/main.dart';
 import 'package:dr/remote_config.dart';
 import 'package:dr/ui/update_dialog.dart';
@@ -36,9 +37,9 @@ void showUpdateBanner(UpdateInfo info) {
   messenger.showMaterialBanner(
     MaterialBanner(
       leading: const Icon(Icons.system_update),
-      content: Text("Version ${info.version} ist da."),
+      content: Text(tr("Version {0} ist da.", [info.version])),
       actions: [
-        TextButton(onPressed: _hide, child: const Text("Später")),
+        TextButton(onPressed: _hide, child: Text(tr("Später"))),
         if (info.notes != null && info.notes!.trim().isNotEmpty)
           TextButton(
             onPressed: () {
@@ -46,7 +47,7 @@ void showUpdateBanner(UpdateInfo info) {
               final context = navigatorKey?.currentContext;
               if (context != null) showUpdateDialog(context, info);
             },
-            child: const Text("Neuigkeiten"),
+            child: Text(tr("Neuigkeiten")),
           ),
         if (info.build != null)
           FilledButton(
@@ -57,7 +58,7 @@ void showUpdateBanner(UpdateInfo info) {
                 showUpdateDialog(context, info, startRightAway: true);
               }
             },
-            child: const Text("Aktualisieren"),
+            child: Text(tr("Aktualisieren")),
           ),
       ],
     ),
@@ -96,9 +97,9 @@ void showRemoteNotices(List<RemoteNotice> notices) {
                     mode: LaunchMode.externalApplication);
                 close();
               },
-              child: const Text("Öffnen"),
+              child: Text(tr("Öffnen")),
             ),
-          TextButton(onPressed: close, child: const Text("OK")),
+          TextButton(onPressed: close, child: Text(tr("OK"))),
         ],
       ),
     );

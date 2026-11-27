@@ -168,7 +168,17 @@ private class Renderer(
     private val time: LocalTime,
     private val heightDp: Int,
 ) {
-    private val weekdays = arrayOf("Mo", "Di", "Mi", "Do", "Fr", "Sa", "So")
+    /** The texts in the app's language (#35): the app puts them into the
+     * snapshot, keyed by the German original. */
+    private val i18n: JSONObject? = snapshot?.optJSONObject("i18n")
+
+    private fun t(german: String, vararg args: Any?): String {
+        var text = i18n?.optString(german)?.takeIf { it.isNotEmpty() } ?: german
+        args.forEachIndexed { i, a -> text = text.replace("{$i}", a?.toString() ?: "") }
+        return text
+    }
+
+    private val weekdays = arrayOf("Mo", "Di", "Mi", "Do", "Fr", "Sa", "So").map { t(it) }
 
     private fun short(date: LocalDate) =
         "${weekdays[date.dayOfWeek.value - 1]} ${date.dayOfMonth}.${date.monthValue}."
@@ -190,9 +200,9 @@ private class Renderer(
     }
 
     private fun daysLabel(days: Long): Pair<String, String> = when {
-        days <= 0L -> "Heute" to ""
-        days == 1L -> "1" to "Tag"
-        else -> "$days" to "Tage"
+        days <= 0L -> t("Heute") to ""
+        days == 1L -> "1" to t("Tag")
+        else -> "$days" to t("Tage")
     }
 
     /** How many rows fit; a guess from the height Android reports. */
@@ -204,22 +214,22 @@ private class Renderer(
     fun build(kind: WidgetKind): RemoteViews {
         val snapshot = this.snapshot
         if (snapshot == null) {
-            return big("Digitales Register", "–", "App öffnen, um Daten zu laden")
+            return big("Digitales Register", "–", t("App öffnen, um Daten zu laden"))
         }
         if (!snapshot.optBoolean("loggedIn", true)) {
-            return big("Digitales Register", "–", "In der App anmelden")
+            return big("Digitales Register", "–", t("In der App anmelden"))
         }
         return when (kind) {
-            WidgetKind.TODAY -> day(snapshot, today, "Heute")
-            WidgetKind.TOMORROW -> day(snapshot, today.plusDays(1), "Morgen")
-            WidgetKind.UPCOMING -> upcoming(snapshot, "Demnächst", null)
-            WidgetKind.EXAMS -> upcoming(snapshot, "Prüfungen", "exam")
-            WidgetKind.HOMEWORK -> upcoming(snapshot, "Hausaufgaben", "homework")
-            WidgetKind.REMINDERS -> upcoming(snapshot, "Erinnerungen", "reminder")
+            WidgetKind.TODAY -> day(snapshot, today, t("Heute"))
+            WidgetKind.TOMORROW -> day(snapshot, today.plusDays(1), t("Morgen"))
+            WidgetKind.UPCOMING -> upcoming(snapshot, t("Demnächst"), null)
+            WidgetKind.EXAMS -> upcoming(snapshot, t("Prüfungen"), "exam")
+            WidgetKind.HOMEWORK -> upcoming(snapshot, t("Hausaufgaben"), "homework")
+            WidgetKind.REMINDERS -> upcoming(snapshot, t("Erinnerungen"), "reminder")
             WidgetKind.WEEK -> week(snapshot)
-            WidgetKind.TIMETABLE_TODAY -> timetable(snapshot, today, "Stundenplan heute")
+            WidgetKind.TIMETABLE_TODAY -> timetable(snapshot, today, t("Stundenplan heute"))
             WidgetKind.TIMETABLE_TOMORROW ->
-                timetable(snapshot, today.plusDays(1), "Stundenplan morgen")
+                timetable(snapshot, today.plusDays(1), t("Stundenplan morgen"))
             WidgetKind.NEXT_LESSON -> nextLesson(snapshot)
             WidgetKind.GRADES_SUBJECTS -> gradesBySubject(snapshot)
             WidgetKind.GRADES_RECENT -> recentGrades(snapshot)
@@ -242,9 +252,9 @@ private class Renderer(
         val badge: Pair<String, String> = if (date != null) {
             daysLabel(ChronoUnit.DAYS.between(today, date))
         } else when (kind) {
-            "exam" -> "!" to "Test"
-            "reminder" -> "•" to "Notiz"
-            else -> "HA" to ""
+            "exam" -> "!" to t("Test")
+            "reminder" -> "•" to t("Notiz")
+            else -> t("HA") to ""
         }
         val days = date?.let { ChronoUnit.DAYS.between(today, it) } ?: 0
         return Row(
@@ -279,13 +289,13 @@ private class Renderer(
         val extra = snapshot.optJSONArray("extraSchoolDays").objects()
             .firstOrNull { it.optString("d") == dayKey(date) }?.optString("t")
         return list(
-            if (extra != null) "$label · ${short(date)} · $extra" else "$label · ${short(date)}",
+            if (extra != null) "$label · ${short(date)} · ${t(extra)}" else "$label · ${short(date)}",
             null,
             rows,
             when {
-                extra != null -> "$extra – ausnahmsweise Schule"
-                weekend -> "Wochenende"
-                else -> "Nichts eingetragen"
+                extra != null -> t("{0} – ausnahmsweise Schule", t(extra))
+                weekend -> t("Wochenende")
+                else -> t("Nichts eingetragen")
             },
         )
     }
@@ -298,10 +308,10 @@ private class Renderer(
                 if (date.isBefore(today)) null else entryRow(entry, date)
             }
         val empty = when (onlyKind) {
-            "exam" -> "Keine Prüfung in Sicht"
-            "homework" -> "Keine offenen Hausaufgaben"
-            "reminder" -> "Keine Erinnerungen"
-            else -> "Nichts eingetragen"
+            "exam" -> t("Keine Prüfung in Sicht")
+            "homework" -> t("Keine offenen Hausaufgaben")
+            "reminder" -> t("Keine Erinnerungen")
+            else -> t("Nichts eingetragen")
         }
         return list(title, if (rows.isEmpty()) null else "${rows.size}", rows, empty)
     }
@@ -327,27 +337,27 @@ private class Renderer(
                 today = date == today,
             )
         }
-        return list("Woche ab ${monday.dayOfMonth}.${monday.monthValue}.", null, rows, "")
+        return list(t("Woche ab {0}", "${monday.dayOfMonth}.${monday.monthValue}."), null, rows, "")
     }
 
     private fun timetable(snapshot: JSONObject, date: LocalDate, title: String): RemoteViews {
         val lessons = snapshot.optJSONObject("days")?.optJSONObject(dayKey(date))
             ?.optJSONArray("lessons").objects().map { lessonRow(it) }
-        return list("$title · ${short(date)}", null, lessons, "Kein Unterricht")
+        return list("$title · ${short(date)}", null, lessons, t("Kein Unterricht"))
     }
 
     private fun gradesBySubject(snapshot: JSONObject): RemoteViews {
         val grades = snapshot.optJSONObject("grades")
-            ?: return big("Noten", "–", "Noch keine Noten geladen")
+            ?: return big(t("Noten"), "–", t("Noch keine Noten geladen"))
         val rows = grades.optJSONArray("subjects").objects().map {
             Row(title = it.optString("t"), value = it.optString("v"), low = it.optBoolean("low"))
         }
-        return list("Noten nach Fach", grades.str("overall"), rows, "Noch keine Noten")
+        return list("Noten nach Fach", grades.str("overall"), rows, t("Noch keine Noten"))
     }
 
     private fun recentGrades(snapshot: JSONObject): RemoteViews {
         val grades = snapshot.optJSONObject("grades")
-            ?: return big("Letzte Noten", "–", "Noch keine Noten geladen")
+            ?: return big(t("Letzte Noten"), "–", t("Noch keine Noten geladen"))
         val rows = grades.optJSONArray("recent").objects().map {
             val date = parse(it.str("d"))
             Row(
@@ -360,7 +370,7 @@ private class Renderer(
                 low = it.optBoolean("low"),
             )
         }
-        return list("Letzte Noten", null, rows, "Noch keine Noten")
+        return list("Letzte Noten", null, rows, t("Noch keine Noten"))
     }
 
     private fun messages(snapshot: JSONObject): RemoteViews {
@@ -370,7 +380,7 @@ private class Renderer(
             Row(title = it.optString("t"), subtitle = it.optString("s"), badge = "✉")
         }
         val empty = if (messages?.optBoolean("loaded") == true)
-            "Keine ungelesenen Mitteilungen" else "Mitteilungen einmal in der App öffnen"
+            t("Keine ungelesenen Mitteilungen") else t("Mitteilungen einmal in der App öffnen")
         return list("Mitteilungen", if (unread > 0) "$unread" else null, rows, empty)
     }
 
@@ -388,12 +398,12 @@ private class Renderer(
             val from = at(lesson.str("from")) ?: continue
             val to = at(lesson.str("to")) ?: continue
             if (!time.isBefore(from) && time.isBefore(to)) {
-                return big("Jetzt · ${lesson.optString("h")} Stunde", lesson.optString("t"),
-                    listOf(lesson.optString("r"), "bis ${lesson.optString("to")}")
+                return big(t("Jetzt · {0}. Stunde", lesson.optString("h")), lesson.optString("t"),
+                    listOf(lesson.optString("r"), t("bis {0}", lesson.optString("to")))
                         .filter { it.isNotEmpty() }.joinToString(" · "))
             }
             if (time.isBefore(from)) {
-                return big("Ab ${lesson.optString("from")} · ${lesson.optString("h")} Stunde",
+                return big(t("Ab {0} · {1}. Stunde", lesson.optString("from"), lesson.optString("h")),
                     lesson.optString("t"), lesson.optString("r"))
             }
         }
@@ -404,16 +414,16 @@ private class Renderer(
             return big("${short(date)} · ${first.optString("from")}",
                 first.optString("t"), first.optString("r"))
         }
-        return big("Nächste Stunde", "–", "Kein Unterricht in Sicht")
+        return big(t("Nächste Stunde"), "–", t("Kein Unterricht in Sicht"))
     }
 
     private fun average(snapshot: JSONObject): RemoteViews {
         val grades = snapshot.optJSONObject("grades")
         val overall = grades?.str("overall")
-            ?: return big("Notenschnitt", "–", "Noch keine Noten")
+            ?: return big(t("Notenschnitt"), "–", t("Noch keine Noten"))
         val trend = grades.str("trend")
-        return big("Notenschnitt", overall,
-            if (trend == null) "" else "Trend $trend pro Monat",
+        return big(t("Notenschnitt"), overall,
+            if (trend == null) "" else t("Trend {0} pro Monat", trend),
             alert = grades.optBoolean("overallLow"))
     }
 
@@ -425,30 +435,30 @@ private class Renderer(
             val days = ChronoUnit.DAYS.between(today, date)
             return big(
                 when (days) {
-                    0L -> "Prüfung heute"
-                    1L -> "Prüfung morgen"
-                    else -> "Prüfung in"
+                    0L -> t("Prüfung heute")
+                    1L -> t("Prüfung morgen")
+                    else -> t("Prüfung in")
                 },
-                if (days <= 1L) entry.optString("t") else "$days Tagen",
+                if (days <= 1L) entry.optString("t") else t("{0} Tagen", days),
                 if (days <= 1L) entry.optString("s")
                 else "${entry.optString("t")} · ${entry.optString("s")}",
                 alert = days <= 2L,
             )
         }
-        return big("Nächste Prüfung", "–", "Keine Prüfung in Sicht")
+        return big(t("Nächste Prüfung"), "–", t("Keine Prüfung in Sicht"))
     }
 
     private fun absences(snapshot: JSONObject): RemoteViews {
         val absences = snapshot.optJSONObject("absences")
-            ?: return big("Absenzen", "–", "Absenzen einmal in der App öffnen")
+            ?: return big(t("Absenzen"), "–", t("Absenzen einmal in der App öffnen"))
         val percent = absences.str("percent") ?: "–"
         val open = absences.optInt("open")
         return big(
-            "Absenzen",
+            t("Absenzen"),
             "$percent %",
             listOfNotNull(
-                "${absences.optInt("missed")} Std. versäumt",
-                if (open > 0) "$open offen" else null,
+                t("{0} Std. versäumt", absences.optInt("missed")),
+                if (open > 0) t("{0} offen", open) else null,
             ).joinToString(" · "),
             alert = absences.optBoolean("overLimit"),
         )
@@ -457,13 +467,13 @@ private class Renderer(
     private fun absenceBudget(snapshot: JSONObject): RemoteViews {
         val absences = snapshot.optJSONObject("absences")
         if (absences == null || absences.isNull("remaining")) {
-            return big("Noch fehlbar", "–", "Absenzen einmal in der App öffnen")
+            return big(t("Noch fehlbar"), "–", t("Absenzen einmal in der App öffnen"))
         }
         val remaining = absences.optInt("remaining")
         val limit = absences.optInt("limit")
-        return if (remaining < 0) big("Über der Grenze", "${-remaining}",
-            "Stunden über $limit %", alert = true)
-        else big("Noch fehlbar", "$remaining", "Stunden bis zur $limit-%-Grenze")
+        return if (remaining < 0) big(t("Über der Grenze"), "${-remaining}",
+            t("Stunden über {0} %", limit), alert = true)
+        else big(t("Noch fehlbar"), "$remaining", t("Stunden bis zur {0}-%-Grenze", limit))
     }
 
     private fun holidays(snapshot: JSONObject): RemoteViews {
@@ -474,24 +484,24 @@ private class Renderer(
             if (to.isBefore(today)) continue
             if (best == null || from.isBefore(best.second)) best = Triple(h.optString("t"), from, to)
         }
-        val (name, from, to) = best ?: return big("Ferien", "–", "Keine Ferien eingetragen")
+        val (name, from, to) = best ?: return big(t("Ferien"), "–", t("Keine Ferien eingetragen"))
         if (!today.isBefore(from)) {
             val left = ChronoUnit.DAYS.between(today, to)
-            return big(name, "Ferien!", if (left <= 0L) "letzter Tag" else "noch $left Tage")
+            return big(t(name), t("Ferien!"), if (left <= 0L) t("letzter Tag") else t("noch {0} Tage", left))
         }
         val days = ChronoUnit.DAYS.between(today, from)
-        return big(name, if (days == 1L) "morgen" else "$days",
-            if (days == 1L) "geht's los" else "Tage · ab ${short(from)}")
+        return big(t(name), if (days == 1L) t("morgen") else "$days",
+            if (days == 1L) t("geht's los") else t("Tage · ab {0}", short(from)))
     }
 
     private fun schoolEnd(snapshot: JSONObject): RemoteViews {
         val last = parse(snapshot.str("lastSchoolDay"))
         if (last == null || last.isBefore(today)) {
-            return big("Schulende", "–", "Kein Schulende eingetragen")
+            return big(t("Schulende"), "–", t("Kein Schulende eingetragen"))
         }
         val days = ChronoUnit.DAYS.between(today, last)
-        return big("Schulende", if (days == 0L) "heute" else "$days",
-            if (days == 0L) "letzter Schultag" else "Tage · ${short(last)}")
+        return big(t("Schulende"), if (days == 0L) t("heute") else "$days",
+            if (days == 0L) t("letzter Schultag") else t("Tage · {0}", short(last)))
     }
 
     private fun unread(snapshot: JSONObject): RemoteViews {
@@ -499,9 +509,9 @@ private class Renderer(
         val unread = messages?.optInt("unread") ?: 0
         val first = messages?.optJSONArray("items").objects().firstOrNull()
         return big(
-            if (unread == 1) "Ungelesene Mitteilung" else "Ungelesene Mitteilungen",
+            if (unread == 1) t("Ungelesene Mitteilung") else t("Ungelesene Mitteilungen"),
             "$unread",
-            first?.optString("t") ?: "Alles gelesen",
+            first?.optString("t") ?: t("Alles gelesen"),
             alert = unread > 0,
         )
     }
@@ -523,21 +533,21 @@ private class Renderer(
             cell.setTextColor(R.id.value, color(if (alert) R.color.widget_error else R.color.widget_text))
             views.addView(R.id.cells, cell)
         }
-        cell(grades?.str("overall") ?: "–", "Schnitt", grades?.optBoolean("overallLow") == true)
-        cell((absences?.str("percent") ?: "–") + " %", "Absenzen",
+        cell(grades?.str("overall") ?: "–", t("Schnitt"), grades?.optBoolean("overallLow") == true)
+        cell((absences?.str("percent") ?: "–") + " %", t("Absenzen"),
             absences?.optBoolean("overLimit") == true)
         cell(
             when (examDays) {
                 null -> "–"
-                0L -> "heute"
-                1L -> "morgen"
-                else -> "$examDays T."
+                0L -> t("heute")
+                1L -> t("morgen")
+                else -> t("{0} T.", examDays)
             },
-            exam?.optString("t")?.takeIf { it.isNotEmpty() } ?: "Prüfung",
+            exam?.optString("t")?.takeIf { it.isNotEmpty() } ?: t("Prüfung"),
             examDays != null && examDays <= 2L,
         )
         val unread = snapshot.optJSONObject("messages")?.optInt("unread") ?: 0
-        cell("$unread", "Ungelesen", unread > 0)
+        cell("$unread", t("Ungelesen"), unread > 0)
         open(views)
         return views
     }

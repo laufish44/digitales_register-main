@@ -22,6 +22,7 @@
 /// so it must not depend on the redux store.
 library;
 
+import 'package:dr/i18n.dart';
 import 'dart:developer';
 import 'dart:io';
 
@@ -30,9 +31,9 @@ import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 
 /// The Android channel new dashboard/message notifications are posted to.
 const _androidChannelId = "dr_notifications";
-const _androidChannelName = "Benachrichtigungen";
-const _androidChannelDescription =
-    "Neue Einträge, Nachrichten und Noten im Digitalen Register";
+String get _androidChannelName => tr("Benachrichtigungen");
+String get _androidChannelDescription =>
+    tr("Neue Einträge, Nachrichten und Noten im Digitalen Register");
 
 /// Identifies the app towards the Windows notification platform.
 ///
@@ -68,11 +69,11 @@ class LocalNotificationService {
     if (!isSupported) return false;
 
     try {
-      const settings = InitializationSettings(
+      final settings = InitializationSettings(
         android: const AndroidInitializationSettings("@mipmap/launcher_icon"),
         iOS: const DarwinInitializationSettings(),
         macOS: const DarwinInitializationSettings(),
-        linux: const LinuxInitializationSettings(defaultActionName: "Öffnen"),
+        linux: LinuxInitializationSettings(defaultActionName: tr("Öffnen")),
         windows: const WindowsInitializationSettings(
           appName: _windowsAppName,
           appUserModelId: _windowsAppUserModelId,
@@ -96,7 +97,7 @@ class LocalNotificationService {
             .resolvePlatformSpecificImplementation<
                 AndroidFlutterLocalNotificationsPlugin>()
             ?.createNotificationChannel(
-              const AndroidNotificationChannel(
+              AndroidNotificationChannel(
                 _androidChannelId,
                 _androidChannelName,
                 description: _androidChannelDescription,
@@ -161,7 +162,7 @@ class LocalNotificationService {
         id,
         title,
         body,
-        const NotificationDetails(
+        NotificationDetails(
           android: AndroidNotificationDetails(
             _androidChannelId,
             _androidChannelName,

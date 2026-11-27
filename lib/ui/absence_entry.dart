@@ -19,6 +19,7 @@
 /// already happened.
 library;
 
+import 'package:dr/i18n.dart';
 import 'package:dr/actions/absences_actions.dart';
 import 'package:dr/app_state.dart';
 import 'package:dr/data.dart';
@@ -58,7 +59,8 @@ Future<AddFutureAbsencePayload?> showAddFutureAbsenceDialog(
 }
 
 /// One tap fills the "Begründung" with the usual wording.
-const _quickReasons = ["Krankheit", "Arzttermin", "Familiäre Gründe"];
+List<String> get _quickReasons =>
+    [tr("Krankheit"), tr("Arzttermin"), tr("Familiäre Gründe")];
 
 /// The lesson to start an absence today with, the way the website picks it:
 /// the one running right now, otherwise the next one. Null when today's
@@ -161,7 +163,7 @@ class _AddFutureAbsenceDialogState extends State<_AddFutureAbsenceDialog> {
       initialDate: startDate.isBefore(_firstDate) ? _firstDate : startDate,
       firstDate: _firstDate,
       lastDate: _firstDate.add(const Duration(days: 365)),
-      helpText: "Erster Tag",
+      helpText: tr("Erster Tag"),
     );
     if (picked == null) return;
     setState(() {
@@ -178,7 +180,7 @@ class _AddFutureAbsenceDialogState extends State<_AddFutureAbsenceDialog> {
       initialDate: endDate.isBefore(startDate) ? startDate : endDate,
       firstDate: startDate,
       lastDate: startDate.add(const Duration(days: 365)),
-      helpText: "Letzter Tag",
+      helpText: tr("Letzter Tag"),
     );
     if (picked == null) return;
     setState(() {
@@ -208,7 +210,7 @@ class _AddFutureAbsenceDialogState extends State<_AddFutureAbsenceDialog> {
     return SubmitShortcut(
       onSubmit: submit,
       child: AlertDialog(
-        title: const Text("Krank melden / vorentschuldigen"),
+        title: Text(tr("Krank melden / vorentschuldigen")),
         content: SingleChildScrollView(
           child: Column(
             mainAxisSize: MainAxisSize.min,
@@ -217,14 +219,14 @@ class _AddFutureAbsenceDialogState extends State<_AddFutureAbsenceDialog> {
               ListTile(
                 contentPadding: EdgeInsets.zero,
                 leading: const Icon(Icons.event),
-                title: const Text("Von"),
+                title: Text(tr("Von")),
                 subtitle: Text(_formatDate(startDate)),
                 onTap: _pickStart,
               ),
               ListTile(
                 contentPadding: EdgeInsets.zero,
                 leading: const Icon(Icons.event_available),
-                title: const Text("Bis"),
+                title: Text(tr("Bis")),
                 subtitle: Text(_formatDate(endDate)),
                 onTap: _pickEnd,
               ),
@@ -232,7 +234,7 @@ class _AddFutureAbsenceDialogState extends State<_AddFutureAbsenceDialog> {
               DropdownButtonFormField<int>(
                 value: startHour,
                 isExpanded: true,
-                decoration: const InputDecoration(labelText: "Von Stunde"),
+                decoration: InputDecoration(labelText: tr("Von Stunde")),
                 items: [
                   for (final h in hours)
                     DropdownMenuItem(value: h, child: Text(_hourLabel(h))),
@@ -246,7 +248,7 @@ class _AddFutureAbsenceDialogState extends State<_AddFutureAbsenceDialog> {
               DropdownButtonFormField<int>(
                 value: endHour,
                 isExpanded: true,
-                decoration: const InputDecoration(labelText: "Bis Stunde"),
+                decoration: InputDecoration(labelText: tr("Bis Stunde")),
                 items: [
                   for (final h in hours)
                     if (!_isSingleDay || h >= startHour)
@@ -259,9 +261,9 @@ class _AddFutureAbsenceDialogState extends State<_AddFutureAbsenceDialog> {
                 controller: reasonController,
                 textCapitalization: TextCapitalization.sentences,
                 decoration: InputDecoration(
-                  labelText: "Begründung",
+                  labelText: tr("Begründung"),
                   helperText: submitShortcutHint,
-                  hintText: "Begründung eingeben",
+                  hintText: tr("Begründung eingeben"),
                 ),
                 minLines: 1,
                 maxLines: 3,
@@ -283,9 +285,9 @@ class _AddFutureAbsenceDialogState extends State<_AddFutureAbsenceDialog> {
               const SizedBox(height: 8),
               TextField(
                 controller: signatureController,
-                decoration: const InputDecoration(
-                  labelText: "Bestätigung",
-                  hintText: "Mit Vor- und Nachnamen bestätigen",
+                decoration: InputDecoration(
+                  labelText: tr("Bestätigung"),
+                  hintText: tr("Mit Vor- und Nachnamen bestätigen"),
                 ),
                 onChanged: (_) => setState(() {}),
               ),
@@ -295,11 +297,11 @@ class _AddFutureAbsenceDialogState extends State<_AddFutureAbsenceDialog> {
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context),
-            child: const Text("Abbrechen"),
+            child: Text(tr("Abbrechen")),
           ),
           ElevatedButton(
             onPressed: submit,
-            child: const Text("Eintragen"),
+            child: Text(tr("Eintragen")),
           ),
         ],
       ),
@@ -426,7 +428,7 @@ class _JustifyAbsenceDialogState extends State<_JustifyAbsenceDialog> {
     return SubmitShortcut(
       onSubmit: submit,
       child: AlertDialog(
-        title: const Text("Absenz entschuldigen"),
+        title: Text(tr("Absenz entschuldigen")),
         content: SingleChildScrollView(
           child: Column(
             mainAxisSize: MainAxisSize.min,
@@ -448,13 +450,13 @@ class _JustifyAbsenceDialogState extends State<_JustifyAbsenceDialog> {
                   isExpanded: true,
                   decoration: InputDecoration(
                     labelText: widget.selfDeclarationMandatory
-                        ? "Selbsterklärung"
-                        : "Selbsterklärung (optional)",
+                        ? tr("Selbsterklärung")
+                        : tr("Selbsterklärung (optional)"),
                   ),
                   items: [
                     if (!widget.selfDeclarationMandatory)
-                      const DropdownMenuItem<SelfDeclaration?>(
-                        child: Text("Eigener Grund"),
+                      DropdownMenuItem<SelfDeclaration?>(
+                        child: Text(tr("Eigener Grund")),
                       ),
                     for (final d in widget.selfDeclarations)
                       DropdownMenuItem<SelfDeclaration?>(
@@ -470,7 +472,7 @@ class _JustifyAbsenceDialogState extends State<_JustifyAbsenceDialog> {
                     controller: declarationInputController,
                     decoration: InputDecoration(
                       labelText: declaration!.inputExplain.trim().isEmpty
-                          ? "Ergänzung"
+                          ? tr("Ergänzung")
                           : declaration!.inputExplain,
                     ),
                     onChanged: (_) => setState(() {}),
@@ -482,26 +484,26 @@ class _JustifyAbsenceDialogState extends State<_JustifyAbsenceDialog> {
                 controller: reasonController,
                 textCapitalization: TextCapitalization.sentences,
                 autofocus: widget.selfDeclarations.isEmpty,
-                decoration: const InputDecoration(
-                  labelText: "Grund",
-                  hintText: "z. B. Krankheit",
+                decoration: InputDecoration(
+                  labelText: tr("Grund"),
+                  hintText: tr("z. B. Krankheit"),
                 ),
                 onChanged: (_) => setState(() {}),
               ),
               const SizedBox(height: 8),
               TextField(
                 controller: signatureController,
-                decoration: const InputDecoration(
-                  labelText: "Unterschrift",
-                  hintText: "Vor- und Nachname",
+                decoration: InputDecoration(
+                  labelText: tr("Unterschrift"),
+                  hintText: tr("Vor- und Nachname"),
                 ),
                 onChanged: (_) => setState(() {}),
               ),
               const SizedBox(height: 8),
               TextField(
                 controller: noteController,
-                decoration: const InputDecoration(
-                  labelText: "Anmerkung (optional)",
+                decoration: InputDecoration(
+                  labelText: tr("Anmerkung (optional)"),
                 ),
                 maxLines: 2,
               ),
@@ -511,11 +513,11 @@ class _JustifyAbsenceDialogState extends State<_JustifyAbsenceDialog> {
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context),
-            child: const Text("Abbrechen"),
+            child: Text(tr("Abbrechen")),
           ),
           ElevatedButton(
             onPressed: submit,
-            child: const Text("Speichern"),
+            child: Text(tr("Speichern")),
           ),
         ],
       ),

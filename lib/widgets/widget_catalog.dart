@@ -22,6 +22,8 @@
 /// depending on the widget implementations.
 library;
 
+import 'package:dr/i18n.dart';
+
 /// The options a card can support. Shared across all types so the stored
 /// configuration stays one flat record; a type simply ignores what it does not
 /// declare here.
@@ -38,8 +40,8 @@ enum DashboardWidgetOption {
 class DashboardWidgetType {
   const DashboardWidgetType({
     required this.id,
-    required this.name,
-    required this.description,
+    required String name,
+    required String description,
     required this.options,
     this.defaultMaxEntries = 5,
     this.defaultDaysAhead = 14,
@@ -47,13 +49,16 @@ class DashboardWidgetType {
     this.defaultIncludeExams = true,
     this.defaultIncludeLessons = false,
     this.defaultIncludeReminders = true,
-  });
+  })  : _name = name,
+        _description = description;
 
   /// Stored in the settings; must stay stable.
   final String id;
 
-  final String name;
-  final String description;
+  /// German; shown through tr() (#35), so a change of language applies.
+  final String _name, _description;
+  String get name => tr(_name);
+  String get description => tr(_description);
 
   /// Which of the options this card actually reads.
   final Set<DashboardWidgetOption> options;

@@ -15,6 +15,7 @@
 // You should have received a copy of the GNU General Public License
 // along with digitales_register.  If not, see <http://www.gnu.org/licenses/>.
 
+import 'package:dr/i18n.dart';
 import 'package:dr/actions/app_actions.dart';
 import 'package:dr/app_state.dart';
 import 'package:dr/search.dart';
@@ -48,8 +49,8 @@ class _SearchPageState extends State<SearchPage> {
           controller: _controller,
           autofocus: true,
           textInputAction: TextInputAction.search,
-          decoration: const InputDecoration(
-            hintText: "Suchen …",
+          decoration: InputDecoration(
+            hintText: tr("Suchen …"),
             border: InputBorder.none,
           ),
           style: Theme.of(context).primaryTextTheme.titleLarge,
@@ -59,7 +60,7 @@ class _SearchPageState extends State<SearchPage> {
           if (_query.isNotEmpty)
             IconButton(
               icon: const Icon(Icons.clear),
-              tooltip: "Leeren",
+              tooltip: tr("Leeren"),
               onPressed: () {
                 _controller.clear();
                 setState(() => _query = "");
@@ -108,21 +109,21 @@ class _SearchPageState extends State<SearchPage> {
 
   Widget _results(BuildContext context, AppState state, AppActions actions) {
     if (_query.trim().length < 2) {
-      return const _Hint(
+      return _Hint(
         icon: Icons.search,
-        text: "Mindestens zwei Zeichen eingeben.\n\n"
+        text: tr("Mindestens zwei Zeichen eingeben.\n\n"
             "Gesucht wird in allem, was die App schon geladen hat: "
             "Mitteilungen, Einträge, Noten, Fächer, Stundenplan und Absenzen. "
             "Was du in dieser Sitzung noch nicht geöffnet hast, ist noch nicht "
-            "dabei.",
+            "dabei."),
       );
     }
 
     final results = Search.run(state, _query, categories: _selected);
     if (results.isEmpty) {
-      return const _Hint(
+      return _Hint(
         icon: Icons.search_off,
-        text: "Nichts gefunden.",
+        text: tr("Nichts gefunden."),
       );
     }
 

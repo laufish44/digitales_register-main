@@ -121,7 +121,32 @@ final settingsReducerBuilder = NestedReducerBuilder<AppState, AppStateBuilder,
   ..add(SettingsActionsNames.setEveningSummaryEnabled,
       (s, a, b) => b.eveningSummaryEnabled = a.payload)
   ..add(SettingsActionsNames.setEveningSummaryMinutes,
-      (s, a, b) => b.eveningSummaryMinutes = a.payload.clamp(0, 24 * 60 - 1));
+      (s, a, b) => b.eveningSummaryMinutes = a.payload.clamp(0, 24 * 60 - 1))
+  ..add(SettingsActionsNames.setLessonNotes,
+      (s, a, b) => b.lessonNotes.replace(a.payload))
+  ..add(
+      SettingsActionsNames.setAppLanguage,
+      (s, a, b) => b.appLanguage =
+          const {"system", "de", "en", "it"}.contains(a.payload)
+              ? a.payload
+              : "system")
+  ..add(SettingsActionsNames.setSyncRegisterLanguage,
+      (s, a, b) => b.syncRegisterLanguage = a.payload)
+  ..add(SettingsActionsNames.setExtraEnabled, (s, a, b) {
+    final current = s.enabledExtras.toList()..remove(a.payload.key);
+    if (a.payload.value) current.add(a.payload.key);
+    b.enabledExtras.replace(current);
+  })
+  ..add(SettingsActionsNames.setExamReminderMinutes,
+      (s, a, b) => b.examReminderMinutes = a.payload.clamp(0, 24 * 60 - 1))
+  ..add(SettingsActionsNames.setMensaReminderMinutes,
+      (s, a, b) => b.mensaReminderMinutes = a.payload.clamp(0, 24 * 60 - 1))
+  ..add(
+      SettingsActionsNames.setMensaReminderWeekdays,
+      (s, a, b) => b.mensaReminderWeekdays.replace(
+          a.payload.where((d) => d >= 1 && d <= 7).toSet().toList()..sort()))
+  ..add(SettingsActionsNames.setAppLockEnabled,
+      (s, a, b) => b.appLockEnabled = a.payload);
 
 /// Drops entries that cannot be a lesson, so a mistyped time cannot make the
 /// timetable nonsensical.

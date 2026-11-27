@@ -79,6 +79,10 @@ const deviceOnlySettings = {
   "schoolCalendarRevision",
   "scrollToSubjectNicks",
   "scrollToGrades",
+  // 10.0.0: the language and the lock are a matter of the device.
+  "appLanguage",
+  "syncRegisterLanguage",
+  "appLockEnabled",
 };
 
 /// The settings as a flat JSON map, keyed by field name.

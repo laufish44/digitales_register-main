@@ -174,8 +174,13 @@ class SettingsViewModel {
   final List<String> allSubjects;
   final List<String> ignoreForGradesAverage;
   final BuiltMap<String, SubjectTheme> subjectThemes;
+
+  /// For the sections added in 10.0.0 (language, extras, app lock), which
+  /// read their few values straight from here.
+  final SettingsState settings;
   SettingsViewModel(AppState state)
-      : noPassSaving = state.settingsState.noPasswordSaving,
+      : settings = state.settingsState,
+        noPassSaving = state.settingsState.noPasswordSaving,
         noDataSaving = state.settingsState.noDataSaving,
         askWhenDelete = state.settingsState.askWhenDelete,
         deleteDataOnLogout = state.settingsState.deleteDataOnLogout,

@@ -15,6 +15,7 @@
 // You should have received a copy of the GNU General Public License
 // along with digitales_register.  If not, see <http://www.gnu.org/licenses/>.
 
+import 'package:dr/i18n.dart';
 import 'package:badges/badges.dart' as badge;
 import 'package:flutter/material.dart';
 
@@ -30,7 +31,7 @@ class NotificationIcon extends StatelessWidget {
     return notifications != 0
         ? IconButton(
             visualDensity: VisualDensity.standard,
-            tooltip: "Benachrichtigungen",
+            tooltip: tr("Benachrichtigungen"),
             icon: badge.Badge(
               badgeContent: Text(
                 notifications.toString(),
@@ -43,7 +44,7 @@ class NotificationIcon extends StatelessWidget {
           )
         : IconButton(
             visualDensity: VisualDensity.standard,
-            tooltip: "Benachrichtigungen und Verlauf",
+            tooltip: tr("Benachrichtigungen und Verlauf"),
             icon: const Icon(Icons.notifications_none),
             onPressed: onTap,
           );

@@ -15,6 +15,7 @@
 // You should have received a copy of the GNU General Public License
 // along with digitales_register.  If not, see <http://www.gnu.org/licenses/>.
 
+import 'package:dr/i18n.dart';
 import 'package:dr/app_state.dart';
 import 'package:dr/container/settings_page.dart';
 import 'package:dr/ui/no_internet.dart';
@@ -40,7 +41,7 @@ class Profile extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text("Profil"),
+        title: Text(tr("Profil")),
       ),
       body: profileState.name == null
           ? Center(
@@ -59,19 +60,19 @@ class Profile extends StatelessWidget {
                   ),
                 ),
                 SwitchListTile.adaptive(
-                  title: const Text("Emails für Benachrichtigungen senden"),
+                  title: Text(tr("Emails für Benachrichtigungen senden")),
                   value: profileState.sendNotificationEmails!,
                   onChanged: noInternet ? null : setSendNotificationEmails,
                 ),
                 ListTile(
-                  title: const Text("Email-Adresse ändern"),
+                  title: Text(tr("Email-Adresse ändern")),
                   subtitle: Text(profileState.email!),
                   trailing: const Icon(Icons.chevron_right),
                   onTap: changeEmail,
                   enabled: !noInternet,
                 ),
                 ListTile(
-                  title: const Text("Passwort ändern"),
+                  title: Text(tr("Passwort ändern")),
                   trailing: const Icon(Icons.chevron_right),
                   onTap: changePass,
                   enabled: !noInternet,

@@ -15,6 +15,7 @@
 // You should have received a copy of the GNU General Public License
 // along with digitales_register.  If not, see <http://www.gnu.org/licenses/>.
 
+import 'package:dr/i18n.dart';
 import 'package:dr/ui/current_lesson.dart';
 import 'package:dr/actions/absences_actions.dart';
 import 'package:dr/app_state.dart';
@@ -27,6 +28,8 @@ import 'package:dr/ui/absence_entry.dart';
 import 'package:dr/ui/insights.dart';
 import 'package:dr/ui/last_fetched_overlay.dart';
 import 'package:dr/ui/no_internet.dart';
+import 'package:dr/ui/planned_absences_page.dart'
+    show plannedAbsenceColor, showPlanAbsenceDialog;
 import 'package:dr/utc_date_time.dart';
 import 'package:dr/util.dart';
 import 'package:flutter/material.dart';
@@ -36,6 +39,9 @@ class AbsencesPage extends StatelessWidget {
   final AbsencesState state;
   final bool noInternet;
   final bool entryEnabled;
+
+  /// Offers "Abwesenheit planen" next to the announcement (#30).
+  final bool planEnabled;
   final bool warningEnabled;
   final int warningThreshold;
   final int maxHour;
@@ -55,6 +61,7 @@ class AbsencesPage extends StatelessWidget {
     required this.state,
     required this.noInternet,
     required this.entryEnabled,
+    this.planEnabled = false,
     required this.warningEnabled,
     required this.warningThreshold,
     required this.maxHour,
@@ -75,7 +82,7 @@ class AbsencesPage extends StatelessWidget {
     return Scaffold(
       // The statistics used to hang off this app bar; they have their own
       // entry in the sidebar now.
-      appBar: const ResponsiveAppBar(title: PageTitle("Absenzen")),
+      appBar: ResponsiveAppBar(title: PageTitle(tr("Absenzen"))),
       body: LastFetchedOverlay(
         lastFetched: state.lastFetched,
         noInternet: noInternet,
@@ -95,23 +102,48 @@ class AbsencesPage extends StatelessWidget {
           onJustifyAbsence: onJustifyAbsence,
         ),
       ),
-      floatingActionButton: entryEnabled
-          ? FloatingActionButton.extended(
-              onPressed: state.submitting
-                  ? null
-                  : () => addFutureAbsence(
-                        context,
-                        maxHour: maxHour,
-                        lessonTimes: lessonTimes,
-                        signatureName: signatureName,
-                        onAdd: onAddFutureAbsence,
-                      ),
-              icon: const Icon(Icons.event_busy),
-              // "Krank melden" and "vorentschuldigen" are the same thing on the
-              // website: both ask for a range of lessons in the future (today
-              // counts) and both end up at `absence_future`. Saying both here
-              // saves people looking for a second button that does not exist.
-              label: const Text("Krank melden / vorentschuldigen"),
+      floatingActionButton: entryEnabled || planEnabled
+          ? Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.end,
+              children: [
+                // #30: planning lives here as well as in the calendar.
+                if (planEnabled)
+                  FloatingActionButton.extended(
+                    heroTag: "plan_absence",
+                    backgroundColor: plannedAbsenceColor,
+                    foregroundColor: Colors.white,
+                    onPressed: () => showPlanAbsenceDialog(
+                      context,
+                      date: UtcDateTime.now().stripTime(),
+                      lessonTimes: lessonTimes,
+                      defaultSignature: signatureName ?? "",
+                    ),
+                    icon: const Icon(Icons.event_note),
+                    label: Text(tr("Abwesenheit planen")),
+                  ),
+                if (planEnabled && entryEnabled) const SizedBox(height: 12),
+                if (entryEnabled)
+                  FloatingActionButton.extended(
+                    heroTag: "announce_absence",
+                    onPressed: state.submitting
+                        ? null
+                        : () => addFutureAbsence(
+                              context,
+                              maxHour: maxHour,
+                              lessonTimes: lessonTimes,
+                              signatureName: signatureName,
+                              onAdd: onAddFutureAbsence,
+                            ),
+                    icon: const Icon(Icons.event_busy),
+                    // "Krank melden" and "vorentschuldigen" are the same thing
+                    // on the website: both ask for a range of lessons in the
+                    // future (today counts) and both end up at
+                    // `absence_future`. Saying both here saves people looking
+                    // for a second button that does not exist.
+                    label: Text(tr("Krank melden / vorentschuldigen")),
+                  ),
+              ],
             )
           : null,
     );
@@ -205,7 +237,7 @@ class AbsencesBody extends StatelessWidget {
           Padding(
             padding: const EdgeInsets.all(32),
             child: Text(
-              "Noch keine Absenzen",
+              tr("Noch keine Absenzen"),
               style: Theme.of(context).textTheme.headlineMedium,
               textAlign: TextAlign.center,
             ),
@@ -221,7 +253,7 @@ class AbsencesBody extends StatelessWidget {
         Padding(
           padding: const EdgeInsets.all(8.0).copyWith(top: 16),
           child: Text(
-            "Im Voraus eingetragene Absenzen",
+            tr("Im Voraus eingetragene Absenzen"),
             style: Theme.of(context).textTheme.titleMedium,
           ),
         ),
@@ -236,7 +268,7 @@ class AbsencesBody extends StatelessWidget {
         Padding(
           padding: const EdgeInsets.all(8.0).copyWith(top: 16),
           child: Text(
-            "Absenzen",
+            tr("Absenzen"),
             style: Theme.of(context).textTheme.titleMedium,
           ),
         ),
@@ -267,18 +299,18 @@ class AbsencesBody extends StatelessWidget {
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
-        title: const Text("Vorentschuldigung entfernen?"),
-        content: const Text(
-          "Die im Voraus eingetragene Absenz wird gelöscht.",
+        title: Text(tr("Vorentschuldigung entfernen?")),
+        content: Text(
+          tr("Die im Voraus eingetragene Absenz wird gelöscht."),
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context, false),
-            child: const Text("Abbrechen"),
+            child: Text(tr("Abbrechen")),
           ),
           ElevatedButton(
             onPressed: () => Navigator.pop(context, true),
-            child: const Text("Entfernen"),
+            child: Text(tr("Entfernen")),
           ),
         ],
       ),
@@ -370,11 +402,11 @@ class AbsenceBudgetCard extends StatelessWidget {
         margin: const EdgeInsets.fromLTRB(8, 8, 8, 0),
         child: ExpansionTile(
           leading: const Icon(Icons.bar_chart),
-          title: const Text("Statistik"),
+          title: Text(tr("Statistik")),
           subtitle: registerPercentage == null
               ? null
-              : Text("${gradeAverageFormat.format(registerPercentage)} % "
-                  "der Stunden gefehlt"),
+              : Text(tr("{0} % " "der Stunden gefehlt",
+                  [gradeAverageFormat.format(registerPercentage)])),
           children: [
             ..._registerRows(context, statistic!),
             const SizedBox(height: 8),
@@ -398,88 +430,94 @@ class AbsenceBudgetCard extends StatelessWidget {
         ),
         title: Text(
           exceeded
-              ? "Du bist ${(-remaining).ceil()} Stunden über der Grenze"
-              : "Du kannst noch ${remaining.floor()} Stunden fehlen",
+              ? tr("Du bist {0} Stunden über der Grenze", [(-remaining).ceil()])
+              : tr("Du kannst noch {0} Stunden fehlen", [remaining.floor()]),
           style: const TextStyle(fontWeight: FontWeight.bold),
         ),
         subtitle: Text(
           year != null
-              ? "bis zum Schulende – Grenze $limitPercentage % des Schuljahres"
-              : "bis zur Grenze von $limitPercentage %",
+              ? tr("bis zum Schulende – Grenze {0} % des Schuljahres",
+                  [limitPercentage])
+              : tr("bis zur Grenze von {0} %", [limitPercentage]),
         ),
         children: [
-          _row(context, "Bisher versäumt", "${missed.round()} Stunden"),
+          _row(context, tr("Bisher versäumt"),
+              tr("{0} Stunden", [missed.round()])),
           if (year != null) ...[
             // The register's figure when there is one: the limit is checked
             // against it, and it only counts lessons up to a cut-off of its
             // own, so counting up to today reads lower than the register.
             _row(
               context,
-              "Anteil bisher",
+              tr("Anteil bisher"),
               "${gradeAverageFormat.format(registerPercentage ?? year.percentageSoFar)} %",
               hint: registerPercentage != null
-                  ? "laut Register"
-                  : "von ${year.census.elapsed} Stunden bis heute",
+                  ? tr("laut Register")
+                  : tr("von {0} Stunden bis heute", [year.census.elapsed]),
             ),
             _row(
               context,
-              "Anteil am Schuljahr",
+              tr("Anteil am Schuljahr"),
               "${gradeAverageFormat.format(year.percentageOfYear)} %",
             ),
             _row(
               context,
-              "Stunden im Schuljahr",
+              tr("Stunden im Schuljahr"),
               "${year.census.total}",
               hint: year.census.schoolDays == null
-                  ? "Aus dem Stundenplan gezählt"
-                  : "${year.census.schoolDays} Schultage laut Schulkalender",
+                  ? tr("Aus dem Stundenplan gezählt")
+                  : tr("{0} Schultage laut Schulkalender",
+                      [year.census.schoolDays]),
             ),
           ] else ...[
             _row(
               context,
-              "Anteil bisher",
+              tr("Anteil bisher"),
               "${gradeAverageFormat.format(budget!.percentage)} %",
-              hint: "laut Register",
+              hint: tr("laut Register"),
             ),
             _row(
               context,
-              "Stunden im Schuljahr",
-              "rund ${budget.estimatedTotalLessons.round()}",
-              hint: "Aus der Prozentangabe des Registers zurückgerechnet – "
-                  "genauer, sobald der Kalender geladen ist",
+              tr("Stunden im Schuljahr"),
+              tr("rund {0}", [budget.estimatedTotalLessons.round()]),
+              hint: tr("Aus der Prozentangabe des Registers zurückgerechnet – "
+                  "genauer, sobald der Kalender geladen ist"),
             ),
           ],
           _row(
             context,
-            "Erlaubt bis zur Grenze",
-            "${allowed.floor()} Stunden",
+            tr("Erlaubt bis zur Grenze"),
+            tr("{0} Stunden", [allowed.floor()]),
           ),
           if (!exceeded && weeksLeft != null && weeksLeft > 0)
             _row(
               context,
-              "Auf die restlichen Wochen verteilt",
-              "${gradeAverageFormat.format(remaining / weeksLeft)} "
-                  "Stunden pro Woche",
-              hint: "${gradeAverageFormat.format(weeksLeft)} Schulwochen bis "
-                  "zum ${_formatDay(lastSchoolDay!)}",
+              tr("Auf die restlichen Wochen verteilt"),
+              tr("{0} " "Stunden pro Woche",
+                  [gradeAverageFormat.format(remaining / weeksLeft)]),
+              hint: tr("{0} Schulwochen bis " "zum {1}", [
+                gradeAverageFormat.format(weeksLeft),
+                _formatDay(lastSchoolDay!)
+              ]),
             ),
           if (!exceeded && perWeek != null)
             _row(
               context,
-              "Das sind",
-              "${gradeAverageFormat.format(remaining / perWeek)} ganze "
-                  "Schulwochen",
+              tr("Das sind"),
+              tr("{0} ganze " "Schulwochen",
+                  [gradeAverageFormat.format(remaining / perWeek)]),
               hint: weeklyLessons > 0
-                  ? "$perWeek Stunden pro Woche (eingestellt)"
-                  : "$perWeek Stunden pro Woche (aus dem Stundenplan)",
+                  ? tr("{0} Stunden pro Woche (eingestellt)", [perWeek])
+                  : tr(
+                      "{0} Stunden pro Woche (aus dem Stundenplan)", [perWeek]),
             ),
           if (!exceeded && perWeek != null)
             _row(
               context,
-              "Oder",
-              "${(remaining / (perWeek / 5)).floor()} ganze Schultage",
-              hint: "bei rund ${gradeAverageFormat.format(perWeek / 5)} "
-                  "Stunden am Tag",
+              tr("Oder"),
+              tr("{0} ganze Schultage", [(remaining / (perWeek / 5)).floor()]),
+              hint: tr("bei rund {0} " "Stunden am Tag",
+                  [gradeAverageFormat.format(perWeek / 5)]),
             ),
           if (statistic != null) ...[
             const Divider(),
@@ -517,16 +555,18 @@ class AbsenceBudgetCard extends StatelessWidget {
   /// What the register counts itself. Its percentage is shown above as
   /// "Anteil bisher".
   List<Widget> _registerRows(BuildContext context, AbsenceStatistic stat) => [
-        if (stat.counter != null) _row(context, "Absenzen", "${stat.counter}"),
+        if (stat.counter != null)
+          _row(context, tr("Absenzen"), "${stat.counter}"),
         if (stat.justified != null)
-          _row(context, "Entschuldigte Absenzen", "${stat.justified}"),
+          _row(context, tr("Entschuldigte Absenzen"), "${stat.justified}"),
         if (stat.notJustified != null)
-          _row(context, "Nicht entschuldigte Absenzen", "${stat.notJustified}"),
+          _row(context, tr("Nicht entschuldigte Absenzen"),
+              "${stat.notJustified}"),
         if (stat.counterForSchool != null)
-          _row(context, "Absenzen im Auftrag der Schule",
+          _row(context, tr("Absenzen im Auftrag der Schule"),
               "${stat.counterForSchool}"),
         if (stat.delayed != null)
-          _row(context, "Verspätungen", "${stat.delayed}"),
+          _row(context, tr("Verspätungen"), "${stat.delayed}"),
       ];
 
   static String _formatDay(UtcDateTime date) =>

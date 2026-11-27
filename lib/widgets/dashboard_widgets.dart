@@ -22,6 +22,7 @@
 /// store connection lives in `container/dashboard_widgets_container.dart`.
 library;
 
+import 'package:dr/i18n.dart';
 import 'package:dr/app_state.dart';
 import 'package:dr/data.dart';
 import 'package:dr/lesson_times.dart';
@@ -89,7 +90,7 @@ Widget buildDashboardWidget({
         config: config,
         data: data,
         day: data.now.add(const Duration(days: 1)),
-        title: "Morgen",
+        title: tr("Morgen"),
         icon: Icons.today,
         onOpenCalendar: onOpenCalendar,
       );
@@ -98,7 +99,7 @@ Widget buildDashboardWidget({
         config: config,
         data: data,
         day: data.now,
-        title: "Heute",
+        title: tr("Heute"),
         icon: Icons.wb_sunny_outlined,
         onOpenCalendar: onOpenCalendar,
       );
@@ -206,13 +207,14 @@ class _UpcomingCard extends StatelessWidget {
     }
 
     return _WidgetCard(
-      title: "Demnächst",
+      title: tr("Demnächst"),
       icon: Icons.timer_outlined,
       isEmpty: entries.isEmpty,
       emptyText: config.includeExams && !config.includeHomework
-          ? "In den nächsten ${config.daysAhead} Tagen ist keine Prüfung "
-              "eingetragen."
-          : "In den nächsten ${config.daysAhead} Tagen ist nichts eingetragen.",
+          ? tr("In den nächsten {0} Tagen ist keine Prüfung " "eingetragen.",
+              [config.daysAhead])
+          : tr("In den nächsten {0} Tagen ist nichts eingetragen.",
+              [config.daysAhead]),
       children: [
         // Ticking something off on the dashboard removes it here; the list
         // animates the row away rather than letting it blink out.
@@ -283,7 +285,7 @@ class _DayCard extends StatelessWidget {
       icon: icon,
       onTapTitle: onOpenCalendar,
       isEmpty: entries.isEmpty && lessons.isEmpty,
-      emptyText: "Nichts eingetragen.",
+      emptyText: tr("Nichts eingetragen."),
       children: [
         VanishingList(
           items: [
@@ -325,7 +327,7 @@ class _DayCard extends StatelessWidget {
           Padding(
             padding: const EdgeInsets.fromLTRB(16, 0, 16, 4),
             child: Text(
-              "Kein Unterricht an diesem Tag.",
+              tr("Kein Unterricht an diesem Tag."),
               style: theme.textTheme.bodySmall,
             ),
           ),
@@ -442,10 +444,10 @@ class _GradesCard extends StatelessWidget {
     }
 
     return _WidgetCard(
-      title: "Noten",
+      title: tr("Noten"),
       icon: Icons.grade_outlined,
       onTapTitle: onOpenGrades,
-      emptyText: "Noch keine Noten geladen.",
+      emptyText: tr("Noch keine Noten geladen."),
       trailing: overall == null
           ? null
           : Text(
@@ -460,12 +462,12 @@ class _GradesCard extends StatelessWidget {
               padding: const EdgeInsets.fromLTRB(16, 0, 16, 4),
               child: Text(
                 trend >= 0.05
-                    ? "Es geht aufwärts (+${gradeAverageFormat.format(trend)} "
-                        "pro Monat)."
+                    ? tr("Es geht aufwärts (+{0} " "pro Monat).",
+                        [gradeAverageFormat.format(trend)])
                     : trend <= -0.05
-                        ? "Es geht abwärts "
-                            "(${gradeAverageFormat.format(trend)} pro Monat)."
-                        : "Der Schnitt ist stabil.",
+                        ? tr("Es geht abwärts " "({0} pro Monat).",
+                            [gradeAverageFormat.format(trend)])
+                        : tr("Der Schnitt ist stabil."),
                 style: theme.textTheme.bodySmall,
               ),
             ),
@@ -511,10 +513,10 @@ class _AbsencesCard extends StatelessWidget {
     final open = AbsenceStats.notYetJustifiedCount(data.absences.absences);
 
     return _WidgetCard(
-      title: "Absenzen",
+      title: tr("Absenzen"),
       icon: Icons.hotel,
       onTapTitle: onOpenAbsences,
-      emptyText: "Absenzen einmal öffnen, dann stehen sie auch hier.",
+      emptyText: tr("Absenzen einmal öffnen, dann stehen sie auch hier."),
       trailing: percentage == null
           ? null
           : Text(
@@ -529,17 +531,18 @@ class _AbsencesCard extends StatelessWidget {
               dense: true,
               title: Text(
                 budget.exceeded
-                    ? "Die Grenze von ${data.absenceLimitPercentage} % ist "
-                        "überschritten"
-                    : "Noch ${budget.remainingLessons.floor()} Stunden bis zur "
-                        "Grenze",
+                    ? tr("Die Grenze von {0} % ist " "überschritten",
+                        [data.absenceLimitPercentage])
+                    : tr("Noch {0} Stunden bis zur " "Grenze",
+                        [budget.remainingLessons.floor()]),
               ),
               subtitle: config.compact
                   ? null
-                  : Text(
-                      "${AbsenceStats.missedLessons(data.absences.absences).round()} von rund "
-                      "${budget.estimatedTotalLessons.round()} Stunden "
-                      "versäumt"),
+                  : Text(tr("{0} von rund " "{1} Stunden " "versäumt", [
+                      AbsenceStats.missedLessons(data.absences.absences)
+                          .round(),
+                      budget.estimatedTotalLessons.round()
+                    ])),
             ),
           if (open > 0)
             ListTile(
@@ -547,8 +550,8 @@ class _AbsencesCard extends StatelessWidget {
               leading:
                   Icon(Icons.warning_amber, color: theme.colorScheme.error),
               title: Text(open == 1
-                  ? "Eine Absenz wartet auf eine Entschuldigung"
-                  : "$open Absenzen warten auf eine Entschuldigung"),
+                  ? tr("Eine Absenz wartet auf eine Entschuldigung")
+                  : tr("{0} Absenzen warten auf eine Entschuldigung", [open])),
             ),
         ],
       ],
@@ -573,9 +576,10 @@ class _HolidaysCard extends StatelessWidget {
     final lastDay = SchoolYear.lastDay(data.lastSchoolDay, now: data.now);
 
     return _WidgetCard(
-      title: "Ferien",
+      title: tr("Ferien"),
       icon: Icons.beach_access_outlined,
-      emptyText: "Keine Ferien eingetragen – in den Einstellungen nachtragen.",
+      emptyText:
+          tr("Keine Ferien eingetragen – in den Einstellungen nachtragen."),
       children: [
         for (final countdown in [holidays, lastDay].whereType<Countdown>())
           ListTile(
@@ -617,10 +621,10 @@ class _MessagesCard extends StatelessWidget {
     }
 
     return _WidgetCard(
-      title: "Mitteilungen",
+      title: tr("Mitteilungen"),
       icon: Icons.mail_outline,
       onTapTitle: onOpenMessages,
-      emptyText: "Keine ungelesenen Mitteilungen.",
+      emptyText: tr("Keine ungelesenen Mitteilungen."),
       trailing: total == 0
           ? null
           : Text("$total", style: const TextStyle(fontWeight: FontWeight.bold)),
@@ -676,10 +680,10 @@ class _DaysChip extends StatelessWidget {
           ),
           Text(
             days <= 0
-                ? "heute"
+                ? tr("heute")
                 : days == 1
-                    ? "Tag"
-                    : "Tage",
+                    ? tr("Tag")
+                    : tr("Tage"),
             style: theme.textTheme.labelSmall?.copyWith(color: text),
           ),
         ],

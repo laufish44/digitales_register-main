@@ -25,6 +25,7 @@
 /// about the redux store.
 library;
 
+import 'package:dr/i18n.dart';
 import 'dart:developer';
 
 import 'package:dr/data.dart';
@@ -33,6 +34,7 @@ import 'package:dr/notifications/notification_service.dart';
 import 'package:dr/notifications/notification_store.dart';
 import 'package:dr/reducer/calendar.dart' show parseCalendarResponse;
 import 'package:dr/reducer/grades.dart' show parseGradeAll;
+import 'package:dr/reminder_kind.dart';
 import 'package:dr/settings_sync.dart' show isSettingsSyncText;
 import 'package:dr/stats.dart';
 import 'package:dr/utc_date_time.dart';
@@ -42,7 +44,9 @@ import 'package:dr/util.dart';
 /// first instead of stacking up.
 const eveningSummaryNotificationId = 0x7ffffff0;
 
-const _weekdays = [
+List<String> get _weekdays => [for (final d in _weekdaysDe) tr(d)];
+
+const _weekdaysDe = [
   "Montag",
   "Dienstag",
   "Mittwoch",
@@ -105,8 +109,8 @@ class EveningSummary {
         final subject = nick(getString(rawItem["label"]) ?? "");
         if (type == "gradeGroup") {
           if (rawItem["homework"] == 0) {
-            tests.add(
-                "${getString(rawItem["title"]) ?? "Test"} in $subject".trim());
+            tests.add(tr("{0} in {1}",
+                [getString(rawItem["title"]) ?? tr("Test"), subject]).trim());
           } else {
             homework.add(subject);
           }
@@ -114,7 +118,19 @@ class EveningSummary {
           homework.add(subject);
         } else if (type == "homework") {
           final text = getString(rawItem["subtitle"]) ?? "";
-          if (!isSettingsSyncText(text)) reminders++;
+          if (isSettingsSyncText(text)) continue;
+          // #32: a test one entered counts as a test, a plain reminder not
+          // at all.
+          switch (reminderKindOfText(text)) {
+            case ReminderKind.test:
+              tests.add(
+                  "${stripReminderKind(text).split("[#").first.trim()} in $subject"
+                      .trim());
+            case ReminderKind.memo:
+              break;
+            case ReminderKind.homework:
+              reminders++;
+          }
         }
       }
     }
@@ -123,15 +139,20 @@ class EveningSummary {
       return null;
     }
     final parts = [
-      if (lessons > 0) lessons == 1 ? "1 Stunde" : "$lessons Stunden",
+      if (lessons > 0)
+        lessons == 1 ? tr("1 Stunde") : tr("{0} Stunden", [lessons]),
       ...tests,
       if (homework.isNotEmpty)
-        "Hausaufgabe in ${homework.where((s) => s.isNotEmpty).toSet().join(", ")}",
+        tr("Hausaufgabe in {0}",
+            [homework.where((s) => s.isNotEmpty).toSet().join(", ")]),
       if (reminders > 0)
-        reminders == 1 ? "1 Erinnerung" : "$reminders Erinnerungen",
+        reminders == 1
+            ? tr("1 Erinnerung")
+            : tr("{0} Erinnerungen", [reminders]),
     ];
     return (
-      title: "Morgen, ${_weekdays[day.weekday - 1]} ${day.day}.${day.month}.",
+      title: tr("Morgen, {0} {1}.{2}.",
+          [_weekdays[day.weekday - 1], day.day, day.month]),
       body: parts.join(" · "),
     );
   }
@@ -229,6 +250,6 @@ String formatAverageChange(AverageChange change) {
   String f(double v) => (v / 100).toStringAsFixed(2).replaceAll(".", ",");
   final before = change.before;
   return before == null
-      ? "Schnitt ${f(change.after)}"
-      : "Schnitt ${f(before)} → ${f(change.after)}";
+      ? tr("Schnitt {0}", [f(change.after)])
+      : tr("Schnitt {0} → {1}", [f(before), f(change.after)]);
 }

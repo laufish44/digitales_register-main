@@ -18,6 +18,7 @@
 /// Offers an available update and shows the download progress.
 library;
 
+import 'package:dr/i18n.dart';
 import 'package:dr/ui/simple_markdown.dart';
 import 'package:dr/update/update_service.dart';
 import 'package:dr/util.dart';
@@ -105,12 +106,12 @@ class _UpdateDialogState extends State<_UpdateDialog> {
   Widget build(BuildContext context) {
     final build = widget.info.build;
     return AlertDialog(
-      title: Text("Version ${widget.info.version} verfügbar"),
+      title: Text(tr("Version {0} verfügbar", [widget.info.version])),
       content: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text("Installiert: $appVersion"),
+          Text(tr("Installiert: {0}", [appVersion])),
           if (widget.info.notes != null && widget.info.notes!.trim().isNotEmpty)
             Padding(
               padding: const EdgeInsets.only(top: 12),
@@ -126,10 +127,10 @@ class _UpdateDialogState extends State<_UpdateDialog> {
               ),
             ),
           if (build == null)
-            const Padding(
+            Padding(
               padding: EdgeInsets.only(top: 12),
               child: Text(
-                "Für dieses Betriebssystem wird kein Download angeboten.",
+                tr("Für dieses Betriebssystem wird kein Download angeboten."),
               ),
             ),
           if (downloading) ...[
@@ -138,7 +139,7 @@ class _UpdateDialogState extends State<_UpdateDialog> {
             const SizedBox(height: 8),
             Text(
               progress == null
-                  ? "Wird heruntergeladen …"
+                  ? tr("Wird heruntergeladen …")
                   : "${(progress! * 100).round()} %",
             ),
           ],
@@ -159,7 +160,7 @@ class _UpdateDialogState extends State<_UpdateDialog> {
           onPressed: downloading ? null : () => Navigator.pop(context),
           // Once the file is handed over there is nothing left to wait for.
           child: Text(
-            message != null && !messageIsError ? "Schließen" : "Später",
+            message != null && !messageIsError ? tr("Schließen") : tr("Später"),
           ),
         ),
         if (build != null)
@@ -167,8 +168,8 @@ class _UpdateDialogState extends State<_UpdateDialog> {
             onPressed: downloading ? null : _install,
             child: Text(
               message != null && !messageIsError
-                  ? "Erneut versuchen"
-                  : "Aktualisieren",
+                  ? tr("Erneut versuchen")
+                  : tr("Aktualisieren"),
             ),
           ),
       ],

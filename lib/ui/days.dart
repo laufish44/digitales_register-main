@@ -15,6 +15,7 @@
 // You should have received a copy of the GNU General Public License
 // along with digitales_register.  If not, see <http://www.gnu.org/licenses/>.
 
+import 'package:dr/i18n.dart';
 import 'package:badges/badges.dart' as badge;
 import 'package:built_collection/built_collection.dart';
 import 'package:deleteable_tile/deleteable_tile.dart';
@@ -32,6 +33,7 @@ import 'package:dr/container/sidebar_container.dart';
 import 'package:dr/data.dart';
 import 'package:dr/main.dart';
 import 'package:dr/middleware/middleware.dart';
+import 'package:dr/reminder_kind.dart';
 import 'package:dr/reminder_links.dart';
 import 'package:dr/ui/animated_linear_progress_indicator.dart';
 import 'package:dr/ui/attachment_actions.dart';
@@ -280,7 +282,7 @@ class _DaysWidgetState extends State<DaysWidget> {
         fullScreenBody = Padding(
           padding: const EdgeInsets.all(32),
           child: Text(
-            "Keine Einträge vorhanden",
+            tr("Keine Einträge vorhanden"),
             style: Theme.of(context).textTheme.headlineMedium,
             textAlign: TextAlign.center,
           ),
@@ -395,7 +397,7 @@ class _DaysWidgetState extends State<DaysWidget> {
             FloatingActionButton.extended(
               backgroundColor: Colors.red,
               icon: const Icon(Icons.arrow_drop_down),
-              label: const Text("Neue Einträge"),
+              label: Text(tr("Neue Einträge")),
               onPressed: () async {
                 await controller.scrollToIndex(
                   _targets.first,
@@ -406,7 +408,7 @@ class _DaysWidgetState extends State<DaysWidget> {
         ],
       ),
       homeAppBar: ResponsiveAppBar(
-        title: const PageTitle("Register"),
+        title: PageTitle(tr("Register")),
         actions: <Widget>[
           if (widget.vm.noInternet)
             TextButton(
@@ -415,9 +417,9 @@ class _DaysWidgetState extends State<DaysWidget> {
                 padding: const EdgeInsets.symmetric(horizontal: 16),
               ),
               onPressed: widget.refreshNoInternet,
-              child: const Row(
+              child: Row(
                 children: [
-                  Text("Keine Verbindung"),
+                  Text(tr("Keine Verbindung")),
                   SizedBox(width: 8),
                   Icon(Icons.refresh),
                 ],
@@ -425,7 +427,7 @@ class _DaysWidgetState extends State<DaysWidget> {
             ),
           IconButton(
             icon: const Icon(Icons.search),
-            tooltip: "Suchen",
+            tooltip: tr("Suchen"),
             onPressed: () => Navigator.of(context, rootNavigator: true).push(
               MaterialPageRoute<void>(builder: (_) => const SearchPage()),
             ),
@@ -497,7 +499,7 @@ class DashboardHeader extends StatelessWidget {
             child: ElevatedButton(
               onPressed: onSwitchFuture,
               child: Text(
-                future ? "Vergangenheit" : "Zukunft",
+                future ? tr("Vergangenheit") : tr("Zukunft"),
               ),
             ),
           ),
@@ -548,48 +550,115 @@ class DayWidget extends StatelessWidget {
     required this.showLastFetched,
   });
 
+  /// Asks for the text of an own entry.
+  ///
+  /// With [chooseKind] a switch below the text decides whether it is a
+  /// homework, a plain reminder or a test (#32); the returned text then
+  /// carries the kind's marker (reminder_kind.dart).
   Future<String?> showEnterReminderDialog(
     BuildContext context, {
     String initial = "",
-    String title = "Erinnerung",
+    String? title,
+    bool chooseKind = false,
+    ReminderKind initialKind = ReminderKind.homework,
   }) async {
     return showDialog(
       context: context,
       builder: (context) {
         String message = initial;
+        var kind = initialKind;
         final controller = TextEditingController(text: initial);
         return StatefulBuilder(builder: (context, setState) {
-          final save = message.trim().isEmpty || message == initial
+          final unchanged = message == initial && kind == initialKind;
+          final save = message.trim().isEmpty || unchanged
               ? null
-              : () => Navigator.pop(context, message);
+              : () => Navigator.pop(
+                    context,
+                    chooseKind ? withReminderKind(message, kind) : message,
+                  );
           return SubmitShortcut(
             onSubmit: save,
             child: InfoDialog(
-              title: Text(title),
-              content: TextField(
-                controller: controller,
-                autofocus: true,
-                maxLines: null,
-                textCapitalization: TextCapitalization.sentences,
-                onChanged: (msg) {
-                  setState(() => message = msg);
-                },
-                decoration: InputDecoration(
-                  hintText: 'zB. Hausaufgabe',
-                  helperText: submitShortcutHint,
-                ),
+              title: Text(title ?? tr("Eintrag")),
+              content: Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  TextField(
+                    controller: controller,
+                    autofocus: true,
+                    maxLines: null,
+                    textCapitalization: TextCapitalization.sentences,
+                    onChanged: (msg) {
+                      setState(() => message = msg);
+                    },
+                    decoration: InputDecoration(
+                      hintText: switch (kind) {
+                        ReminderKind.homework => tr("zB. Buch S. 42 Nr. 3"),
+                        ReminderKind.memo => tr("zB. Turnsachen mitnehmen"),
+                        ReminderKind.test => tr("zB. Test Kapitel 4"),
+                      },
+                      helperText: submitShortcutHint,
+                    ),
+                  ),
+                  if (chooseKind) ...[
+                    const SizedBox(height: 16),
+                    // Scales down on narrow phones instead of overflowing.
+                    FittedBox(
+                      fit: BoxFit.scaleDown,
+                      child: SegmentedButton<ReminderKind>(
+                        segments: [
+                          ButtonSegment(
+                            value: ReminderKind.homework,
+                            label: Text(tr("Hausaufgabe")),
+                            icon: Icon(Icons.assignment_outlined),
+                          ),
+                          ButtonSegment(
+                            value: ReminderKind.memo,
+                            label: Text(tr("Erinnerung")),
+                            icon: Icon(Icons.sticky_note_2_outlined),
+                          ),
+                          ButtonSegment(
+                            value: ReminderKind.test,
+                            label: Text(tr("Prüfung")),
+                            icon: Icon(Icons.warning_amber_rounded),
+                          ),
+                        ],
+                        selected: {kind},
+                        showSelectedIcon: false,
+                        onSelectionChanged: (selection) =>
+                            setState(() => kind = selection.first),
+                      ),
+                    ),
+                    const SizedBox(height: 8),
+                    Text(
+                      switch (kind) {
+                        ReminderKind.homework =>
+                          tr("Wie eine Hausaufgabe: zum Abhaken, zählt bei "
+                              "„Demnächst“ und im Wochenfortschritt."),
+                        ReminderKind.memo => tr(
+                            "Nur eine kleine Notiz auf der Hausaufgaben-Seite – "
+                            "zählt sonst nirgends."),
+                        ReminderKind.test =>
+                          tr("Eine Prüfung, die nicht im Register steht: rot "
+                              "markiert und zählt wie eine echte."),
+                      },
+                      style: Theme.of(context).textTheme.bodySmall,
+                    ),
+                  ],
+                ],
               ),
               actions: <Widget>[
                 TextButton(
                   onPressed: () {
                     Navigator.pop(context);
                   },
-                  child: const Text("Abbrechen"),
+                  child: Text(tr("Abbrechen")),
                 ),
                 ElevatedButton(
                   onPressed: save,
-                  child: const Text(
-                    "Speichern",
+                  child: Text(
+                    tr("Speichern"),
                   ),
                 ),
               ],
@@ -616,10 +685,14 @@ class DayWidget extends StatelessWidget {
 
   Future<void> _edit(BuildContext context, Homework reminder) async {
     final linkKey = linkKeyIn(reminder.subtitle);
+    final linked = linkKey != null;
     final text = await showEnterReminderDialog(
       context,
       initial: reminderTextOf(reminder.subtitle),
-      title: "Erinnerung bearbeiten",
+      title: tr("Eintrag bearbeiten"),
+      // A note to a teacher's entry stays a note.
+      chooseKind: !linked,
+      initialKind: reminderKindOf(reminder),
     );
     if (text == null) return;
     // Keep the link to the entry the reminder belongs to.
@@ -633,7 +706,7 @@ class DayWidget extends StatelessWidget {
   Future<void> _addNote(BuildContext context, Homework entry) async {
     final text = await showEnterReminderDialog(
       context,
-      title: "Notiz zu ${entry.label ?? entry.title}",
+      title: tr("Notiz zu {0}", [entry.label ?? entry.title]),
     );
     if (text == null) return;
     addReminderCallback(day, linkedReminderText(text, entry));
@@ -690,7 +763,8 @@ class DayWidget extends StatelessWidget {
                             ),
                             if (showLastFetched)
                               Text(
-                                "Zuletzt synchronisiert ${formatTimeAgo(day.lastRequested)}.",
+                                tr("Zuletzt synchronisiert {0}.",
+                                    [formatTimeAgo(day.lastRequested)]),
                                 style: Theme.of(context).textTheme.bodySmall,
                               ),
                           ],
@@ -732,7 +806,7 @@ class DayWidget extends StatelessWidget {
                               context: context,
                               builder: (context) {
                                 return InfoDialog(
-                                  title: const Text("Gelöschte Einträge"),
+                                  title: Text(tr("Gelöschte Einträge")),
                                   content: SingleChildScrollView(
                                     child: Column(
                                       children: day.deletedHomework
@@ -776,8 +850,11 @@ class DayWidget extends StatelessWidget {
                   onPressed: vm.noInternet
                       ? null
                       : () async {
-                          final message =
-                              await showEnterReminderDialog(context);
+                          final message = await showEnterReminderDialog(
+                            context,
+                            title: tr("Neuer Eintrag"),
+                            chooseKind: true,
+                          );
                           if (message != null) {
                             addReminderCallback(day, message);
                           }
@@ -908,23 +985,23 @@ class ItemWidget extends StatelessWidget {
         return InfoDialog(
           content: StatefulBuilder(
             builder: (context, setState) => SwitchListTile.adaptive(
-              title: const Text("Nie fragen"),
+              title: Text(tr("Nie fragen")),
               onChanged: (bool value) {
                 setState(() => ask = !value);
               },
               value: !ask,
             ),
           ),
-          title: const Text("Erinnerung löschen?"),
+          title: Text(tr("Erinnerung löschen?")),
           actions: <Widget>[
             TextButton(
               onPressed: () => Navigator.pop(context),
-              child: const Text("Abbrechen"),
+              child: Text(tr("Abbrechen")),
             ),
             ElevatedButton(
               onPressed: () => Navigator.pop(context, true),
-              child: const Text(
-                "Löschen",
+              child: Text(
+                tr("Löschen"),
               ),
             )
           ],
@@ -948,7 +1025,7 @@ class ItemWidget extends StatelessWidget {
                 Text(formatChanged(historyItem)),
                 if (historyItem.previousVersion != null)
                   ExpansionTile(
-                    title: const Text("Versionen"),
+                    title: Text(tr("Versionen")),
                     children: <Widget>[
                       ItemWidget(
                         item: historyItem,
@@ -1043,19 +1120,19 @@ class ItemWidget extends StatelessWidget {
       if (!isHistory && !isDeletedView && onEdit != null)
         IconButton(
           icon: const Icon(Icons.edit_outlined),
-          tooltip: "Bearbeiten",
+          tooltip: tr("Bearbeiten"),
           onPressed: onEdit,
         ),
       if (!isHistory && !isDeletedView && onAddNote != null)
         IconButton(
           icon: const Icon(Icons.note_add_outlined),
-          tooltip: "Eigene Notiz dazu",
+          tooltip: tr("Eigene Notiz dazu"),
           onPressed: onAddNote,
         ),
       if (!isHistory && !isDeletedView && onHide != null)
         IconButton(
           icon: const Icon(Icons.visibility_off_outlined),
-          tooltip: "Für mich ausblenden – zählt dann nirgends mehr",
+          tooltip: tr("Für mich ausblenden – zählt dann nirgends mehr"),
           onPressed: onHide,
         ),
     ];
@@ -1069,8 +1146,91 @@ class ItemWidget extends StatelessWidget {
     ];
   }
 
+  Future<void> _confirmAndDelete(
+      BuildContext context, Future<void> Function() delete) async {
+    if (askWhenDelete) {
+      final confirmationResult = await _showConfirmDelete(context);
+      if (confirmationResult.item1 != true) return;
+      if (!confirmationResult.item2) setDoNotAskWhenDelete!();
+    }
+    await delete();
+    removeThis!();
+  }
+
+  /// A plain reminder (#32): one small line instead of a card.
+  Widget _memo(BuildContext context) {
+    final theme = Theme.of(context);
+    final small = theme.textTheme.bodySmall;
+    return Deleteable(
+      key: ValueKey(item.id),
+      showEntryAnimation:
+          now.difference(item.firstSeen) < const Duration(seconds: 1),
+      builder: (context, delete) => Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 1),
+        child: Row(
+          children: [
+            Icon(Icons.sticky_note_2_outlined,
+                size: 16, color: theme.colorScheme.secondary),
+            const SizedBox(width: 8),
+            Expanded(
+              child: Opacity(
+                opacity: item.checked ? 0.5 : 1,
+                child: DefaultTextStyle.merge(
+                  style: small?.copyWith(
+                    decoration:
+                        item.checked ? TextDecoration.lineThrough : null,
+                  ),
+                  child: LinkText(_subtitle),
+                ),
+              ),
+            ),
+            if (onEdit != null)
+              IconButton(
+                visualDensity: VisualDensity.compact,
+                iconSize: 18,
+                icon: const Icon(Icons.edit_outlined),
+                tooltip: tr("Bearbeiten"),
+                onPressed: onEdit,
+              ),
+            if (item.checkable)
+              Checkbox(
+                visualDensity: VisualDensity.compact,
+                activeColor: Colors.green,
+                value: item.checked,
+                onChanged: noInternet ? null : (_) => toggleDone!(),
+              ),
+            if (item.deleteable)
+              IconButton(
+                visualDensity: VisualDensity.compact,
+                iconSize: 18,
+                icon: const Icon(Icons.close),
+                tooltip: tr("Löschen"),
+                onPressed: noInternet
+                    ? null
+                    : () => _confirmAndDelete(context, delete),
+              ),
+          ],
+        ),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
+    final kind = reminderKindOf(item);
+    if (kind == ReminderKind.memo && !isHistory && !isDeletedView) {
+      Widget memo = _memo(context);
+      if (controller != null && index != null) {
+        memo = AutoScrollTag(
+          index: index!,
+          key: ValueKey(index),
+          controller: controller!,
+          highlightColor: Colors.grey.withOpacity(0.5),
+          child: memo,
+        );
+      }
+      return memo;
+    }
     Widget child = Deleteable(
       // this is a new entry or a reminder the user has just entered
       showEntryAnimation:
@@ -1124,12 +1284,12 @@ class ItemWidget extends StatelessWidget {
                                       ),
                                       badgeContent: Text(
                                         isHistory && isCurrent
-                                            ? "aktuell"
+                                            ? tr("aktuell")
                                             : item.isNew
-                                                ? "neu"
+                                                ? tr("neu")
                                                 : item.deleted
-                                                    ? "gelöscht"
-                                                    : "geändert",
+                                                    ? tr("gelöscht")
+                                                    : tr("geändert"),
                                         style: const TextStyle(
                                             color: Colors.white),
                                       ),
@@ -1139,7 +1299,9 @@ class ItemWidget extends StatelessWidget {
                             ),
                           ListTile(
                             contentPadding: EdgeInsets.zero,
-                            title: Text(item.title),
+                            title: Text(kind == ReminderKind.test
+                                ? tr("Prüfung (selbst eingetragen)")
+                                : item.title),
                             subtitle: _subtitle.isNullOrEmpty
                                 ? null
                                 : LinkText(_subtitle),
@@ -1210,8 +1372,8 @@ class ItemWidget extends StatelessWidget {
                     padding: const EdgeInsets.all(8.0),
                     child: Text(
                         item.gradeGroupSubmissions!.length == 1
-                            ? "Anhang"
-                            : "Anhänge",
+                            ? tr("Anhang")
+                            : tr("Anhänge"),
                         style: Theme.of(context).textTheme.titleMedium),
                   ),
                 ),
@@ -1291,12 +1453,12 @@ class _HiddenButton extends StatelessWidget {
         foregroundColor: theme.colorScheme.onSurface.withValues(alpha: 0.6),
       ),
       icon: const Icon(Icons.visibility_off_outlined, size: 16),
-      label: Text("${hidden.length} ausgeblendet",
+      label: Text(tr("{0} ausgeblendet", [hidden.length]),
           style: theme.textTheme.labelMedium),
       onPressed: () => showDialog<void>(
         context: context,
         builder: (context) => InfoDialog(
-          title: const Text("Ausgeblendet"),
+          title: Text(tr("Ausgeblendet")),
           content: SizedBox(
             width: 420,
             child: Column(
@@ -1304,8 +1466,8 @@ class _HiddenButton extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  "Diese Einträge zählen für dich nicht: keine rote Markierung "
-                  "im Kalender, nicht in „Demnächst“, nicht in den Widgets.",
+                  tr("Diese Einträge zählen für dich nicht: keine rote Markierung "
+                      "im Kalender, nicht in „Demnächst“, nicht in den Widgets."),
                   style: theme.textTheme.bodySmall,
                 ),
                 const SizedBox(height: 8),
@@ -1330,7 +1492,7 @@ class _HiddenButton extends StatelessWidget {
                               onShow(entry);
                               Navigator.pop(context);
                             },
-                      child: const Text("Einblenden"),
+                      child: Text(tr("Einblenden")),
                     ),
                   ),
               ],
@@ -1359,10 +1521,14 @@ class DayKind {
   /// "Schulsamstag – Unterricht wie Freitag, 1.–5. Stunde".
   factory DayKind.extraSchoolDay(ExtraSchoolDay extra) => DayKind._(
       extra.timetableOf == null
-          ? "${extra.name} – ausnahmsweise Schule"
-          : "${extra.name} – Unterricht wie "
-              "${ExtraSchoolDay.weekdayNames[extra.timetableOf]}"
-              "${extra.lastHour == null ? "" : ", 1.–${extra.lastHour}. Stunde"}",
+          ? tr("{0} – ausnahmsweise Schule", [tr(extra.name)])
+          : tr("{0} – Unterricht wie " "{1}" "{2}", [
+              tr(extra.name),
+              ExtraSchoolDay.weekdayNames[extra.timetableOf],
+              extra.lastHour == null
+                  ? ""
+                  : tr(", 1.–{0}. Stunde", [extra.lastHour])
+            ]),
       Icons.priority_high_rounded,
       _extra,
       isExtraSchoolDay: true);
@@ -1386,7 +1552,7 @@ DayKind dayKind(UtcDateTime date, Iterable<HolidayPeriod> holidays) {
   final extra = extraSchoolDay(day);
   if (extra != null) return DayKind.extraSchoolDay(extra);
   for (final holiday in holidays) {
-    if (holiday.contains(day)) return DayKind.holiday(holiday.name);
+    if (holiday.contains(day)) return DayKind.holiday(tr(holiday.name));
   }
   if (day.weekday == DateTime.saturday || day.weekday == DateTime.sunday) {
     return DayKind.weekend;
@@ -1397,24 +1563,28 @@ DayKind dayKind(UtcDateTime date, Iterable<HolidayPeriod> holidays) {
 String formatChanged(Homework hw) {
   String date;
   if (hw.lastNotSeen == null) {
-    date =
-        "Vor ${DateFormat("EEEE, dd.MM, HH:mm,", "de").format(hw.firstSeen)}";
+    date = tr("Vor {0}",
+        [DateFormat("EEEE, dd.MM, HH:mm,", dateLocale).format(hw.firstSeen)]);
   } else if (toDate(hw.firstSeen) == toDate(hw.lastNotSeen!)) {
-    date = "Am ${DateFormat("EEEE, dd.MM,", "de").format(hw.firstSeen)}"
-        " zwischen ${DateFormat("HH:mm", "de").format(hw.lastNotSeen!)} und ${DateFormat("HH:mm", "de").format(hw.firstSeen)}";
+    date = tr("Am {0}" " zwischen {1} und {2}", [
+      DateFormat("EEEE, dd.MM,", dateLocale).format(hw.firstSeen),
+      DateFormat("HH:mm", dateLocale).format(hw.lastNotSeen!),
+      DateFormat("HH:mm", dateLocale).format(hw.firstSeen)
+    ]);
   } else {
-    date =
-        "Zwischen ${DateFormat("EEEE, dd.MM, HH:mm,", "de").format(hw.lastNotSeen!)} "
-        "und ${DateFormat("EEEE, dd.MM, HH:mm,", "de").format(hw.firstSeen)}";
+    date = tr("Zwischen {0} " "und {1}", [
+      DateFormat("EEEE, dd.MM, HH:mm,", dateLocale).format(hw.lastNotSeen!),
+      DateFormat("EEEE, dd.MM, HH:mm,", dateLocale).format(hw.firstSeen)
+    ]);
   }
   if (hw.deleted) {
-    return "$date gelöscht.";
+    return tr("{0} gelöscht.", [date]);
   } else if (hw.previousVersion == null) {
-    return "$date eingetragen.";
+    return tr("{0} eingetragen.", [date]);
   } else if (hw.previousVersion!.deleted) {
-    return "$date wiederhergestellt.";
+    return tr("{0} wiederhergestellt.", [date]);
   } else {
-    return "$date geändert.";
+    return tr("{0} geändert.", [date]);
   }
 }
 
@@ -1520,13 +1690,13 @@ class _LinkedReminders extends StatelessWidget {
                   ),
                 IconButton(
                   icon: const Icon(Icons.edit_outlined, size: 20),
-                  tooltip: "Bearbeiten",
+                  tooltip: tr("Bearbeiten"),
                   onPressed: onEdit == null ? null : () => onEdit!(reminder),
                 ),
                 if (reminder.deleteable)
                   IconButton(
                     icon: const Icon(Icons.close, size: 20),
-                    tooltip: "Löschen",
+                    tooltip: tr("Löschen"),
                     onPressed:
                         onRemove == null ? null : () => onRemove!(reminder),
                   ),

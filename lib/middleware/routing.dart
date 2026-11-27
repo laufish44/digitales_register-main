@@ -26,6 +26,9 @@ enum Pages {
   messages,
   statistics,
   settings,
+
+  /// "Mehr …" and the pages behind it (#38).
+  more,
 }
 
 // This allows tests to just include the routingMiddleware
@@ -51,7 +54,20 @@ final routingMiddleware =
       ..add(RoutingActionsNames.showCertificate, _showCertificate)
       ..add(RoutingActionsNames.showMessages, _showMessages)
       ..add(RoutingActionsNames.showStatistics, _showStatistics)
+      ..add(RoutingActionsNames.showMore, _showMore)
       ..add(RoutingActionsNames.showMessage, _showMessage);
+
+Future<void> _showMore(MiddlewareApi<AppState, AppStateBuilder, AppActions> api,
+    ActionHandler next, Action<void> action) async {
+  scaffoldKey!.currentState!
+      .selectContentWidget(const MorePageContainer(), Pages.more);
+  await next(action);
+}
+
+/// Opens [page] in the content area with "Mehr …" marked in the sidebar.
+void showMorePage(Widget page) {
+  scaffoldKey?.currentState?.selectContentWidget(page, Pages.more);
+}
 
 Future<void> _showLogin(
     MiddlewareApi<AppState, AppStateBuilder, AppActions> api,

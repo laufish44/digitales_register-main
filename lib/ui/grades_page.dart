@@ -15,6 +15,7 @@
 // You should have received a copy of the GNU General Public License
 // along with digitales_register.  If not, see <http://www.gnu.org/licenses/>.
 
+import 'package:dr/i18n.dart';
 import 'package:dr/ui/current_lesson.dart';
 import 'package:dr/app_state.dart';
 import 'package:dr/container/grades_chart_container.dart';
@@ -42,7 +43,7 @@ class GradesPage extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: ResponsiveAppBar(
-        title: const PageTitle("Noten"),
+        title: PageTitle(tr("Noten")),
         actions: <Widget>[
           if (!vm.singleSemester)
             DropdownButtonHideUnderline(
@@ -52,9 +53,9 @@ class GradesPage extends StatelessWidget {
                     .map(
                       (s) => DropdownMenuItem(
                         value: s,
-                        child: Text(
-                          s.name,
-                        ),
+                        // The name is also the semester's identity in the
+                        // stored state; only the label is translated.
+                        child: Text(tr(s.name)),
                       ),
                     )
                     .toList(),
@@ -88,7 +89,7 @@ class GradesPage extends StatelessWidget {
                             ListTile(
                               title: Row(
                                 children: [
-                                  const Text("Notendurchschnitt"),
+                                  Text(tr("Notendurchschnitt")),
                                   IconButton(
                                     icon: const Icon(Icons.settings),
                                     onPressed: showGradesSettings,

@@ -21,6 +21,7 @@
 /// groups (a class, a teacher), then the individual people within them.
 library;
 
+import 'package:dr/i18n.dart';
 import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
@@ -262,7 +263,7 @@ class _MessageComposePageState extends State<MessageComposePage> {
     setState(() {
       loadingDetails = false;
       if (details == null) {
-        error = "Die Empfänger konnten nicht geladen werden";
+        error = tr("Die Empfänger konnten nicht geladen werden");
       } else {
         detailGroups = details.groups;
         step = 1;
@@ -284,8 +285,8 @@ class _MessageComposePageState extends State<MessageComposePage> {
       !sending;
 
   String get _quoteTitle => widget.mode == ComposeMode.forward
-      ? "Weitergeleitete Mitteilung:"
-      : "Antwort auf die Mitteilung:";
+      ? tr("Weitergeleitete Mitteilung:")
+      : tr("Antwort auf die Mitteilung:");
 
   /// The original message as Quill operations, or null when it is not to be
   /// quoted.
@@ -350,14 +351,15 @@ class _MessageComposePageState extends State<MessageComposePage> {
                   child: CircularProgressIndicator(strokeWidth: 2),
                 )
               : const Icon(Icons.attach_file),
-          label: Text(uploading ? "Wird hochgeladen …" : "Datei anhängen"),
+          label:
+              Text(uploading ? tr("Wird hochgeladen …") : tr("Datei anhängen")),
         ),
         if (widget.source != null && widget.mode != ComposeMode.newMessage)
           SwitchListTile(
             contentPadding: EdgeInsets.zero,
             title: Text(widget.mode == ComposeMode.forward
-                ? "Ursprüngliche Mitteilung unten anfügen"
-                : "Mitteilung, auf die du antwortest, unten anfügen"),
+                ? tr("Ursprüngliche Mitteilung unten anfügen")
+                : tr("Mitteilung, auf die du antwortest, unten anfügen")),
             subtitle: includeQuote
                 ? Text(
                     "$_quoteTitle ${plainTextOfMessage(widget.source!.text)}",
@@ -377,20 +379,25 @@ class _MessageComposePageState extends State<MessageComposePage> {
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
-        title: const Text("Mitteilung senden?"),
+        title: Text(tr("Mitteilung senden?")),
         content: Text(
-          "Die Mitteilung geht an $_selectedRecipientCount "
-          "${_selectedRecipientCount == 1 ? "Person" : "Personen"} "
-          "und kann nicht zurückgenommen werden.",
+          tr(
+              "Die Mitteilung geht an {0} "
+              "{1} "
+              "und kann nicht zurückgenommen werden.",
+              [
+                _selectedRecipientCount,
+                _selectedRecipientCount == 1 ? tr("Person") : tr("Personen")
+              ]),
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context, false),
-            child: const Text("Abbrechen"),
+            child: Text(tr("Abbrechen")),
           ),
           ElevatedButton(
             onPressed: () => Navigator.pop(context, true),
-            child: const Text("Senden"),
+            child: Text(tr("Senden")),
           ),
         ],
       ),
@@ -430,11 +437,11 @@ class _MessageComposePageState extends State<MessageComposePage> {
       appBar: AppBar(
         title: Text(
           step == 0
-              ? "Empfänger wählen"
+              ? tr("Empfänger wählen")
               : switch (widget.mode) {
-                  ComposeMode.reply => "Antworten",
-                  ComposeMode.forward => "Weiterleiten",
-                  ComposeMode.newMessage => "Neue Mitteilung",
+                  ComposeMode.reply => tr("Antworten"),
+                  ComposeMode.forward => tr("Weiterleiten"),
+                  ComposeMode.newMessage => tr("Neue Mitteilung"),
                 },
         ),
         leading: IconButton(
@@ -449,15 +456,15 @@ class _MessageComposePageState extends State<MessageComposePage> {
           if (draftRestored)
             MaterialBanner(
               leading: const Icon(Icons.drafts_outlined),
-              content: const Text("Dein Entwurf von zuletzt ist wieder da."),
+              content: Text(tr("Dein Entwurf von zuletzt ist wieder da.")),
               actions: [
                 TextButton(
                   onPressed: _discardDraft,
-                  child: const Text("Verwerfen"),
+                  child: Text(tr("Verwerfen")),
                 ),
                 TextButton(
                   onPressed: () => setState(() => draftRestored = false),
-                  child: const Text("OK"),
+                  child: Text(tr("OK")),
                 ),
               ],
             ),
@@ -468,7 +475,7 @@ class _MessageComposePageState extends State<MessageComposePage> {
               actions: [
                 TextButton(
                   onPressed: () => setState(() => error = null),
-                  child: const Text("OK"),
+                  child: Text(tr("OK")),
                 ),
               ],
             ),
@@ -491,7 +498,7 @@ class _MessageComposePageState extends State<MessageComposePage> {
                       child: CircularProgressIndicator(strokeWidth: 2),
                     )
                   : const Icon(Icons.arrow_forward),
-              label: const Text("Weiter"),
+              label: Text(tr("Weiter")),
             )
           : ListenableBuilder(
               listenable: Listenable.merge([subjectController, textController]),
@@ -504,7 +511,7 @@ class _MessageComposePageState extends State<MessageComposePage> {
                         child: CircularProgressIndicator(strokeWidth: 2),
                       )
                     : const Icon(Icons.send),
-                label: const Text("Senden"),
+                label: Text(tr("Senden")),
               ),
             ),
     );
@@ -520,8 +527,8 @@ class _MessageComposePageState extends State<MessageComposePage> {
             autofocus: true,
             textCapitalization: TextCapitalization.words,
             decoration: InputDecoration(
-              labelText: "Empfänger suchen",
-              hintText: "Name, Klasse, ...",
+              labelText: tr("Empfänger suchen"),
+              hintText: tr("Name, Klasse, ..."),
               prefixIcon: const Icon(Icons.search),
               suffixIcon: searching
                   ? const Padding(
@@ -566,10 +573,10 @@ class _MessageComposePageState extends State<MessageComposePage> {
                     padding: const EdgeInsets.all(24),
                     child: Text(
                       searchController.text.trim().length < 2
-                          ? "Tippe mindestens zwei Zeichen, um zu suchen."
+                          ? tr("Tippe mindestens zwei Zeichen, um zu suchen.")
                           : searching
                               ? ""
-                              : "Keine Empfänger gefunden.",
+                              : tr("Keine Empfänger gefunden."),
                       textAlign: TextAlign.center,
                     ),
                   ),
@@ -610,15 +617,15 @@ class _MessageComposePageState extends State<MessageComposePage> {
           controller: subjectController,
           textCapitalization: TextCapitalization.sentences,
           textInputAction: TextInputAction.next,
-          decoration: const InputDecoration(labelText: "Betreff"),
+          decoration: InputDecoration(labelText: tr("Betreff")),
         ),
         const SizedBox(height: 12),
         TextField(
           controller: textController,
           textCapitalization: TextCapitalization.sentences,
           keyboardType: TextInputType.multiline,
-          decoration: const InputDecoration(
-            labelText: "Nachricht",
+          decoration: InputDecoration(
+            labelText: tr("Nachricht"),
             alignLabelWithHint: true,
           ),
           minLines: 6,
@@ -630,7 +637,7 @@ class _MessageComposePageState extends State<MessageComposePage> {
         if (types != null && types!.types.length > 1)
           DropdownButtonFormField<MessageSendType>(
             value: selectedType,
-            decoration: const InputDecoration(labelText: "Art"),
+            decoration: InputDecoration(labelText: tr("Art")),
             items: [
               for (final type in types!.types)
                 DropdownMenuItem(value: type, child: Text(type.label)),
@@ -641,7 +648,7 @@ class _MessageComposePageState extends State<MessageComposePage> {
           const SizedBox(height: 12),
           DropdownButtonFormField<MessagePermission>(
             value: selectedPermission,
-            decoration: const InputDecoration(labelText: "Sichtbarkeit"),
+            decoration: InputDecoration(labelText: tr("Sichtbarkeit")),
             items: [
               for (final permission in types!.permissions)
                 DropdownMenuItem(
@@ -655,7 +662,7 @@ class _MessageComposePageState extends State<MessageComposePage> {
           children: [
             Expanded(
               child: Text(
-                "Empfänger ($_selectedRecipientCount)",
+                tr("Empfänger ({0})", [_selectedRecipientCount]),
                 style: Theme.of(context).textTheme.titleMedium,
               ),
             ),
@@ -667,7 +674,7 @@ class _MessageComposePageState extends State<MessageComposePage> {
                   }
                 }
               }),
-              child: const Text("Alle"),
+              child: Text(tr("Alle")),
             ),
             TextButton(
               onPressed: () => setState(() {
@@ -677,7 +684,7 @@ class _MessageComposePageState extends State<MessageComposePage> {
                   }
                 }
               }),
-              child: const Text("Keine"),
+              child: Text(tr("Keine")),
             ),
           ],
         ),
@@ -685,7 +692,10 @@ class _MessageComposePageState extends State<MessageComposePage> {
           ExpansionTile(
             title: Text(group.label),
             subtitle: Text(
-              "${group.details.where((d) => d.selected).length} von ${group.details.length} ausgewählt",
+              tr("{0} von {1} ausgewählt", [
+                group.details.where((d) => d.selected).length,
+                group.details.length
+              ]),
             ),
             children: [
               for (final detail in group.details)

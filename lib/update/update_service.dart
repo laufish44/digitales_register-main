@@ -48,6 +48,7 @@
 ///  * everything else: open the download page in the browser.
 library;
 
+import 'package:dr/i18n.dart';
 import 'dart:async';
 import 'dart:convert';
 import 'dart:developer';
@@ -195,15 +196,15 @@ class UpdateService {
     String? currentVersion,
   }) async {
     if (baseUrl.trim().isEmpty) {
-      return const UpdateCheckResult.failed(
-        "Es ist keine Quelle für Releases eingetragen.",
+      return UpdateCheckResult.failed(
+        tr("Es ist keine Quelle für Releases eingetragen."),
       );
     }
     final current = AppVersion.tryParse(currentVersion ?? appVersion);
     if (current == null) {
       log("cannot parse the running version, skipping the update check");
-      return const UpdateCheckResult.failed(
-        "Die installierte Version lässt sich nicht bestimmen.",
+      return UpdateCheckResult.failed(
+        tr("Die installierte Version lässt sich nicht bestimmen."),
       );
     }
 
@@ -221,14 +222,14 @@ class UpdateService {
       if (response.statusCode != 200) {
         log("update check: server answered ${response.statusCode} for $uri");
         return UpdateCheckResult.failed(
-          "Die Quelle antwortet mit Fehler ${response.statusCode}.",
+          tr("Die Quelle antwortet mit Fehler {0}.", [response.statusCode]),
         );
       }
       final decoded = json.decode(utf8.decode(response.bodyBytes));
       final manifest = getMap(decoded);
       if (manifest == null) {
-        return const UpdateCheckResult.failed(
-          "Die Antwort der Quelle war nicht lesbar.",
+        return UpdateCheckResult.failed(
+          tr("Die Antwort der Quelle war nicht lesbar."),
         );
       }
 
@@ -241,13 +242,13 @@ class UpdateService {
       return UpdateCheckResult.available(info);
     } on TimeoutException {
       log("update check timed out for $uri");
-      return const UpdateCheckResult.failed(
-        "Die Quelle für Releases antwortet nicht.",
+      return UpdateCheckResult.failed(
+        tr("Die Quelle für Releases antwortet nicht."),
       );
     } catch (e) {
       log("update check failed", error: e);
-      return const UpdateCheckResult.failed(
-        "Die Quelle für Releases ist nicht erreichbar.",
+      return UpdateCheckResult.failed(
+        tr("Die Quelle für Releases ist nicht erreichbar."),
       );
     }
   }
@@ -375,8 +376,8 @@ class UpdateService {
       file = await _downloadTo(build, onProgress);
     } catch (e) {
       log("update download failed", error: e);
-      return const UpdateDownloadResult.failed(
-        "Der Download ist fehlgeschlagen.",
+      return UpdateDownloadResult.failed(
+        tr("Der Download ist fehlgeschlagen."),
       );
     }
 
@@ -385,8 +386,8 @@ class UpdateService {
       if (actual.toLowerCase() != build.sha256Hash!.toLowerCase()) {
         await file.delete();
         log("update rejected: sha256 mismatch");
-        return const UpdateDownloadResult.failed(
-          "Die heruntergeladene Datei ist beschädigt und wurde verworfen.",
+        return UpdateDownloadResult.failed(
+          tr("Die heruntergeladene Datei ist beschädigt und wurde verworfen."),
         );
       }
     }
@@ -398,7 +399,7 @@ class UpdateService {
       exit(0);
     }
     if (Platform.isAndroid && await _installThroughSession(file)) {
-      return const UpdateDownloadResult.handedOver(androidSessionNote);
+      return UpdateDownloadResult.handedOver(androidSessionNote);
     }
 
     final result = await openFileWithDefaultApp(file.path);
@@ -414,7 +415,7 @@ class UpdateService {
       // Handing the APK over looks like success even when Android refuses to
       // show the installer, because the intent is accepted either way. Say what
       // should happen next instead of closing the dialog on a promise.
-      return const UpdateDownloadResult.handedOver(androidHandOverNote);
+      return UpdateDownloadResult.handedOver(androidHandOverNote);
     }
     return const UpdateDownloadResult.handedOver();
   }
@@ -464,21 +465,21 @@ class UpdateService {
   }
 
   /// Shown on Android after the update went to the PackageInstaller.
-  static const androidSessionNote =
+  static String get androidSessionNote => tr(
       "Das Update wird installiert. Fragt Android nach, bitte bestätigen – "
       "ab Android 12 ist das nur beim ersten Mal nötig, danach installieren "
       "sich Updates ohne Nachfrage.\n\n"
-      "Die App schließt sich dabei; eine Benachrichtigung öffnet sie wieder.";
+      "Die App schließt sich dabei; eine Benachrichtigung öffnet sie wieder.");
 
   /// Shown on Android after the APK was handed to the system.
   ///
   /// Not an error — there is no way to observe whether the installer actually
   /// appeared, so the dialog stays open with an explanation instead.
-  static const androidHandOverNote =
+  static String get androidHandOverNote => tr(
       "Die Installation wurde an Android übergeben.\n\n"
       "Kommt keine Abfrage, erlaubt das Gerät Installationen aus dieser App "
       "noch nicht: Einstellungen → Apps → Spezieller App-Zugriff → "
-      "Unbekannte Apps installieren → Digitales Register → erlauben.";
+      "Unbekannte Apps installieren → Digitales Register → erlauben.");
 
   Future<File> _downloadTo(
     UpdateBuild build,

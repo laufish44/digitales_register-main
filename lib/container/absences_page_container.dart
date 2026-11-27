@@ -18,6 +18,7 @@
 import 'package:built_collection/built_collection.dart';
 import 'package:dr/actions/app_actions.dart';
 import 'package:dr/app_state.dart';
+import 'package:dr/extras.dart';
 import 'package:dr/lesson_times.dart';
 import 'package:dr/ui/absences_page.dart';
 import 'package:dr/utc_date_time.dart';
@@ -33,6 +34,7 @@ class AbsencesPageContainer extends StatelessWidget {
           state: vm.state,
           noInternet: vm.noInternet,
           entryEnabled: vm.entryEnabled,
+          planEnabled: vm.planEnabled,
           warningEnabled: vm.warningEnabled,
           warningThreshold: vm.warningThreshold,
           maxHour: vm.maxHour,
@@ -61,6 +63,7 @@ class AbsencesPageViewModel {
         entryEnabled = state.settingsState.absenceEntryEnabled &&
             !state.isDemo &&
             state.absencesState.canEdit,
+        planEnabled = state.settingsState.hasExtra(extraPlannedAbsences),
         warningEnabled = state.settingsState.absenceWarningEnabled,
         warningThreshold = state.settingsState.absenceWarningThreshold,
         budgetEnabled = state.settingsState.showAbsenceBudget,
@@ -74,6 +77,9 @@ class AbsencesPageViewModel {
 
   final AbsencesState state;
   final bool noInternet, entryEnabled, warningEnabled, budgetEnabled;
+
+  /// Planned absences are switched on (#30).
+  final bool planEnabled;
   final int warningThreshold, maxHour, weeklyLessons;
   final List<HolidayPeriod> holidays;
   final UtcDateTime? lastSchoolDay;
@@ -103,6 +109,7 @@ class AbsencesPageViewModel {
       other.state == state &&
       other.noInternet == noInternet &&
       other.entryEnabled == entryEnabled &&
+      other.planEnabled == planEnabled &&
       other.warningEnabled == warningEnabled &&
       other.warningThreshold == warningThreshold &&
       other.maxHour == maxHour &&

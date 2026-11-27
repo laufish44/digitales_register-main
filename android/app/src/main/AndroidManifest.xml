@@ -11,6 +11,14 @@
        to the second, and inexact alarms are far kinder to the battery. -->
   <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
   <uses-permission android:name="android.permission.WAKE_LOCK" />
+  <!-- 10.0.0: a planned absence (#30) is sent at the minute the first lesson
+       begins, which an inexact alarm cannot promise. USE_EXACT_ALARM is granted
+       on install from Android 13 on, SCHEDULE_EXACT_ALARM covers Android 12;
+       without either the app falls back to the 15 minute check. -->
+  <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" android:maxSdkVersion="32" />
+  <uses-permission android:name="android.permission.USE_EXACT_ALARM" />
+  <!-- The app lock (10.0.0). -->
+  <uses-permission android:name="android.permission.USE_BIOMETRIC" />
   <!-- Needed to hand a downloaded APK to the system installer. The upstream
        project removed this permission because Google Play does not accept it
        without a justification; this fork is installed from GitHub releases and

@@ -20,6 +20,7 @@
 /// review once it is over.
 library;
 
+import 'package:dr/i18n.dart';
 import 'package:dr/actions/app_actions.dart';
 import 'package:dr/app_state.dart';
 import 'package:dr/stats.dart';
@@ -62,8 +63,8 @@ class DashboardHints extends StatelessWidget {
                   margin: const EdgeInsets.only(bottom: 8),
                   child: ListTile(
                     leading: const Icon(Icons.auto_awesome),
-                    title: const Text("Das Schuljahr ist um!"),
-                    subtitle: const Text("Dein Rückblick wartet"),
+                    title: Text(tr("Das Schuljahr ist um!")),
+                    subtitle: Text(tr("Dein Rückblick wartet")),
                     trailing: const Icon(Icons.chevron_right),
                     onTap: () =>
                         Navigator.of(context, rootNavigator: true).push(
@@ -80,7 +81,9 @@ class DashboardHints extends StatelessWidget {
                   else
                     const Spacer(),
                   IconButton(
-                    tooltip: vm.$3 ? "Ausführliche Liste" : "Wochenübersicht",
+                    tooltip: vm.$3
+                        ? tr("Ausführliche Liste")
+                        : tr("Wochenübersicht"),
                     icon: Icon(vm.$3
                         ? Icons.view_agenda_outlined
                         : Icons.calendar_view_week_outlined),
@@ -99,8 +102,8 @@ class DashboardHints extends StatelessWidget {
                       const SizedBox(width: 6),
                       Expanded(
                         child: Text(
-                          "${_weekLabel(week.key, today)}: "
-                          "${week.value} Prüfungen",
+                          tr("{0}: " "{1} Prüfungen",
+                              [_weekLabel(week.key, today), week.value]),
                           style: theme.textTheme.bodyMedium
                               ?.copyWith(color: theme.colorScheme.error),
                         ),
@@ -118,7 +121,7 @@ class DashboardHints extends StatelessWidget {
   static String _weekLabel(UtcDateTime monday, UtcDateTime today) {
     final week = "KW ${ExamDensity.weekNumber(monday)}";
     if (monday == toMonday(UtcDateTime(today.year, today.month, today.day))) {
-      return "Diese Woche ($week)";
+      return tr("Diese Woche ({0})", [week]);
     }
     final friday = monday.add(const Duration(days: 4));
     return "$week (${monday.day}.${monday.month}.–${friday.day}.${friday.month}.)";
@@ -137,13 +140,13 @@ class WeekProgressBar extends StatelessWidget {
     final complete = progress.done == progress.total;
     final color = complete ? Colors.green : theme.colorScheme.primary;
     return Tooltip(
-      message: "Abgehakte Einträge von Montag bis Sonntag",
+      message: tr("Abgehakte Einträge von Montag bis Sonntag"),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            "Diese Woche ${progress.done}/${progress.total} erledigt"
-            "${complete ? " ✓" : ""}",
+            tr("Diese Woche {0}/{1} erledigt" "{2}",
+                [progress.done, progress.total, complete ? " ✓" : ""]),
             style: theme.textTheme.bodyMedium,
           ),
           const SizedBox(height: 4),

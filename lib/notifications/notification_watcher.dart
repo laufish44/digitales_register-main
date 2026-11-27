@@ -21,6 +21,7 @@
 /// Used by the app while it is running and by the Windows background service.
 library;
 
+import 'package:dr/i18n.dart';
 import 'dart:developer';
 
 import 'package:dr/notifications/notification_service.dart';
@@ -59,7 +60,7 @@ class NotificationWatcher {
         entries.add(
           _Entry(
             id: id,
-            title: getString(map["title"]) ?? "Digitales Register",
+            title: getString(map["title"]) ?? tr("Digitales Register"),
             subTitle: getString(map["subTitle"]),
             type: getString(map["type"]),
             subjectId: getInt(map["subjectId"]),
@@ -106,7 +107,7 @@ class NotificationWatcher {
       Map<dynamic, dynamic>? subjects;
       var subjectsLoaded = false;
       for (final entry in fresh) {
-        var body = entry.subTitle ?? "Neu im Digitalen Register";
+        var body = entry.subTitle ?? tr("Neu im Digitalen Register");
         if (entry.type == "grade" &&
             entry.subjectId != null &&
             loadSubjects != null) {
@@ -133,7 +134,7 @@ class NotificationWatcher {
     } else {
       await LocalNotificationService.show(
         id: _summaryNotificationId,
-        title: "${fresh.length} neue Benachrichtigungen",
+        title: tr("{0} neue Benachrichtigungen", [fresh.length]),
         body: fresh.take(3).map((e) => e.title).join(", "),
       );
     }

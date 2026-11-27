@@ -15,6 +15,7 @@
 // You should have received a copy of the GNU General Public License
 // along with digitales_register.  If not, see <http://www.gnu.org/licenses/>.
 
+import 'package:dr/i18n.dart';
 import 'package:dr/app_state.dart';
 import 'package:dr/container/grades_page_container.dart';
 import 'package:dr/container/insights_container.dart';
@@ -48,12 +49,12 @@ class SortedGradesWidget extends StatelessWidget {
       key: ValueKey(vm.semester),
       children: <Widget>[
         SwitchListTile.adaptive(
-          title: const Text("Noten nach Art sortieren"),
+          title: Text(tr("Noten nach Art sortieren")),
           onChanged: sortByTypeCallback,
           value: vm.sortByType,
         ),
         SwitchListTile.adaptive(
-          title: const Text("Gelöschte Noten anzeigen"),
+          title: Text(tr("Gelöschte Noten anzeigen")),
           onChanged: showCancelledCallback,
           value: vm.showCancelled!,
         ),
@@ -77,22 +78,22 @@ class SortedGradesWidget extends StatelessWidget {
             (element) => element.toLowerCase() == s.name.toLowerCase(),
           ),
         ))
-          const ListTile(
+          ListTile(
             title: Text(
-              "* Du hast dieses Fach aus dem Notendurchschnitt ausgeschlossen",
+              tr("* Du hast dieses Fach aus dem Notendurchschnitt ausgeschlossen"),
               style: TextStyle(color: Colors.grey),
             ),
           ),
         Padding(
           padding: const EdgeInsets.symmetric(vertical: 16),
           child: ListTile(
-            title: const Row(
+            title: Row(
               children: [
-                Text("Notenrechner"),
+                Text(tr("Notenrechner")),
               ],
             ),
             subtitle:
-                const Text("Berechne den Durchschnitt von beliebigen Noten"),
+                Text(tr("Berechne den Durchschnitt von beliebigen Noten")),
             onTap: showGradeCalculator,
           ),
         ),

@@ -69,11 +69,11 @@ Future<void> _addFutureAbsence(
     final error = _serverError(response);
     if (response == null || error != null) {
       showSnackBar(error == null
-          ? "Die Absenz konnte nicht eingetragen werden"
-          : "Die Absenz konnte nicht eingetragen werden: $error");
+          ? tr("Die Absenz konnte nicht eingetragen werden")
+          : tr("Die Absenz konnte nicht eingetragen werden: {0}", [error]));
       return;
     }
-    showSnackBar("Absenz vorentschuldigt");
+    showSnackBar(tr("Absenz vorentschuldigt"));
     await api.actions.absencesActions.load();
   } finally {
     await api.actions.absencesActions.setSubmitting(false);
@@ -91,7 +91,7 @@ Future<void> _removeFutureAbsence(
   if (raw == null) {
     // Loaded by an older version of the app that did not keep the original
     // json; a refresh brings it back with the raw data attached.
-    showSnackBar("Bitte lade die Absenzen neu und versuche es noch einmal");
+    showSnackBar(tr("Bitte lade die Absenzen neu und versuche es noch einmal"));
     await api.actions.absencesActions.load();
     return;
   }
@@ -105,11 +105,11 @@ Future<void> _removeFutureAbsence(
     final error = _serverError(response);
     if (response == null || error != null) {
       showSnackBar(error == null
-          ? "Die Absenz konnte nicht entfernt werden"
-          : "Die Absenz konnte nicht entfernt werden: $error");
+          ? tr("Die Absenz konnte nicht entfernt werden")
+          : tr("Die Absenz konnte nicht entfernt werden: {0}", [error]));
       return;
     }
-    showSnackBar("Vorentschuldigung entfernt");
+    showSnackBar(tr("Vorentschuldigung entfernt"));
     await api.actions.absencesActions.load();
   } finally {
     await api.actions.absencesActions.setSubmitting(false);
@@ -126,7 +126,7 @@ Future<void> _justifyAbsence(
   final payload = action.payload;
   final raw = payload.group.raw;
   if (raw == null) {
-    showSnackBar("Bitte lade die Absenzen neu und versuche es noch einmal");
+    showSnackBar(tr("Bitte lade die Absenzen neu und versuche es noch einmal"));
     await api.actions.absencesActions.load();
     return;
   }
@@ -167,11 +167,12 @@ Future<void> _justifyAbsence(
     final error = _serverError(response);
     if (response == null || error != null) {
       showSnackBar(error == null
-          ? "Die Entschuldigung konnte nicht gespeichert werden"
-          : "Die Entschuldigung konnte nicht gespeichert werden: $error");
+          ? tr("Die Entschuldigung konnte nicht gespeichert werden")
+          : tr("Die Entschuldigung konnte nicht gespeichert werden: {0}",
+              [error]));
       return;
     }
-    showSnackBar("Entschuldigung gespeichert");
+    showSnackBar(tr("Entschuldigung gespeichert"));
     await api.actions.absencesActions.load();
   } finally {
     await api.actions.absencesActions.setSubmitting(false);
@@ -182,7 +183,7 @@ Future<void> _justifyAbsence(
 bool _blockWriteInDemo(
     MiddlewareApi<AppState, AppStateBuilder, AppActions> api) {
   if (api.state.isDemo) {
-    showSnackBar("Im Demo-Modus nicht verfügbar");
+    showSnackBar(tr("Im Demo-Modus nicht verfügbar"));
     return true;
   }
   return false;

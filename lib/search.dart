@@ -24,6 +24,7 @@
 /// Free of Flutter so the matching can be tested on its own.
 library;
 
+import 'package:dr/i18n.dart';
 import 'package:dr/app_state.dart';
 import 'package:dr/data.dart';
 import 'package:dr/stats.dart';
@@ -43,17 +44,17 @@ extension SearchCategoryName on SearchCategory {
   String get label {
     switch (this) {
       case SearchCategory.message:
-        return "Mitteilungen";
+        return tr("Mitteilungen");
       case SearchCategory.entry:
-        return "Einträge";
+        return tr("Einträge");
       case SearchCategory.grade:
-        return "Noten";
+        return tr("Noten");
       case SearchCategory.subject:
-        return "Fächer";
+        return tr("Fächer");
       case SearchCategory.lesson:
-        return "Stundenplan";
+        return tr("Stundenplan");
       case SearchCategory.absence:
-        return "Absenzen";
+        return tr("Absenzen");
     }
   }
 }
@@ -171,7 +172,7 @@ class Search {
           title: entry.name,
           subtitle: [
             entry.subject,
-            if (entry.isExam) "Prüfung" else "Hausaufgabe",
+            if (entry.isExam) tr("Prüfung") else tr("Hausaufgabe"),
             _formatDate(entry.deadline),
           ].where((s) => s.isNotEmpty).join(" · "),
           score: score,
@@ -191,8 +192,8 @@ class Search {
             category: SearchCategory.subject,
             title: subject.name,
             subtitle: average == null
-                ? "Noch keine Noten"
-                : "Schnitt ${(average / 100).toStringAsFixed(2)}",
+                ? tr("Noch keine Noten")
+                : tr("Schnitt {0}", [(average / 100).toStringAsFixed(2)]),
             score: score,
           ));
         }
@@ -236,7 +237,7 @@ class Search {
             title: hour.subject,
             subtitle: [
               if (teachers.isNotEmpty) teachers,
-              if (rooms.isNotEmpty) "Raum $rooms",
+              if (rooms.isNotEmpty) tr("Raum {0}", [rooms]),
             ].join(" · "),
             score: score,
           ));
@@ -256,10 +257,10 @@ class Search {
           category: SearchCategory.absence,
           title: group.reason?.isNotEmpty == true
               ? group.reason!
-              : "Absenz ohne Grund",
+              : tr("Absenz ohne Grund"),
           subtitle: [
             if (first != null) _formatDate(first),
-            "${group.absences.length} Stunden",
+            tr("{0} Stunden", [group.absences.length]),
           ].join(" · "),
           score: score,
           date: first,

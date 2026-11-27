@@ -31,6 +31,7 @@
 /// or missing file simply leaves everything as it is.
 library;
 
+import 'package:dr/i18n.dart';
 import 'dart:async';
 import 'dart:convert';
 import 'dart:developer';
@@ -178,7 +179,7 @@ class RemoteConfig {
         final of = number(map?["timetableOf"]);
         extraDays.add(ExtraSchoolDay(
           date,
-          _string(map?["name"]) ?? "Zusätzlicher Schultag",
+          _string(map?["name"]) ?? tr("Zusätzlicher Schultag"),
           timetableOf: of != null && of >= 1 && of <= 7 ? of : null,
           lastHour: number(map?["lastHour"]),
         ));

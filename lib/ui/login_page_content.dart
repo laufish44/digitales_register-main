@@ -15,6 +15,7 @@
 // You should have received a copy of the GNU General Public License
 // along with digitales_register.  If not, see <http://www.gnu.org/licenses/>.
 
+import 'package:dr/i18n.dart';
 import 'package:collection/collection.dart';
 import 'package:dr/container/login_page.dart';
 import 'package:dr/ui/animated_linear_progress_indicator.dart';
@@ -90,7 +91,7 @@ class _LoginPageContentState extends State<LoginPageContent> {
         selectedPresetServer = Tuple2(school.key, school.value);
         _schoolController.text = school.key;
       } else {
-        _schoolController.text = "Andere Schule";
+        _schoolController.text = tr("Andere Schule");
       }
     }
     _schoolFocusNode.addListener(() {
@@ -115,7 +116,8 @@ class _LoginPageContentState extends State<LoginPageContent> {
       },
       child: Scaffold(
         appBar: AppBar(
-          title: Text(widget.vm.changePass ? 'Passwort ändern' : 'Login'),
+          title:
+              Text(widget.vm.changePass ? tr('Passwort ändern') : tr('Login')),
           automaticallyImplyLeading:
               widget.vm.changePass && !widget.vm.mustChangePass,
         ),
@@ -166,13 +168,13 @@ class _LoginPageContentState extends State<LoginPageContent> {
                                 });
                               },
                               decoration: InputDecoration(
-                                labelText: "Schule",
+                                labelText: tr("Schule"),
                                 errorText: !_schoolFocusNode.hasFocus &&
                                         _schoolController.text !=
-                                            "Andere Schule" &&
+                                            tr("Andere Schule") &&
                                         _schoolController.text.isNotEmpty &&
                                         selectedPresetServer == null
-                                    ? "Schule nicht gefunden"
+                                    ? tr("Schule nicht gefunden")
                                     : null,
                               ),
                             );
@@ -202,7 +204,7 @@ class _LoginPageContentState extends State<LoginPageContent> {
                                   .search(textEditingValue.text)
                                   .take(15)
                                   .map((e) => e.item),
-                              "Andere Schule",
+                              tr("Andere Schule"),
                             ];
                           },
                           onSelected: (option) {
@@ -212,7 +214,7 @@ class _LoginPageContentState extends State<LoginPageContent> {
                                 option,
                                 widget.vm.servers[option],
                               );
-                              if (option == "Andere Schule") {
+                              if (option == tr("Andere Schule")) {
                                 selectedPresetServer = null;
                                 _urlController.text = ".digitalesregister.it";
                                 _urlController.selection =
@@ -247,7 +249,7 @@ class _LoginPageContentState extends State<LoginPageContent> {
                             ),
                           );
                         },
-                        child: const Text("Feedback?"),
+                        child: Text(tr("Feedback?")),
                       ),
                     ),
                   ],
@@ -260,7 +262,7 @@ class _LoginPageContentState extends State<LoginPageContent> {
                           if (!widget.vm.changePass) ...[
                             TextField(
                               decoration:
-                                  const InputDecoration(labelText: 'Adresse'),
+                                  InputDecoration(labelText: tr('Adresse')),
                               controller: _urlController,
                               enabled: !widget.vm.loading,
                               keyboardType: TextInputType.url,
@@ -272,8 +274,8 @@ class _LoginPageContentState extends State<LoginPageContent> {
                             autofillHints: widget.vm.loading
                                 ? null
                                 : [AutofillHints.username],
-                            decoration: const InputDecoration(
-                                labelText: 'Benutzername'),
+                            decoration:
+                                InputDecoration(labelText: tr('Benutzername')),
                             controller: _usernameController,
                             enabled: !widget.vm.loading,
                           ),
@@ -283,8 +285,8 @@ class _LoginPageContentState extends State<LoginPageContent> {
                                 : [AutofillHints.password],
                             decoration: InputDecoration(
                                 labelText: widget.vm.changePass
-                                    ? 'Altes Passwort'
-                                    : 'Passwort'),
+                                    ? tr('Altes Passwort')
+                                    : tr('Passwort')),
                             controller: _passwordController,
                             obscureText: true,
                             enabled: !widget.vm.loading,
@@ -298,9 +300,7 @@ class _LoginPageContentState extends State<LoginPageContent> {
                                     const EdgeInsets.symmetric(horizontal: 16),
                               ),
                               onPressed: () => widget.onRequestPassReset(url),
-                              child: const Text(
-                                "Passwort vergessen",
-                              ),
+                              child: Text(tr("Passwort vergessen")),
                             ),
                           ),
                           if (widget.vm.changePass) ...[
@@ -308,10 +308,10 @@ class _LoginPageContentState extends State<LoginPageContent> {
                               height: 8,
                             ),
                             if (widget.vm.mustChangePass)
-                              const ListTile(
+                              ListTile(
                                 contentPadding: EdgeInsets.zero,
                                 title: Text(
-                                  "Du musst dein Passwort ändern:",
+                                  tr("Du musst dein Passwort ändern:"),
                                 ),
                               ),
                             Container(
@@ -323,22 +323,22 @@ class _LoginPageContentState extends State<LoginPageContent> {
                                 ),
                               ),
                               padding: const EdgeInsets.all(8),
-                              child: const Text(
-                                "Das neue Passwort muss:\n"
-                                "- mindestens 10 Zeichen lang sein\n"
-                                "- mindestens einen Großbuchstaben enthalten\n"
-                                "- mindestens einen Kleinbuchstaben enthalten\n"
-                                "- mindestens eine Zahl enthalten\n"
-                                "- mindestens ein Sonderzeichen enthalten\n"
-                                "- nicht mit dem alten Passwort übereinstimmen",
+                              child: Text(
+                                tr("Das neue Passwort muss:\n"
+                                    "- mindestens 10 Zeichen lang sein\n"
+                                    "- mindestens einen Großbuchstaben enthalten\n"
+                                    "- mindestens einen Kleinbuchstaben enthalten\n"
+                                    "- mindestens eine Zahl enthalten\n"
+                                    "- mindestens ein Sonderzeichen enthalten\n"
+                                    "- nicht mit dem alten Passwort übereinstimmen"),
                               ),
                             ),
                             TextField(
                               autofillHints: widget.vm.loading
                                   ? null
                                   : [AutofillHints.newPassword],
-                              decoration: const InputDecoration(
-                                  labelText: 'Neues Passwort'),
+                              decoration: InputDecoration(
+                                  labelText: tr('Neues Passwort')),
                               controller: _newPassword1Controller,
                               obscureText: true,
                               enabled: !widget.vm.loading,
@@ -355,10 +355,11 @@ class _LoginPageContentState extends State<LoginPageContent> {
                                   ? null
                                   : [AutofillHints.newPassword],
                               decoration: InputDecoration(
-                                labelText: 'Neues Passwort wiederholen',
+                                labelText: tr('Neues Passwort wiederholen'),
                                 errorText: newPasswordsMatch
                                     ? null
-                                    : "Die neuen Passwörter stimmen nicht überein",
+                                    : tr(
+                                        "Die neuen Passwörter stimmen nicht überein"),
                               ),
                               controller: _newPassword2Controller,
                               obscureText: true,
@@ -395,8 +396,8 @@ class _LoginPageContentState extends State<LoginPageContent> {
                                   },
                             child: Text(
                               widget.vm.changePass
-                                  ? 'Passwort ändern'
-                                  : 'Login',
+                                  ? tr('Passwort ändern')
+                                  : tr('Login'),
                             ),
                           ),
                           const Divider(),
@@ -405,9 +406,9 @@ class _LoginPageContentState extends State<LoginPageContent> {
                     ),
                   ),
                   SwitchListTile.adaptive(
-                    title: const Text("Angemeldet bleiben"),
-                    subtitle: const Text(
-                        "Deine Zugangsdaten werden lokal gespeichert"),
+                    title: Text(tr("Angemeldet bleiben")),
+                    subtitle:
+                        Text(tr("Deine Zugangsdaten werden lokal gespeichert")),
                     value: !safeMode,
                     onChanged: widget.vm.loading
                         ? null
@@ -424,7 +425,7 @@ class _LoginPageContentState extends State<LoginPageContent> {
                     ),
                     ListTile(
                       title: Text(
-                        "Andere Accounts",
+                        tr("Andere Accounts"),
                         style: Theme.of(context).textTheme.titleLarge,
                       ),
                     ),
@@ -446,7 +447,9 @@ class _LoginPageContentState extends State<LoginPageContent> {
                             padding: const EdgeInsets.all(8.0),
                             child: Text(
                               widget.vm.noInternet
-                                  ? 'Keine Verbindung mit "${widget.vm.url}" möglich. Bitte überprüfe deine Internetverbindung.\nWenn du "Andere Schule" ausgewählt hast, musst du eine gültige Adresse eingeben.'
+                                  ? tr(
+                                      'Keine Verbindung mit "{0}" möglich. Bitte überprüfe deine Internetverbindung.\nWenn du "Andere Schule" ausgewählt hast, musst du eine gültige Adresse eingeben.',
+                                      [widget.vm.url])
                                   : widget.vm.error!,
                               style: Theme.of(context)
                                   .textTheme

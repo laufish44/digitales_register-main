@@ -15,6 +15,7 @@
 // You should have received a copy of the GNU General Public License
 // along with digitales_register.  If not, see <http://www.gnu.org/licenses/>.
 
+import 'package:dr/i18n.dart';
 import 'dart:io';
 
 import 'package:deleteable_tile/deleteable_tile.dart';
@@ -27,6 +28,7 @@ import 'package:dr/diagnostics.dart';
 import 'package:dr/ui/feedback_dialog.dart';
 import 'package:dr/background/android_background.dart';
 import 'package:dr/fork_info.dart';
+import 'package:dr/ui/settings_extras.dart';
 import 'package:dr/lesson_times.dart';
 import 'package:dr/main.dart' show actions;
 import 'package:dr/school_year.dart';
@@ -141,7 +143,7 @@ class _WidgetSettingsTile extends StatelessWidget {
         if (type.supports(DashboardWidgetOption.includeExams))
           SwitchListTile.adaptive(
             dense: true,
-            title: const Text("Prüfungen und Tests"),
+            title: Text(tr("Prüfungen und Tests")),
             value: config.includeExams,
             onChanged: (value) =>
                 onChanged(config.rebuild((b) => b..includeExams = value)),
@@ -149,7 +151,7 @@ class _WidgetSettingsTile extends StatelessWidget {
         if (type.supports(DashboardWidgetOption.includeHomework))
           SwitchListTile.adaptive(
             dense: true,
-            title: const Text("Hausaufgaben"),
+            title: Text(tr("Hausaufgaben")),
             value: config.includeHomework,
             onChanged: (value) =>
                 onChanged(config.rebuild((b) => b..includeHomework = value)),
@@ -157,8 +159,8 @@ class _WidgetSettingsTile extends StatelessWidget {
         if (type.supports(DashboardWidgetOption.includeReminders))
           SwitchListTile.adaptive(
             dense: true,
-            title: const Text("Eigene Erinnerungen"),
-            subtitle: const Text("Was du dir selbst eingetragen hast"),
+            title: Text(tr("Eigene Erinnerungen")),
+            subtitle: Text(tr("Was du dir selbst eingetragen hast")),
             value: config.includeReminders,
             onChanged: (value) =>
                 onChanged(config.rebuild((b) => b..includeReminders = value)),
@@ -166,8 +168,8 @@ class _WidgetSettingsTile extends StatelessWidget {
         if (type.supports(DashboardWidgetOption.includeLessons))
           SwitchListTile.adaptive(
             dense: true,
-            title: const Text("Stundenplan"),
-            subtitle: const Text("Lädt zusätzlich die Kalenderwoche"),
+            title: Text(tr("Stundenplan")),
+            subtitle: Text(tr("Lädt zusätzlich die Kalenderwoche")),
             value: config.includeLessons,
             onChanged: (value) =>
                 onChanged(config.rebuild((b) => b..includeLessons = value)),
@@ -175,13 +177,13 @@ class _WidgetSettingsTile extends StatelessWidget {
         if (type.supports(DashboardWidgetOption.daysAhead))
           ListTile(
             dense: true,
-            title: Text("Vorschau: ${config.daysAhead} Tage"),
+            title: Text(tr("Vorschau: {0} Tage", [config.daysAhead])),
             subtitle: Slider(
               value: config.daysAhead.toDouble(),
               min: 1,
               max: 60,
               divisions: 59,
-              label: "${config.daysAhead} Tage",
+              label: tr("{0} Tage", [config.daysAhead]),
               onChanged: (value) => onChanged(
                   config.rebuild((b) => b..daysAhead = value.round())),
             ),
@@ -191,14 +193,15 @@ class _WidgetSettingsTile extends StatelessWidget {
             dense: true,
             title: Text(
               config.maxEntries == 0
-                  ? "Alle Einträge zeigen"
-                  : "Höchstens ${config.maxEntries} Einträge",
+                  ? tr("Alle Einträge zeigen")
+                  : tr("Höchstens {0} Einträge", [config.maxEntries]),
             ),
             subtitle: Slider(
               value: config.maxEntries.toDouble(),
               max: 15,
               divisions: 15,
-              label: config.maxEntries == 0 ? "alle" : "${config.maxEntries}",
+              label:
+                  config.maxEntries == 0 ? tr("alle") : "${config.maxEntries}",
               onChanged: (value) => onChanged(
                   config.rebuild((b) => b..maxEntries = value.round())),
             ),
@@ -206,8 +209,8 @@ class _WidgetSettingsTile extends StatelessWidget {
         if (type.supports(DashboardWidgetOption.compact))
           SwitchListTile.adaptive(
             dense: true,
-            title: const Text("Schmal"),
-            subtitle: const Text("Ohne die erklärende zweite Zeile"),
+            title: Text(tr("Schmal")),
+            subtitle: Text(tr("Ohne die erklärende zweite Zeile")),
             value: config.compact,
             onChanged: (value) =>
                 onChanged(config.rebuild((b) => b..compact = value)),
@@ -250,8 +253,8 @@ class _LessonTimeSettings extends StatelessWidget {
         Padding(
           padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
           child: Text(
-            "Nur diese Tabelle zählt. Die Zeiten, die das Register selbst "
-            "mitliefert, werden nicht verwendet.",
+            tr("Nur diese Tabelle zählt. Die Zeiten, die das Register selbst "
+                "mitliefert, werden nicht verwendet."),
             style: theme.textTheme.bodySmall,
           ),
         ),
@@ -259,7 +262,7 @@ class _LessonTimeSettings extends StatelessWidget {
           SizedBox(height: LessonTimes.spacingBefore(breaks[time.hour])),
           ListTile(
             dense: true,
-            title: Text("${time.hour}. Stunde"),
+            title: Text(tr("{0}. Stunde", [time.hour])),
             trailing: Text(
               time.rangeLabel,
               style: const TextStyle(fontWeight: FontWeight.w600),
@@ -275,7 +278,7 @@ class _LessonTimeSettings extends StatelessWidget {
             Expanded(
               child: TextButton.icon(
                 icon: const Icon(Icons.remove),
-                label: const Text("Weniger"),
+                label: Text(tr("Weniger")),
                 onPressed: sorted.length <= 1
                     ? null
                     : () => onChanged(sorted.sublist(0, sorted.length - 1)),
@@ -284,7 +287,7 @@ class _LessonTimeSettings extends StatelessWidget {
             Expanded(
               child: TextButton.icon(
                 icon: const Icon(Icons.add),
-                label: const Text("Stunde"),
+                label: Text(tr("Stunde")),
                 onPressed: sorted.length >= 14
                     ? null
                     : () => onChanged([...sorted, _nextLesson(sorted)]),
@@ -295,7 +298,7 @@ class _LessonTimeSettings extends StatelessWidget {
         ListTile(
           dense: true,
           leading: const Icon(Icons.restore),
-          title: const Text("Voreinstellung wiederherstellen"),
+          title: Text(tr("Voreinstellung wiederherstellen")),
           onTap: () => onChanged(List.of(defaultLessonTimes)),
         ),
       ],
@@ -333,16 +336,16 @@ Future<LessonTime?> _editLessonTime(
     context: context,
     builder: (context) => StatefulBuilder(
       builder: (context, setState) => AlertDialog(
-        title: Text("${time.hour}. Stunde"),
+        title: Text(tr("{0}. Stunde", [time.hour])),
         content: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
             ListTile(
               contentPadding: EdgeInsets.zero,
-              title: const Text("Beginn"),
+              title: Text(tr("Beginn")),
               trailing: Text(formatMinutesOfDay(start)),
               onTap: () async {
-                final picked = await pick(context, "Beginn", start);
+                final picked = await pick(context, tr("Beginn"), start);
                 if (picked == null) return;
                 setState(() {
                   start = picked;
@@ -354,10 +357,10 @@ Future<LessonTime?> _editLessonTime(
             ),
             ListTile(
               contentPadding: EdgeInsets.zero,
-              title: const Text("Ende"),
+              title: Text(tr("Ende")),
               trailing: Text(formatMinutesOfDay(end)),
               onTap: () async {
-                final picked = await pick(context, "Ende", end);
+                final picked = await pick(context, tr("Ende"), end);
                 if (picked == null || picked <= start) return;
                 setState(() => end = picked);
               },
@@ -367,7 +370,7 @@ Future<LessonTime?> _editLessonTime(
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context),
-            child: const Text("Abbrechen"),
+            child: Text(tr("Abbrechen")),
           ),
           ElevatedButton(
             onPressed: () => Navigator.pop(
@@ -376,7 +379,7 @@ Future<LessonTime?> _editLessonTime(
                 ..startMinutes = start
                 ..endMinutes = end),
             ),
-            child: const Text("Speichern"),
+            child: Text(tr("Speichern")),
           ),
         ],
       ),
@@ -396,24 +399,24 @@ class _HolidaySettings extends StatelessWidget {
     final sorted = List.of(holidays)
       ..sort((a, b) => a.start.compareTo(b.start));
     return ExpansionTile(
-      title: const Text("Ferien"),
+      title: Text(tr("Ferien")),
       subtitle: Text(
         sorted.isEmpty
-            ? "Keine eingetragen"
-            : "${sorted.length} Zeiträume – bitte einmal prüfen",
+            ? tr("Keine eingetragen")
+            : tr("{0} Zeiträume – bitte einmal prüfen", [sorted.length]),
       ),
       children: [
         for (final holiday in sorted)
           ListTile(
             dense: true,
-            title: Text(holiday.name),
+            title: Text(tr(holiday.name)),
             subtitle: Text(holiday.start == holiday.end
                 ? _formatDate(holiday.start)
                 : "${_formatDate(holiday.start)} – "
                     "${_formatDate(holiday.end)}"),
             trailing: IconButton(
               icon: const Icon(Icons.delete_outline),
-              tooltip: "Entfernen",
+              tooltip: tr("Entfernen"),
               onPressed: () => onChanged([
                 for (final h in holidays)
                   if (h != holiday) h
@@ -432,7 +435,7 @@ class _HolidaySettings extends StatelessWidget {
         ListTile(
           dense: true,
           leading: const Icon(Icons.add),
-          title: const Text("Ferien hinzufügen"),
+          title: Text(tr("Ferien hinzufügen")),
           onTap: () async {
             final added = await _showHolidayDialog(context, null);
             if (added != null) onChanged([...holidays, added]);
@@ -441,9 +444,9 @@ class _HolidaySettings extends StatelessWidget {
         ListTile(
           dense: true,
           leading: const Icon(Icons.restore),
-          title: const Text("Voreinstellung wiederherstellen"),
-          subtitle: const Text(
-              "Die üblichen Südtiroler Termine – trotzdem nachprüfen"),
+          title: Text(tr("Voreinstellung wiederherstellen")),
+          subtitle:
+              Text(tr("Die üblichen Südtiroler Termine – trotzdem nachprüfen")),
           onTap: () => onChanged(List.of(defaultHolidays)),
         ),
       ],
@@ -462,22 +465,23 @@ Future<HolidayPeriod?> _showHolidayDialog(
     context: context,
     builder: (context) => StatefulBuilder(
       builder: (context, setState) => AlertDialog(
-        title: Text(existing == null ? "Ferien hinzufügen" : "Ferien ändern"),
+        title: Text(
+            existing == null ? tr("Ferien hinzufügen") : tr("Ferien ändern")),
         content: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
             TextField(
               controller: controller,
               autofocus: existing == null,
-              decoration: const InputDecoration(
-                labelText: "Name",
-                hintText: "z. B. Weihnachtsferien",
+              decoration: InputDecoration(
+                labelText: tr("Name"),
+                hintText: tr("z. B. Weihnachtsferien"),
               ),
             ),
             const SizedBox(height: 8),
             ListTile(
               contentPadding: EdgeInsets.zero,
-              title: const Text("Von"),
+              title: Text(tr("Von")),
               trailing: Text(_formatDate(start)),
               onTap: () async {
                 final picked = await showDatePicker(
@@ -496,7 +500,7 @@ Future<HolidayPeriod?> _showHolidayDialog(
             ),
             ListTile(
               contentPadding: EdgeInsets.zero,
-              title: const Text("Bis"),
+              title: Text(tr("Bis")),
               trailing: Text(_formatDate(end)),
               onTap: () async {
                 final picked = await showDatePicker(
@@ -515,19 +519,19 @@ Future<HolidayPeriod?> _showHolidayDialog(
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context),
-            child: const Text("Abbrechen"),
+            child: Text(tr("Abbrechen")),
           ),
           ElevatedButton(
             onPressed: () => Navigator.pop(
               context,
               HolidayPeriod((b) => b
                 ..name = controller.text.trim().isEmpty
-                    ? "Ferien"
+                    ? tr("Ferien")
                     : controller.text.trim()
                 ..start = start
                 ..end = end),
             ),
-            child: const Text("Speichern"),
+            child: Text(tr("Speichern")),
           ),
         ],
       ),
@@ -590,8 +594,8 @@ class _WindowsWidgetsTileState extends State<_WindowsWidgetsTile> {
     });
     ScaffoldMessenger.of(context).showSnackBar(SnackBar(
       content: Text(error ??
-          "Fertig! Füge die Widgets im Widgets-Board (Win+W) oder unter "
-              "Einstellungen → Personalisierung → Sperrbildschirm hinzu."),
+          tr("Fertig! Füge die Widgets im Widgets-Board (Win+W) oder unter "
+              "Einstellungen → Personalisierung → Sperrbildschirm hinzu.")),
     ));
   }
 
@@ -600,15 +604,15 @@ class _WindowsWidgetsTileState extends State<_WindowsWidgetsTile> {
     final installed = _installed == true;
     return ListTile(
       leading: const Icon(Icons.widgets_outlined),
-      title: const Text("Windows-Widgets"),
+      title: Text(tr("Windows-Widgets")),
       subtitle: Text(installed
-          ? "Eingerichtet. Hinzufügen im Widgets-Board (Win+W) oder unter "
+          ? tr("Eingerichtet. Hinzufügen im Widgets-Board (Win+W) oder unter "
               "Einstellungen → Personalisierung → Sperrbildschirm. Jedes "
-              "Widget lässt sich über „Widget anpassen“ einstellen."
-          : "Aktuelle Stunde, Prüfungen, Tagesübersicht, Ferien-Countdown, "
+              "Widget lässt sich über „Widget anpassen“ einstellen.")
+          : tr("Aktuelle Stunde, Prüfungen, Tagesübersicht, Ferien-Countdown, "
               "Noten und Absenzen im Widgets-Board und auf dem "
               "Sperrbildschirm. Beim Einrichten fragt Windows einmal nach "
-              "Administratorrechten."),
+              "Administratorrechten.")),
       isThreeLine: true,
       trailing: _busy
           ? const SizedBox(
@@ -618,7 +622,7 @@ class _WindowsWidgetsTileState extends State<_WindowsWidgetsTile> {
             )
           : TextButton(
               onPressed: _setUp,
-              child: Text(installed ? "Erneuern" : "Einrichten"),
+              child: Text(installed ? tr("Erneuern") : tr("Einrichten")),
             ),
     );
   }
@@ -626,15 +630,14 @@ class _WindowsWidgetsTileState extends State<_WindowsWidgetsTile> {
 
 /// 1080 → "18:00 Uhr".
 String _formatMinutes(int minutes) =>
-    "${(minutes ~/ 60).toString().padLeft(2, "0")}:"
-    "${(minutes % 60).toString().padLeft(2, "0")} Uhr";
+    tr("{0} Uhr", [formatMinutesOfDay(minutes)]);
 
 String _formatInterval(int seconds) {
-  if (seconds < 60) return "Alle $seconds Sekunden";
+  if (seconds < 60) return tr("Alle {0} Sekunden", [seconds]);
   final minutes = seconds ~/ 60;
-  if (minutes == 1) return "Jede Minute";
-  if (minutes < 60) return "Alle $minutes Minuten";
-  return "Jede Stunde";
+  if (minutes == 1) return tr("Jede Minute");
+  if (minutes < 60) return tr("Alle {0} Minuten", [minutes]);
+  return tr("Jede Stunde");
 }
 
 /// A one-line text prompt, used for the server addresses.
@@ -676,15 +679,15 @@ Future<String?> showTextInputDialog(
       actions: [
         TextButton(
           onPressed: () => Navigator.pop(context),
-          child: const Text("Abbrechen"),
+          child: Text(tr("Abbrechen")),
         ),
         TextButton(
           onPressed: () => Navigator.pop(context, ""),
-          child: const Text("Leeren"),
+          child: Text(tr("Leeren")),
         ),
         ElevatedButton(
           onPressed: () => Navigator.pop(context, controller.text),
-          child: const Text("Speichern"),
+          child: Text(tr("Speichern")),
         ),
       ],
     ),
@@ -695,7 +698,7 @@ Future<int?> _askForInterval(BuildContext context, int current) {
   return showDialog<int>(
     context: context,
     builder: (context) => SimpleDialog(
-      title: const Text("Wie oft soll geprüft werden?"),
+      title: Text(tr("Wie oft soll geprüft werden?")),
       children: [
         for (final seconds in _intervalChoices)
           RadioListTile<int>(
@@ -704,10 +707,10 @@ Future<int?> _askForInterval(BuildContext context, int current) {
             title: Text(_formatInterval(seconds)),
             onChanged: (value) => Navigator.pop(context, value),
           ),
-        const Padding(
+        Padding(
           padding: EdgeInsets.fromLTRB(24, 8, 24, 8),
           child: Text(
-            "Kurze Intervalle verbrauchen mehr Akku und Datenvolumen.",
+            tr("Kurze Intervalle verbrauchen mehr Akku und Datenvolumen."),
             style: TextStyle(fontSize: 12),
           ),
         ),
@@ -861,15 +864,16 @@ class _SettingsPageWidgetState extends State<SettingsPageWidget> {
     final String hint;
     if (automatic) {
       hint = detected == null
-          ? "Wird aus dem Stundenplan ermittelt, sobald der Kalender geladen ist"
-          : "Aus dem Stundenplan ermittelt";
+          ? tr(
+              "Wird aus dem Stundenplan ermittelt, sobald der Kalender geladen ist")
+          : tr("Aus dem Stundenplan ermittelt");
     } else {
       hint = detected == null || detected == widget.vm.weeklyLessons
-          ? "Selbst eingestellt"
-          : "Selbst eingestellt – laut Stundenplan $detected";
+          ? tr("Selbst eingestellt")
+          : tr("Selbst eingestellt – laut Stundenplan {0}", [detected]);
     }
     return ListTile(
-      title: Text("Stunden pro Woche: $value"),
+      title: Text(tr("Stunden pro Woche: {0}", [value])),
       subtitle: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -892,7 +896,7 @@ class _SettingsPageWidgetState extends State<SettingsPageWidget> {
           ? null
           : TextButton(
               onPressed: () => widget.onSetWeeklyLessons(0),
-              child: const Text("Automatisch"),
+              child: Text(tr("Automatisch")),
             ),
     );
   }
@@ -900,7 +904,7 @@ class _SettingsPageWidgetState extends State<SettingsPageWidget> {
   Future<void> _checkForUpdates(BuildContext context) async {
     final messenger = ScaffoldMessenger.of(context);
     messenger.showSnackBar(
-      const SnackBar(content: Text("Suche nach Updates …")),
+      SnackBar(content: Text(tr("Suche nach Updates …"))),
     );
     final result =
         await const UpdateService().check(baseUrl: widget.vm.releaseSource);
@@ -918,7 +922,7 @@ class _SettingsPageWidgetState extends State<SettingsPageWidget> {
     }
     if (!result.hasUpdate) {
       messenger.showSnackBar(
-        const SnackBar(content: Text("Du hast bereits die neueste Version.")),
+        SnackBar(content: Text(tr("Du hast bereits die neueste Version."))),
       );
       return;
     }
@@ -954,8 +958,8 @@ class _SettingsPageWidgetState extends State<SettingsPageWidget> {
             ? _Theme.dark
             : _Theme.light;
     return Scaffold(
-      appBar: const ResponsiveAppBar(
-        title: Text("Einstellungen"),
+      appBar: ResponsiveAppBar(
+        title: Text(tr("Einstellungen")),
       ),
       body: ListView(
         controller: controller,
@@ -964,7 +968,7 @@ class _SettingsPageWidgetState extends State<SettingsPageWidget> {
             const SizedBox(height: 8),
             ListTile(
               title: Text(
-                "Profil",
+                tr("Profil"),
                 style: Theme.of(context).textTheme.headlineSmall,
               ),
               trailing: const Icon(Icons.chevron_right),
@@ -978,29 +982,29 @@ class _SettingsPageWidgetState extends State<SettingsPageWidget> {
             key: const ObjectKey(0),
             child: ListTile(
               title: Text(
-                "Anmeldung",
+                tr("Anmeldung"),
                 style: Theme.of(context).textTheme.headlineSmall,
               ),
             ),
           ),
           SwitchListTile.adaptive(
-            title: const Text("Angemeldet bleiben"),
-            subtitle: const Text("Deine Zugangsdaten werden lokal gespeichert"),
+            title: Text(tr("Angemeldet bleiben")),
+            subtitle: Text(tr("Deine Zugangsdaten werden lokal gespeichert")),
             onChanged: (bool value) {
               widget.onSetNoPassSaving(!value);
             },
             value: !widget.vm.noPassSaving,
           ),
           SwitchListTile.adaptive(
-            title: const Text("Daten lokal speichern"),
-            subtitle: const Text('Sehen, wann etwas eingetragen wurde'),
+            title: Text(tr("Daten lokal speichern")),
+            subtitle: Text(tr('Sehen, wann etwas eingetragen wurde')),
             onChanged: (bool value) {
               widget.onSetNoDataSaving(!value);
             },
             value: !widget.vm.noDataSaving,
           ),
           SwitchListTile.adaptive(
-            title: const Text("Daten beim Ausloggen löschen"),
+            title: Text(tr("Daten beim Ausloggen löschen")),
             onChanged: !widget.vm.noPassSaving && !widget.vm.noDataSaving
                 ? (bool value) {
                     widget.onSetDeleteDataOnLogout(value);
@@ -1009,21 +1013,24 @@ class _SettingsPageWidgetState extends State<SettingsPageWidget> {
             value: widget.vm.deleteDataOnLogout,
           ),
           const Divider(),
+          // 10.0.0 (#35).
+          LanguageSettings(settings: widget.vm.settings),
+          const Divider(),
           AutoScrollTag(
             controller: controller,
             index: 1,
             key: const ObjectKey(1),
             child: ListTile(
               title: Text(
-                "Aussehen",
+                tr("Aussehen"),
                 style: Theme.of(context).textTheme.headlineSmall,
               ),
             ),
           ),
           // #22: the page the app opens on.
           ListTile(
-            title: const Text("Startseite"),
-            subtitle: const Text("Diese Seite öffnet sich nach dem Anmelden"),
+            title: Text(tr("Startseite")),
+            subtitle: Text(tr("Diese Seite öffnet sich nach dem Anmelden")),
             trailing: DropdownButton<String>(
               value: startPages.containsKey(widget.vm.startPage)
                   ? widget.vm.startPage
@@ -1038,7 +1045,7 @@ class _SettingsPageWidgetState extends State<SettingsPageWidget> {
             ),
           ),
           ListTile(
-            title: const Text("Farbschema"),
+            title: Text(tr("Farbschema")),
             subtitle: Text(themePresetById(widget.vm.themePreset).name),
             trailing: _ThemeSwatch(
               preset: themePresetById(widget.vm.themePreset),
@@ -1047,7 +1054,7 @@ class _SettingsPageWidgetState extends State<SettingsPageWidget> {
               final picked = await showDialog<String>(
                 context: context,
                 builder: (context) => SimpleDialog(
-                  title: const Text("Farbschema"),
+                  title: Text(tr("Farbschema")),
                   children: [
                     for (final preset in appThemePresets)
                       RadioListTile<String>(
@@ -1068,19 +1075,19 @@ class _SettingsPageWidgetState extends State<SettingsPageWidget> {
             value: _Theme.followDevice,
             groupValue: currentTheme,
             onChanged: _selectTheme,
-            title: const Text("Geräte-Theme folgen"),
+            title: Text(tr("Geräte-Theme folgen")),
           ),
           RadioListTile(
             value: _Theme.light,
             groupValue: currentTheme,
             onChanged: _selectTheme,
-            title: const Text("Hell"),
+            title: Text(tr("Hell")),
           ),
           RadioListTile(
             value: _Theme.dark,
             groupValue: currentTheme,
             onChanged: _selectTheme,
-            title: const Text("Dunkel"),
+            title: Text(tr("Dunkel")),
           ),
           const Divider(
             indent: 15,
@@ -1088,7 +1095,7 @@ class _SettingsPageWidgetState extends State<SettingsPageWidget> {
             height: 0,
           ),
           ExpansionTile(
-            title: const Text("Fächerfarben"),
+            title: Text(tr("Fächerfarben")),
             children: [
               for (final theme in widget.vm.subjectThemes.entries)
                 ListTile(
@@ -1124,22 +1131,22 @@ class _SettingsPageWidgetState extends State<SettingsPageWidget> {
             ],
           ),
           SwitchListTile.adaptive(
-            title: const Text(
-              "Hausaufgaben mit diesen Farben umrahmen",
+            title: Text(
+              tr("Hausaufgaben mit diesen Farben umrahmen"),
             ),
             value: widget.vm.dashboardColorBorders,
             onChanged: widget.onSetDashboardColorBorders,
           ),
           SwitchListTile.adaptive(
-            title: const Text(
-              "Stunden im Kalender mit diesen Farben färben",
+            title: Text(
+              tr("Stunden im Kalender mit diesen Farben färben"),
             ),
             value: widget.vm.calendarColorBackground,
             onChanged: widget.onSetCalenderColorBackground,
           ),
           SwitchListTile.adaptive(
-            title: const Text(
-              "Tests immer rot umrahmen",
+            title: Text(
+              tr("Tests immer rot umrahmen"),
             ),
             value: widget.vm.dashboardColorTestsInRed,
             onChanged: widget.onSetDashboardColorTestsInRed,
@@ -1151,27 +1158,27 @@ class _SettingsPageWidgetState extends State<SettingsPageWidget> {
             key: const ObjectKey(2),
             child: ListTile(
               title: Text(
-                "Merkheft",
+                tr("Merkheft"),
                 style: Theme.of(context).textTheme.headlineSmall,
               ),
             ),
           ),
           SwitchListTile.adaptive(
-            title: const Text("Neue oder geänderte Einträge markieren"),
+            title: Text(tr("Neue oder geänderte Einträge markieren")),
             onChanged: (bool value) {
               widget.onSetDashboardMarkNewOrChangedEntries(value);
             },
             value: widget.vm.dashboardMarkNewOrChangedEntries,
           ),
           SwitchListTile.adaptive(
-            title: const Text("Doppelte Einträge ignorieren"),
+            title: Text(tr("Doppelte Einträge ignorieren")),
             onChanged: (bool value) {
               widget.onSetDashboardDeduplicateEntries(value);
             },
             value: widget.vm.dashboardDeduplicateEntries,
           ),
           SwitchListTile.adaptive(
-            title: const Text("Beim Löschen von Erinnerungen fragen"),
+            title: Text(tr("Beim Löschen von Erinnerungen fragen")),
             onChanged: (bool value) {
               widget.onSetAskWhenDelete(value);
             },
@@ -1184,16 +1191,16 @@ class _SettingsPageWidgetState extends State<SettingsPageWidget> {
             key: const ObjectKey(3),
             child: ListTile(
               title: Text(
-                "Noten",
+                tr("Noten"),
                 style: Theme.of(context).textTheme.headlineSmall,
               ),
             ),
           ),
           ListTile(
-            title: const Text("Semester pro Schuljahr"),
+            title: Text(tr("Semester pro Schuljahr")),
             subtitle: Text(widget.vm.semestersPerYear == 1
-                ? "Ein Semester – die Noten gelten für das ganze Jahr"
-                : "Zwei Semester, wie bisher üblich"),
+                ? tr("Ein Semester – die Noten gelten für das ganze Jahr")
+                : tr("Zwei Semester, wie bisher üblich")),
             trailing: SegmentedButton<int>(
               showSelectedIcon: false,
               segments: const [
@@ -1206,21 +1213,21 @@ class _SettingsPageWidgetState extends State<SettingsPageWidget> {
             ),
           ),
           SwitchListTile.adaptive(
-            title: const Text("Noten in einem Diagramm darstellen"),
+            title: Text(tr("Noten in einem Diagramm darstellen")),
             onChanged: (bool value) {
               widget.onSetShowGradesDiagram(value);
             },
             value: widget.vm.showGradesDiagram,
           ),
           SwitchListTile.adaptive(
-            title: const Text('Durchschnitt aller Fächer anzeigen'),
+            title: Text(tr('Durchschnitt aller Fächer anzeigen')),
             onChanged: (bool value) {
               widget.onSetShowAllSubjectsAverage(value);
             },
             value: widget.vm.showAllSubjectsAverage,
           ),
           ListTile(
-            title: const Text("Fächer aus dem Notendurchschnitt ausschließen"),
+            title: Text(tr("Fächer aus dem Notendurchschnitt ausschließen")),
             trailing: IconButton(
               icon: const Icon(Icons.add),
               onPressed: () async {
@@ -1242,11 +1249,11 @@ class _SettingsPageWidgetState extends State<SettingsPageWidget> {
             crossFadeState: widget.vm.ignoreForGradesAverage.isEmpty
                 ? CrossFadeState.showFirst
                 : CrossFadeState.showSecond,
-            firstChild: const Padding(
+            firstChild: Padding(
               padding: EdgeInsets.only(left: 16),
               child: ListTile(
                 title: Text(
-                  "Kein Fach ausgeschlossen",
+                  tr("Kein Fach ausgeschlossen"),
                   style: TextStyle(color: Colors.grey),
                 ),
               ),
@@ -1291,14 +1298,14 @@ class _SettingsPageWidgetState extends State<SettingsPageWidget> {
             key: const ObjectKey(4),
             child: ListTile(
               title: Text(
-                "Kalender",
+                tr("Kalender"),
                 style: Theme.of(context).textTheme.headlineSmall,
               ),
             ),
           ),
           ExpansionTile(
             initiallyExpanded: widget.vm.showSubjectNicks,
-            title: const Text("Fächerkürzel"),
+            title: Text(tr("Fächerkürzel")),
             children: List.generate(
               widget.vm.subjectNicks.length + 1,
               (i) {
@@ -1371,9 +1378,9 @@ class _SettingsPageWidgetState extends State<SettingsPageWidget> {
             ),
           ),
           SwitchListTile.adaptive(
-            title: const Text("Hinweis zum Bearbeiten von Kürzeln"),
-            subtitle: const Text(
-                "Wird angezeigt, wenn für ein Fach kein Kürzel vorhanden ist"),
+            title: Text(tr("Hinweis zum Bearbeiten von Kürzeln")),
+            subtitle: Text(tr(
+                "Wird angezeigt, wenn für ein Fach kein Kürzel vorhanden ist")),
             onChanged: (bool value) {
               widget.onSetShowCalendarEditNicksBar(value);
             },
@@ -1382,20 +1389,20 @@ class _SettingsPageWidgetState extends State<SettingsPageWidget> {
           const Divider(),
           ListTile(
             title: Text(
-              "Benachrichtigungen",
+              tr("Benachrichtigungen"),
               style: Theme.of(context).textTheme.headlineSmall,
             ),
           ),
           SwitchListTile.adaptive(
-            title: const Text("Benachrichtigungen anzeigen"),
+            title: Text(tr("Benachrichtigungen anzeigen")),
             subtitle:
-                const Text("Melden, sobald es etwas Neues im Register gibt"),
+                Text(tr("Melden, sobald es etwas Neues im Register gibt")),
             onChanged: widget.onSetNotificationsEnabled,
             value: widget.vm.notificationsEnabled,
           ),
           ListTile(
             enabled: widget.vm.notificationsEnabled,
-            title: const Text("Prüfintervall"),
+            title: Text(tr("Prüfintervall")),
             subtitle: Text(
               _formatInterval(widget.vm.notificationIntervalSeconds),
             ),
@@ -1414,10 +1421,10 @@ class _SettingsPageWidgetState extends State<SettingsPageWidget> {
           ),
           if (Platform.isWindows)
             SwitchListTile.adaptive(
-              title: const Text("Im Hintergrund weiter prüfen"),
-              subtitle: const Text(
-                "Startet mit Windows und benachrichtigt dich auch, "
-                "wenn die App geschlossen ist",
+              title: Text(tr("Im Hintergrund weiter prüfen")),
+              subtitle: Text(
+                tr("Startet mit Windows und benachrichtigt dich auch, "
+                    "wenn die App geschlossen ist"),
               ),
               onChanged: widget.vm.notificationsEnabled
                   ? widget.onSetBackgroundServiceEnabled
@@ -1426,12 +1433,14 @@ class _SettingsPageWidgetState extends State<SettingsPageWidget> {
             ),
           if (AndroidBackgroundCheck.isSupported)
             SwitchListTile.adaptive(
-              title: const Text("Im Hintergrund weiter prüfen"),
+              title: Text(tr("Im Hintergrund weiter prüfen")),
               subtitle: Text(
-                "Android schaut dann etwa alle "
-                "${androidCheckInterval.inMinutes} Minuten selbst nach – "
-                "auch wenn die App geschlossen ist. Es wird nichts an einen "
-                "fremden Server gesendet.",
+                tr(
+                    "Android schaut dann etwa alle "
+                    "{0} Minuten selbst nach – "
+                    "auch wenn die App geschlossen ist. Es wird nichts an einen "
+                    "fremden Server gesendet.",
+                    [androidCheckInterval.inMinutes]),
               ),
               onChanged: widget.vm.notificationsEnabled
                   ? widget.onSetBackgroundServiceEnabled
@@ -1439,9 +1448,9 @@ class _SettingsPageWidgetState extends State<SettingsPageWidget> {
               value: widget.vm.backgroundServiceEnabled,
             ),
           SwitchListTile.adaptive(
-            title: const Text("Abendübersicht"),
-            subtitle: const Text(
-                "Am Vorabend: wie viele Stunden, welche Hausaufgaben und Tests"),
+            title: Text(tr("Abendübersicht")),
+            subtitle: Text(tr(
+                "Am Vorabend: wie viele Stunden, welche Hausaufgaben und Tests")),
             onChanged: widget.vm.notificationsEnabled
                 ? actions.settingsActions.setEveningSummaryEnabled.call
                 : null,
@@ -1450,7 +1459,7 @@ class _SettingsPageWidgetState extends State<SettingsPageWidget> {
           ListTile(
             enabled: widget.vm.notificationsEnabled &&
                 widget.vm.eveningSummaryEnabled,
-            title: const Text("Uhrzeit der Abendübersicht"),
+            title: Text(tr("Uhrzeit der Abendübersicht")),
             subtitle: Text(_formatMinutes(widget.vm.eveningSummaryMinutes)),
             trailing: const Icon(Icons.schedule),
             onTap: () async {
@@ -1460,7 +1469,7 @@ class _SettingsPageWidgetState extends State<SettingsPageWidget> {
                   hour: widget.vm.eveningSummaryMinutes ~/ 60,
                   minute: widget.vm.eveningSummaryMinutes % 60,
                 ),
-                helpText: "Abendübersicht",
+                helpText: tr("Abendübersicht"),
               );
               if (picked != null) {
                 actions.settingsActions
@@ -1471,12 +1480,12 @@ class _SettingsPageWidgetState extends State<SettingsPageWidget> {
           const Divider(),
           ListTile(
             title: Text(
-              "Widgets",
+              tr("Widgets"),
               style: Theme.of(context).textTheme.headlineSmall,
             ),
-            subtitle: const Text(
-                "Die Karten über den Hausaufgaben – an- und ausschalten, "
-                "einstellen und sortieren"),
+            subtitle: Text(
+                tr("Die Karten über den Hausaufgaben – an- und ausschalten, "
+                    "einstellen und sortieren")),
           ),
           _WidgetSettings(
             configs: widget.vm.dashboardWidgets,
@@ -1486,32 +1495,32 @@ class _SettingsPageWidgetState extends State<SettingsPageWidget> {
           const Divider(),
           ListTile(
             title: Text(
-              "Schuljahr",
+              tr("Schuljahr"),
               style: Theme.of(context).textTheme.headlineSmall,
             ),
-            subtitle: const Text(
-                "Das Register kennt die Ferien nicht – hier eintragen"),
+            subtitle: Text(
+                tr("Das Register kennt die Ferien nicht – hier eintragen")),
           ),
           SwitchListTile.adaptive(
-            title: const Text("Countdown in der Seitenleiste"),
+            title: Text(tr("Countdown in der Seitenleiste")),
             subtitle:
-                const Text("Bis zu den nächsten Ferien und bis zum Schulende"),
+                Text(tr("Bis zu den nächsten Ferien und bis zum Schulende")),
             onChanged: widget.onSetShowSchoolYearCountdown,
             value: widget.vm.showSchoolYearCountdown,
           ),
           SwitchListTile.adaptive(
-            title: const Text("Schulschluss beim Stunden-Countdown"),
-            subtitle: const Text(
-                "„Schulschluss in 2:15:00“ neben dem Countdown oben – im "
-                "Tooltip steht er immer"),
+            title: Text(tr("Schulschluss beim Stunden-Countdown")),
+            subtitle: Text(
+                tr("„Schulschluss in 2:15:00“ neben dem Countdown oben – im "
+                    "Tooltip steht er immer")),
             onChanged: actions.settingsActions.setShowSchoolEndCountdown.call,
             value: widget.vm.showSchoolEndCountdown,
           ),
           ListTile(
-            title: const Text("Letzter Schultag"),
+            title: Text(tr("Letzter Schultag")),
             subtitle: Text(
               widget.vm.lastSchoolDay == null
-                  ? "Nicht eingetragen"
+                  ? tr("Nicht eingetragen")
                   : _formatDate(widget.vm.lastSchoolDay!),
             ),
             trailing: const Icon(Icons.edit_calendar),
@@ -1522,7 +1531,7 @@ class _SettingsPageWidgetState extends State<SettingsPageWidget> {
                     widget.vm.lastSchoolDay ?? defaultLastSchoolDay),
                 firstDate: DateTime(now.year - 1),
                 lastDate: DateTime(now.year + 2),
-                helpText: "Letzter Schultag",
+                helpText: tr("Letzter Schultag"),
               );
               if (picked != null) {
                 widget.onSetLastSchoolDay(
@@ -1537,12 +1546,12 @@ class _SettingsPageWidgetState extends State<SettingsPageWidget> {
           const Divider(),
           ListTile(
             title: Text(
-              "Stundenzeiten",
+              tr("Stundenzeiten"),
               style: Theme.of(context).textTheme.headlineSmall,
             ),
-            subtitle: const Text(
-                "Wann die Stunden beginnen und enden – die Abstände zeigen "
-                "die Pausen"),
+            subtitle: Text(
+                tr("Wann die Stunden beginnen und enden – die Abstände zeigen "
+                    "die Pausen")),
           ),
           _LessonTimeSettings(
             times: widget.vm.lessonSchedule,
@@ -1550,38 +1559,39 @@ class _SettingsPageWidgetState extends State<SettingsPageWidget> {
           ),
           const Divider(),
           SwitchListTile.adaptive(
-            title: const Text("Ganzen Kalender beim Start laden"),
-            subtitle: const Text(
+            title: Text(tr("Ganzen Kalender beim Start laden")),
+            subtitle: Text(tr(
                 "Holt beim Anmelden das ganze Schuljahr im Hintergrund – "
-                "nötig für Suche, Statistik und die Fächer bei den Absenzen"),
+                "nötig für Suche, Statistik und die Fächer bei den Absenzen")),
             onChanged: widget.onSetPrefetchWholeCalendar,
             value: widget.vm.prefetchWholeCalendar,
           ),
           const Divider(),
           ListTile(
             title: Text(
-              "Auswertungen & Extras",
+              tr("Auswertungen & Extras"),
               style: Theme.of(context).textTheme.headlineSmall,
             ),
           ),
           SwitchListTile.adaptive(
-            title: const Text("Notenauswertung"),
-            subtitle: const Text(
-                "Trend, Streuung und „Was brauche ich noch?“ bei den Noten"),
+            title: Text(tr("Notenauswertung")),
+            subtitle: Text(tr(
+                "Trend, Streuung und „Was brauche ich noch?“ bei den Noten")),
             onChanged: widget.onSetShowGradeTrends,
             value: widget.vm.showGradeTrends,
           ),
           SwitchListTile.adaptive(
-            title: const Text("Absenzen-Warnung"),
+            title: Text(tr("Absenzen-Warnung")),
             subtitle: Text(
-              "Warnen ab ${widget.vm.absenceWarningThreshold} % versäumten Stunden",
+              tr("Warnen ab {0} % versäumten Stunden",
+                  [widget.vm.absenceWarningThreshold]),
             ),
             onChanged: widget.onSetAbsenceWarningEnabled,
             value: widget.vm.absenceWarningEnabled,
           ),
           if (widget.vm.absenceWarningEnabled)
             ListTile(
-              title: const Text("Warnschwelle"),
+              title: Text(tr("Warnschwelle")),
               subtitle: Slider(
                 value: widget.vm.absenceWarningThreshold.toDouble(),
                 min: 5,
@@ -1593,64 +1603,71 @@ class _SettingsPageWidgetState extends State<SettingsPageWidget> {
               ),
             ),
           SwitchListTile.adaptive(
-            title: const Text("Absenz-Budget"),
+            title: Text(tr("Absenz-Budget")),
             subtitle: Text(
-              "Auf der Absenzenseite zeigen, wie viele Stunden bis zur Grenze "
-              "von ${widget.vm.absenceWarningThreshold} % noch bleiben",
+              tr(
+                  "Auf der Absenzenseite zeigen, wie viele Stunden bis zur Grenze "
+                  "von {0} % noch bleiben",
+                  [widget.vm.absenceWarningThreshold]),
             ),
             onChanged: widget.onSetShowAbsenceBudget,
             value: widget.vm.showAbsenceBudget,
           ),
           if (widget.vm.showAbsenceBudget) _weeklyLessonsTile(),
           SwitchListTile.adaptive(
-            title: const Text("Anhänge im Voraus laden"),
-            subtitle: const Text(
-                "Lädt Anhänge automatisch herunter, damit sie offline verfügbar sind"),
+            title: Text(tr("Anhänge im Voraus laden")),
+            subtitle: Text(tr(
+                "Lädt Anhänge automatisch herunter, damit sie offline verfügbar sind")),
             onChanged: widget.onSetPrefetchAttachments,
             value: widget.vm.prefetchAttachments,
           ),
           SwitchListTile.adaptive(
-            title: const Text("Absenzen eintragen"),
-            subtitle: const Text(
-                "Vorentschuldigen und Entschuldigungen aus der App senden"),
+            title: Text(tr("Absenzen eintragen")),
+            subtitle: Text(
+                tr("Vorentschuldigen und Entschuldigungen aus der App senden")),
             onChanged: widget.onSetAbsenceEntryEnabled,
             value: widget.vm.absenceEntryEnabled,
           ),
           SwitchListTile.adaptive(
-            title: const Text("Absenzen im Kalender markieren"),
-            subtitle: const Text(
-                "Vorentschuldigte und vergangene Absenzen farbig hervorheben"),
+            title: Text(tr("Absenzen im Kalender markieren")),
+            subtitle: Text(tr(
+                "Vorentschuldigte und vergangene Absenzen farbig hervorheben")),
             onChanged: widget.onSetMarkAbsencesInCalendar,
             value: widget.vm.markAbsencesInCalendar,
           ),
           SwitchListTile.adaptive(
-            title: const Text("Mitteilungen schreiben"),
-            subtitle: const Text("Neue Mitteilungen direkt aus der App senden"),
+            title: Text(tr("Mitteilungen schreiben")),
+            subtitle: Text(tr("Neue Mitteilungen direkt aus der App senden")),
             onChanged: widget.onSetMessageComposeEnabled,
             value: widget.vm.messageComposeEnabled,
           ),
           const Divider(),
+          // 10.0.0 (#38).
+          ExtrasSettings(settings: widget.vm.settings),
+          const Divider(),
+          AppLockSettings(settings: widget.vm.settings),
+          const Divider(),
           ListTile(
             title: Text(
-              "Updates",
+              tr("Updates"),
               style: Theme.of(context).textTheme.headlineSmall,
             ),
           ),
           SwitchListTile.adaptive(
-            title: const Text("Nach Updates suchen"),
-            subtitle: const Text(
-                "Beim Start prüfen, ob eine neuere Version bereitsteht"),
+            title: Text(tr("Nach Updates suchen")),
+            subtitle: Text(
+                tr("Beim Start prüfen, ob eine neuere Version bereitsteht")),
             onChanged: widget.onSetUpdateCheckEnabled,
             value: widget.vm.updateCheckEnabled,
           ),
           ListTile(
             enabled: widget.vm.updateCheckEnabled,
-            title: const Text("Quelle der Releases"),
+            title: Text(tr("Quelle der Releases")),
             subtitle: Text(
               widget.vm.releaseSource.isEmpty
-                  ? "Nicht eingerichtet"
+                  ? tr("Nicht eingerichtet")
                   : UpdateService.gitHubApiUri(widget.vm.releaseSource) != null
-                      ? "${widget.vm.releaseSource} (GitHub-Releases)"
+                      ? tr("{0} (GitHub-Releases)", [widget.vm.releaseSource])
                       : widget.vm.releaseSource,
             ),
             trailing: const Icon(Icons.edit),
@@ -1658,12 +1675,12 @@ class _SettingsPageWidgetState extends State<SettingsPageWidget> {
                 ? () async {
                     final value = await showTextInputDialog(
                       context,
-                      title: "Quelle der Releases",
+                      title: tr("Quelle der Releases"),
                       hint: "https://github.com/benutzer/repo",
-                      helper: "Bei einer GitHub-Adresse wird das neueste "
+                      helper: tr("Bei einer GitHub-Adresse wird das neueste "
                           "Release gelesen und die passende Datei (.exe unter "
                           "Windows, .apk unter Android) heruntergeladen. "
-                          "Jede andere Adresse wird als latest.json gelesen.",
+                          "Jede andere Adresse wird als latest.json gelesen."),
                       initialValue: widget.vm.releaseSource,
                       keyboardType: TextInputType.url,
                     );
@@ -1674,8 +1691,8 @@ class _SettingsPageWidgetState extends State<SettingsPageWidget> {
           ListTile(
             enabled: widget.vm.releaseSource.isNotEmpty,
             leading: const Icon(Icons.system_update),
-            title: const Text("Jetzt nach Updates suchen"),
-            subtitle: Text("Installiert: $appVersion"),
+            title: Text(tr("Jetzt nach Updates suchen")),
+            subtitle: Text(tr("Installiert: {0}", [appVersion])),
             onTap: widget.vm.releaseSource.isEmpty
                 ? null
                 : () => _checkForUpdates(context),
@@ -1687,23 +1704,23 @@ class _SettingsPageWidgetState extends State<SettingsPageWidget> {
             key: const ObjectKey(5),
             child: ListTile(
               title: Text(
-                "Erweitert",
+                tr("Erweitert"),
                 style: Theme.of(context).textTheme.headlineSmall,
               ),
             ),
           ),
           if (Platform.isAndroid)
             SwitchListTile.adaptive(
-              title: const Text("iOS Mode"),
-              subtitle: const Text(
-                  "Imitiere das Aussehen einer iOS-App (ein bisschen)"),
+              title: Text(tr("iOS Mode")),
+              subtitle: Text(
+                  tr("Imitiere das Aussehen einer iOS-App (ein bisschen)")),
               onChanged: (bool value) {
                 widget.onSetPlatformOverride(value);
               },
               value: DynamicTheme.of(context)!.platformOverride,
             ),
           ListTile(
-            title: const Text("Netzwerkprotokoll"),
+            title: Text(tr("Netzwerkprotokoll")),
             onTap: () {
               Navigator.push(
                 context,
@@ -1718,9 +1735,8 @@ class _SettingsPageWidgetState extends State<SettingsPageWidget> {
           if (!Platform.isMacOS)
             ListTile(
               leading: const Icon(Icons.monetization_on),
-              title: const Text(
-                "Unterstütze uns jetzt!",
-              ),
+              title: Text(tr("Unterstütze die App")),
+              subtitle: Text(tr("PayPal oder Revolut")),
               onTap: () {
                 Navigator.of(context).push(
                     MaterialPageRoute<void>(builder: (context) => Donate()));
@@ -1729,7 +1745,7 @@ class _SettingsPageWidgetState extends State<SettingsPageWidget> {
           if (diagnosticsEnabled)
             ListTile(
               leading: const Icon(Icons.bug_report_outlined),
-              title: const Text("Diagnose-Protokoll öffnen"),
+              title: Text(tr("Diagnose-Protokoll öffnen")),
               subtitle: Text(Diagnostics.directory?.path ?? "–"),
               onTap: () {
                 final dir = Diagnostics.directory;
@@ -1738,18 +1754,18 @@ class _SettingsPageWidgetState extends State<SettingsPageWidget> {
             ),
           ListTile(
             leading: const Icon(Icons.lightbulb_outline),
-            title: const Text("Verbesserung vorschlagen"),
-            subtitle: const Text("Oder einen Fehler melden – als GitHub-Issue"),
+            title: Text(tr("Verbesserung vorschlagen")),
+            subtitle: Text(tr("Oder einen Fehler melden – als GitHub-Issue")),
             onTap: () => showFeedbackDialog(context),
           ),
           ListTile(
             leading: const Icon(Icons.code),
             trailing: const Icon(Icons.open_in_new),
-            title: const Text("Zum Quellcode"),
+            title: Text(tr("Zum Quellcode")),
             subtitle: Text(
               hasOwnSource
-                  ? "Der Quellcode dieser Version"
-                  : "Das ursprüngliche Projekt",
+                  ? tr("Der Quellcode dieser Version")
+                  : tr("Das ursprüngliche Projekt"),
             ),
             onTap: () => launchUrl(Uri.parse(sourceUrl)),
           ),
@@ -1763,19 +1779,21 @@ class _SettingsPageWidgetState extends State<SettingsPageWidget> {
             applicationName: forkDisplayName,
             applicationVersion: appVersion,
             aboutBoxChildren: [
-              const Text("Ein Client für das Digitale Register."),
+              Text(tr("Ein Client für das Digitale Register.")),
               const SizedBox(height: 8),
-              const Text(
-                "Diese Version ist ein eigenständiger Fork, gepflegt von "
-                "$forkAuthor — ohne Verbindung zum ursprünglichen Projekt und "
-                "nicht von dessen Autoren unterstützt.",
+              Text(
+                tr(
+                    "Diese Version ist ein eigenständiger Fork, gepflegt von "
+                    "{0} — ohne Verbindung zum ursprünglichen Projekt und "
+                    "nicht von dessen Autoren unterstützt.",
+                    [forkAuthor]),
               ),
               const SizedBox(height: 8),
               Text.rich(
                 TextSpan(children: [
-                  const TextSpan(text: "Entwickelt von "),
+                  TextSpan(text: tr("Entwickelt von ")),
                   TextSpan(
-                    text: "Michael Debertol",
+                    text: tr("Michael Debertol"),
                     style: const TextStyle(color: Colors.blue),
                     recognizer: TapGestureRecognizer()
                       ..onTap = () {
@@ -1799,18 +1817,37 @@ class _SettingsPageWidgetState extends State<SettingsPageWidget> {
                   ),
                 ]),
               ),
+              const SizedBox(height: 8),
+              Text.rich(
+                TextSpan(children: [
+                  TextSpan(
+                      text:
+                          tr("Viele Funktionen von Version 10 stammen aus dem "
+                              "Fork von ")),
+                  TextSpan(
+                    text: forkContributorName,
+                    style: const TextStyle(color: Colors.blue),
+                    recognizer: TapGestureRecognizer()
+                      ..onTap = () => launchUrl(
+                            Uri.parse(forkContributorUrl),
+                            mode: LaunchMode.externalApplication,
+                          ),
+                  ),
+                  TextSpan(text: tr(" – danke!")),
+                ]),
+              ),
               const SizedBox(
                 height: 8,
               ),
-              const Text(
-                "This is free software, and you are welcome to redistribute it under certain conditions.\n"
-                "This program comes with ABSOLUTELY NO WARRANTY.",
+              Text(
+                tr("This is free software, and you are welcome to redistribute it under certain conditions.\n"
+                    "This program comes with ABSOLUTELY NO WARRANTY."),
               ),
               Align(
                 alignment: Alignment.centerLeft,
                 child: InkWell(
-                  child: const Text(
-                    "See the GNU General Public License for more details.",
+                  child: Text(
+                    tr("See the GNU General Public License for more details."),
                     style: TextStyle(color: Colors.blue),
                   ),
                   onTap: () {
@@ -1822,7 +1859,7 @@ class _SettingsPageWidgetState extends State<SettingsPageWidget> {
                 ),
               )
             ],
-            child: const Text("Über diese App"),
+            child: Text(tr("Über diese App")),
           ),
         ],
       ),
@@ -1886,17 +1923,18 @@ class _EditSubjectsNicksState extends State<EditSubjectsNicks> {
   @override
   Widget build(BuildContext context) {
     return InfoDialog(
-      title: Text("Kürzel ${forNewNick ? "hinzufügen" : "bearbeiten"}"),
+      title: Text(
+          tr("Kürzel {0}", [forNewNick ? tr("hinzufügen") : tr("bearbeiten")])),
       content: Row(
         children: [
-          const Column(
+          Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Text("Fach"),
+              Text(tr("Fach")),
               SizedBox(
                 height: 27,
               ),
-              Text("Kürzel"),
+              Text(tr("Kürzel")),
             ],
           ),
           const SizedBox(
@@ -1969,7 +2007,7 @@ class _EditSubjectsNicksState extends State<EditSubjectsNicks> {
           onPressed: () {
             Navigator.of(context).pop();
           },
-          child: const Text("Abbrechen"),
+          child: Text(tr("Abbrechen")),
         ),
         ElevatedButton(
           onPressed:
@@ -1983,7 +2021,7 @@ class _EditSubjectsNicksState extends State<EditSubjectsNicks> {
                       );
                     }
                   : null,
-          child: const Text("Fertig"),
+          child: Text(tr("Fertig")),
         ),
       ],
     );
@@ -2024,7 +2062,7 @@ class _AddSubjectState extends State<AddSubject> {
   @override
   Widget build(BuildContext context) {
     return InfoDialog(
-      title: const Text("Fach hinzufügen"),
+      title: Text(tr("Fach hinzufügen")),
       content: RawAutocomplete<String>(
         focusNode: focusNode,
         textEditingController: subjectNameController,
@@ -2067,7 +2105,7 @@ class _AddSubjectState extends State<AddSubject> {
           onPressed: () {
             Navigator.of(context).pop();
           },
-          child: const Text("Abbrechen"),
+          child: Text(tr("Abbrechen")),
         ),
         ElevatedButton(
           onPressed: subjectNameController.text != ""
@@ -2075,7 +2113,7 @@ class _AddSubjectState extends State<AddSubject> {
                   Navigator.of(context).pop(subjectNameController.text);
                 }
               : null,
-          child: const Text("Fertig"),
+          child: Text(tr("Fertig")),
         ),
       ],
     );
@@ -2101,7 +2139,7 @@ class _ColorPickerState extends State<_ColorPicker> {
   @override
   Widget build(BuildContext context) {
     return InfoDialog(
-      title: const Text("Farbe auswählen"),
+      title: Text(tr("Farbe auswählen")),
       content: SingleChildScrollView(
         child: MaterialPicker(
           pickerColor: color!,
@@ -2117,7 +2155,7 @@ class _ColorPickerState extends State<_ColorPicker> {
           onPressed: () {
             Navigator.pop(context);
           },
-          child: const Text("Abbrechen"),
+          child: Text(tr("Abbrechen")),
         ),
         ElevatedButton(
           onPressed: color != widget.initialColor
@@ -2125,7 +2163,7 @@ class _ColorPickerState extends State<_ColorPicker> {
                   Navigator.pop(context, color);
                 }
               : null,
-          child: const Text("Auswählen"),
+          child: Text(tr("Auswählen")),
         ),
       ],
     );

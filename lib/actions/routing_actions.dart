@@ -39,6 +39,9 @@ abstract class RoutingActions extends ReduxActions {
   abstract final VoidActionDispatcher showCertificate;
   abstract final VoidActionDispatcher showMessages;
   abstract final VoidActionDispatcher showStatistics;
+
+  /// "Mehr …": the pages that are not in the sidebar themselves (#38).
+  abstract final VoidActionDispatcher showMore;
   abstract final ActionDispatcher<int> showMessage;
   abstract final VoidActionDispatcher showEditCalendarSubjectNicks;
   abstract final VoidActionDispatcher showEditGradesAverageSettings;

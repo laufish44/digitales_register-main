@@ -67,6 +67,10 @@ dependencies:
   open_filex: ^4.5.0
   package_info_plus: ^8.1.0
   path_provider: ^2.0.0-nullsafety
+  # Export as PDF (#38, after the fork by Tobias Bucci). Pure Dart.
+  pdf: ^3.11.1
+  # Several CSV files of the export in one ZIP; comes with pdf anyway.
+  archive: ^3.6.1
   quill_delta: ^3.0.0-nullsafety.2
   quill_delta_viewer:
     path: packages/quill_delta_viewer/

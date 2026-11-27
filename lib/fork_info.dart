@@ -49,6 +49,11 @@ const upstreamName = "Michael Debertol";
 const upstreamUrl = "https://github.com/miDeb/digitales_register";
 const upstreamAuthorUrl = "https://blog.debertol.com";
 
+/// The other fork many features of 10.0.0 were taken over from (#38). GPL v3
+/// as well, so taking code over is fine as long as it is credited.
+const forkContributorName = "Tobias Bucci";
+const forkContributorUrl = "https://github.com/Tobias-Bucci/digitales_register";
+
 /// Where "Zum Quellcode" goes.
 String get sourceUrl => forkSourceUrl.isEmpty ? upstreamUrl : forkSourceUrl;
 

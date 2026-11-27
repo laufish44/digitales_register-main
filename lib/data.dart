@@ -15,6 +15,7 @@
 // You should have received a copy of the GNU General Public License
 // along with digitales_register.  If not, see <http://www.gnu.org/licenses/>.
 
+import 'package:dr/i18n.dart';
 import 'package:built_collection/built_collection.dart';
 import 'package:built_value/built_value.dart';
 import 'package:built_value/serializer.dart';
@@ -54,19 +55,19 @@ abstract class Day implements Built<Day, DayBuilder> {
   static String format(UtcDateTime date) {
     final UtcDateTime today = dateToday();
     final Duration difference = date.difference(today);
-    if (difference.inDays == 0) return "Heute";
-    if (difference.inDays == 1) return "Morgen";
+    if (difference.inDays == 0) return tr("Heute");
+    if (difference.inDays == 1) return tr("Morgen");
     if (difference.inDays == -1) {
-      return "Gestern";
+      return tr("Gestern");
     } else {
       final String? weekday = {
-        1: "Montag",
-        2: "Dienstag",
-        3: "Mittwoch",
-        4: "Donnerstag",
-        5: "Freitag",
-        6: "Samstag",
-        7: "Sonntag",
+        1: tr("Montag"),
+        2: tr("Dienstag"),
+        3: tr("Mittwoch"),
+        4: tr("Donnerstag"),
+        5: tr("Freitag"),
+        6: tr("Samstag"),
+        7: tr("Sonntag"),
       }[date.weekday];
       final String dateString = "${date.day}.${date.month}.";
       return "$weekday, $dateString";
@@ -172,7 +173,7 @@ abstract class Homework implements Built<Homework, HomeworkBuilder> {
 }
 
 String formatGradeFromString(String? grade) {
-  if (grade == null) return "keine Note eingetragen";
+  if (grade == null) return tr("keine Note eingetragen");
   final List<String> split = grade.split(".");
   assert(split.length == 2);
   final int mainGrade = int.parse(split[0]);
@@ -343,7 +344,7 @@ abstract class Subject implements Built<Subject, SubjectBuilder> {
     for (final entry in entries) {
       String type;
       if (entry is Observation) {
-        type = "Beobachtung";
+        type = tr("Beobachtung");
       } else if (entry is GradeDetail) {
         type = entry.type;
       } else {
@@ -764,6 +765,37 @@ abstract class Message implements Built<Message, MessageBuilder> {
   /// something, so the UI can explain why it is still marked.
   bool get needsAction => isNew && timeRead != null;
 
+  /// The register's folders (#37): `label_incoming`, `label_outgoing` and
+  /// `label_archived` of `getMyMessages`. A message the user sent is outgoing;
+  /// an archived one is in no other folder until it is restored.
+  bool get incoming;
+  bool get outgoing;
+  bool get archived;
+
+  /// `archiveMessageEnabled` of the register: above 0 when the message may be
+  /// moved into or out of the archive.
+  int get archiveMessageEnabled;
+
+  /// True while the archive request is on its way.
+  @BuiltValueField(serialize: false)
+  bool get archiving;
+
+  bool get canArchive => archiveMessageEnabled > 0 && !archived;
+  bool get canUnarchive => archiveMessageEnabled > 0 && archived;
+
+  /// The register offers "Stimme zu" / "Stimme nicht zu" for this message and
+  /// is still waiting for one of them (`showReply` and `needsResponse`).
+  bool? get showReply;
+  bool? get needsResponse;
+
+  /// "Mit „Stimme zu“ beantwortet." and the like, as the register words it.
+  String? get historyString;
+
+  bool get canReply => showReply == true && needsResponse == true;
+
+  @BuiltValueField(serialize: false)
+  bool get replying;
+
   static Serializer<Message> get serializer => _$messageSerializer;
   factory Message([Function(MessageBuilder b)? updates]) = _$Message;
   Message._();
@@ -773,7 +805,23 @@ abstract class Message implements Built<Message, MessageBuilder> {
     ..toUserId = 0
     ..responseRequired = false
     ..signatureRequired = false
-    ..needsParentSignature = false;
+    ..needsParentSignature = false
+    ..incoming = true
+    ..outgoing = false
+    ..archived = false
+    ..archiveMessageEnabled = 0
+    ..archiving = false
+    ..replying = false;
+}
+
+/// "4A Schüler/innen ,4D Schüler/innen" as the register sends it (#33) becomes
+/// "4A Schüler/innen, 4D Schüler/innen".
+String tidyRecipientString(String? raw) {
+  if (raw == null) return "";
+  return raw
+      .replaceAll(RegExp(r"\s*,\s*"), ", ")
+      .replaceAll(RegExp(r"\s{2,}"), " ")
+      .trim();
 }
 
 abstract class MessageAttachmentFile

@@ -42,8 +42,10 @@ import 'package:dr/container/calendar_container.dart';
 import 'package:dr/container/certificate_container.dart';
 import 'package:dr/container/grades_page_container.dart';
 import 'package:dr/container/messages_container.dart';
+import 'package:dr/container/more_page_container.dart';
 import 'package:dr/container/settings_page.dart';
 import 'package:dr/container/statistics_container.dart';
+import 'package:dr/course_materials.dart';
 import 'package:dr/data.dart';
 import 'package:dr/desktop.dart';
 import 'package:dr/diagnostics.dart';
@@ -53,6 +55,9 @@ import 'package:dr/home_widgets.dart';
 import 'package:dr/background/android_background.dart';
 import 'package:dr/background/windows_autostart.dart';
 import 'package:dr/main.dart';
+import 'package:dr/extras.dart';
+import 'package:dr/i18n.dart';
+import 'package:dr/notifications/daily_reminders.dart';
 import 'package:dr/notifications/notification_service.dart';
 import 'package:dr/notifications/notification_store.dart';
 import 'package:dr/notifications/notification_watcher.dart';
@@ -78,6 +83,7 @@ import 'package:url_launcher/url_launcher.dart';
 part 'absences.dart';
 part 'calendar.dart';
 part 'certificate.dart';
+part 'course_materials.dart';
 part 'dashboard.dart';
 part 'grades.dart';
 part 'login.dart';
@@ -153,8 +159,8 @@ NextActionHandler _errorMiddleware(
               // ParseExceptions will already provide a more precise stack trace
               error += "\n\n$stackTrace";
             }
-            error +=
-                "\n\nApp Version: $appVersion\nOS: ${Platform.operatingSystem}\nServer: ${api.state.url}";
+            error += tr("\n\nApp Version: {0}\nOS: {1}\nServer: {2}",
+                [appVersion, Platform.operatingSystem, api.state.url]);
             await navigatorKey?.currentState?.push(
               MaterialPageRoute<void>(
                 fullscreenDialog: true,
@@ -162,7 +168,7 @@ NextActionHandler _errorMiddleware(
                   return Scaffold(
                     appBar: AppBar(
                       backgroundColor: Colors.red,
-                      title: const Text("Fehler!"),
+                      title: Text(tr("Fehler!")),
                     ),
                     body: ListView(
                       padding: const EdgeInsets.all(16),
@@ -176,31 +182,38 @@ NextActionHandler _errorMiddleware(
                                 ),
                               );
                             },
-                            child: const Text("Entwickler benachrichtigen"),
+                            child: Text(tr("Entwickler benachrichtigen")),
                           ),
                         ),
                         Padding(
                           padding: const EdgeInsets.all(8.0),
                           child: Text(
-                            """
+                            tr("""
 Ein Fehler ist aufgetreten.
-${e is UnexpectedLogoutException ? """
+{0}
+
+ --  Fehlerprotokoll: --
+
+{1}""", [
+                              e is UnexpectedLogoutException
+                                  ? tr("""
 
 Dieser Fehler kann auftreten, wenn zwei Geräte gleichzeitig auf dasselbe Konto zugreifen.
 In diesem Fall kannst du versuchen, die App zu schließen und erneut zu öffnen.
 
-Falls dies nicht zutrifft, bitte benachrichtige uns, damit wir diesen Fehler beheben können.""" : e is ParseException ? """
+Falls dies nicht zutrifft, bitte benachrichtige uns, damit wir diesen Fehler beheben können.""")
+                                  : e is ParseException
+                                      ? tr("""
 
 Beim Einlesen der Daten ist ein Fehler aufgetreten.
 Bitte benachrichtige uns, damit wir diesen Fehler beheben können.
-Bitte beachte, dass das Fehlerprotokoll möglicherweise private Daten enthält.""" : """
+Bitte beachte, dass das Fehlerprotokoll möglicherweise private Daten enthält.""")
+                                      : tr("""
 
 Eine Funktion wird eventuell noch nicht unterstützt.
-Bitte benachrichtige uns, damit wir diesen Fehler beheben können:"""}
-
- --  Fehlerprotokoll: --
-
-$error""",
+Bitte benachrichtige uns, damit wir diesen Fehler beheben können:"""),
+                              error
+                            ]),
                           ),
                         ),
                       ],
@@ -248,7 +261,7 @@ Future<void> _noInternet(
     Diagnostics.logWithStack(
         "verbindung", "App jetzt ${noInternet ? "OFFLINE" : "online"}");
     if (noInternet) {
-      showSnackBar("Keine Verbindung");
+      showSnackBar(tr("Keine Verbindung"));
 
       wrapper.logout(
         hard: false,
@@ -306,12 +319,12 @@ Future<void> _load(MiddlewareApi<AppState, AppStateBuilder, AppActions> api,
     login = json.decode(await secureStorage.read(key: "login") ?? "{}");
   } catch (e) {
     login = const <Never, Never>{};
-    showSnackBar("Fehler beim Laden der gespeicherten Daten");
+    showSnackBar(tr("Fehler beim Laden der gespeicherten Daten"));
     log("Failed to load login credentials", error: e);
     try {
       await secureStorage.deleteAll();
     } catch (e) {
-      showSnackBar("Bitte versuche, die App neu zu installieren.");
+      showSnackBar(tr("Bitte versuche, die App neu zu installieren."));
     }
   }
 
@@ -413,7 +426,7 @@ Future<void> _loggedIn(MiddlewareApi<AppState, AppStateBuilder, AppActions> api,
         await api.actions.settingsActions
             .saveNoPass(api.state.settingsState.noPasswordSaving);
       } catch (e) {
-        showSnackBar("Fehler beim Laden der gespeicherten Daten");
+        showSnackBar(tr("Fehler beim Laden der gespeicherten Daten"));
         log("Failed to load data", error: e);
         await next(action);
       }
@@ -599,7 +612,7 @@ Future<String?> _readFromStorage(String key) async {
     try {
       await secureStorage.deleteAll();
     } catch (e) {
-      showSnackBar("Fehler: Bitte versuche, die App neu zu installieren.");
+      showSnackBar(tr("Fehler: Bitte versuche, die App neu zu installieren."));
     }
     return null;
   }
@@ -723,7 +736,7 @@ Future<void> _start(
               parameters["redirect"]!.replaceFirst("#", ""), api);
         }
       default:
-        showSnackBar("Dieser Link konnte nicht geöffnet werden");
+        showSnackBar(tr("Dieser Link konnte nicht geöffnet werden"));
     }
     await redirectAfterLogin(action.payload!.fragment, api);
   }
@@ -757,7 +770,7 @@ Future<void> redirectAfterLogin(String location,
         api.actions.routingActions.showMessages.call,
       );
     default:
-      showSnackBar("Dieser Link konnte nicht geöffnet werden");
+      showSnackBar(tr("Dieser Link konnte nicht geöffnet werden"));
   }
 }
 
@@ -1011,19 +1024,21 @@ Future<bool?> askShouldOverwriteFile(String fileName) async {
     DialogRoute(
       builder: (context) {
         return InfoDialog(
-          title: const Text("Datei existiert bereits"),
+          title: Text(tr("Datei existiert bereits")),
           content: Text(
-            "Die Datei \"$fileName\" ist bereits im Downloads-Ordner vorhanden.\n\n"
-            "Wenn die Datei erneut heruntergeladen wird, wird die bestehende Datei ersetzt.",
+            tr(
+                "Die Datei \"{0}\" ist bereits im Downloads-Ordner vorhanden.\n\n"
+                "Wenn die Datei erneut heruntergeladen wird, wird die bestehende Datei ersetzt.",
+                [fileName]),
           ),
           actions: [
             TextButton(
               onPressed: () => Navigator.pop(context, false),
-              child: const Text("Bestehende Datei verwenden"),
+              child: Text(tr("Bestehende Datei verwenden")),
             ),
             TextButton(
               onPressed: () => Navigator.pop(context, true),
-              child: const Text("Erneut herunterladen"),
+              child: Text(tr("Erneut herunterladen")),
             ),
           ],
         );

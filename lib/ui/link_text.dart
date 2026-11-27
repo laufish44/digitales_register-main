@@ -22,6 +22,7 @@
 /// what the text is selectable for. On a phone a tap opens it.
 library;
 
+import 'package:dr/i18n.dart';
 import 'dart:io';
 
 import 'package:flutter/gestures.dart';
@@ -154,8 +155,8 @@ class _LinkTextState extends State<LinkText> {
     if (!_needsModifier) return text;
     return Tooltip(
       message: Platform.isMacOS
-          ? "⌘+Klick öffnet den Link"
-          : "Strg+Klick öffnet den Link",
+          ? tr("⌘+Klick öffnet den Link")
+          : tr("Strg+Klick öffnet den Link"),
       waitDuration: const Duration(milliseconds: 600),
       child: text,
     );

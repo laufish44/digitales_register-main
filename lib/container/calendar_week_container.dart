@@ -20,7 +20,9 @@ import 'package:built_value/built_value.dart';
 import 'package:dr/actions/app_actions.dart';
 import 'package:dr/app_state.dart';
 import 'package:dr/data.dart';
+import 'package:dr/extras.dart';
 import 'package:dr/hidden_entries.dart';
+import 'package:dr/stats.dart' show AbsenceMark, AbsenceMarks;
 import 'package:dr/lesson_times.dart';
 import 'package:dr/school_year.dart' show extraSchoolDay;
 import 'package:dr/ui/calendar_week.dart';
@@ -70,6 +72,16 @@ abstract class CalendarWeekViewModel
   /// When the lessons run, to grey out the ones that are over (#21).
   BuiltList<LessonTime> get lessonTimes;
 
+  /// The register's absences per lesson (#30): `AbsenceMark.index` by
+  /// [absenceKey]. Empty when marking is switched off.
+  BuiltMap<String, int> get absenceMarks;
+
+  /// Notes on lessons (#29), encoded; empty when the feature is off.
+  BuiltList<String> get lessonNotes;
+
+  /// Whether planned absences are shown at all.
+  bool get showPlannedAbsences;
+
   factory CalendarWeekViewModel(
           [void Function(CalendarWeekViewModelBuilder)? updates]) =
       _$CalendarWeekViewModel;
@@ -99,6 +111,24 @@ abstract class CalendarWeekViewModel
       }
       days.sort((a, b) => a.date.compareTo(b.date));
     }
+    final settings = state.settingsState;
+    final marks = <String, int>{};
+    if (settings.markAbsencesInCalendar) {
+      for (final day in days) {
+        for (final hour in day.hours) {
+          final mark = AbsenceMarks.forRange(
+            date: day.date,
+            fromHour: hour.fromHour,
+            toHour: hour.toHour,
+            absences: state.absencesState.absences,
+            futureAbsences: state.absencesState.futureAbsences,
+          );
+          if (mark != AbsenceMark.none) {
+            marks[absenceKey(day.date, hour.fromHour)] = mark.index;
+          }
+        }
+      }
+    }
     return CalendarWeekViewModel(
       (b) => b
         ..days = ListBuilder(days)
@@ -115,8 +145,16 @@ abstract class CalendarWeekViewModel
         ..selection = state.calendarState.selection?.toBuilder()
         ..colorBackground = state.settingsState.calendarColorBackground
         ..subjectThemes = state.settingsState.subjectThemes.toBuilder()
-        ..lessonTimes = ListBuilder(
-            LessonTimes.resolve(state.settingsState.lessonSchedule)),
+        ..lessonTimes =
+            ListBuilder(LessonTimes.resolve(state.settingsState.lessonSchedule))
+        ..absenceMarks = MapBuilder(marks)
+        ..lessonNotes = settings.hasExtra(extraLessonNotes)
+            ? settings.lessonNotes.toBuilder()
+            : ListBuilder()
+        ..showPlannedAbsences = settings.hasExtra(extraPlannedAbsences),
     );
   }
 }
+
+String absenceKey(UtcDateTime date, int hour) =>
+    "${date.year}-${date.month}-${date.day}|$hour";

@@ -17,6 +17,7 @@
 
 library app_state;
 
+import 'package:dr/i18n.dart';
 import 'package:built_collection/built_collection.dart';
 import 'package:built_value/built_value.dart';
 import 'package:built_value/serializer.dart';
@@ -428,6 +429,31 @@ abstract class SettingsState
   /// When it comes, in minutes after midnight.
   int get eveningSummaryMinutes;
 
+  /// Notes on lessons and subjects, see lesson_notes.dart (#29). Each is one
+  /// JSON object, so the list needs no serializer of its own.
+  BuiltList<String> get lessonNotes;
+
+  /// "system", "de", "en" or "it" (#35). Belongs to the device.
+  String get appLanguage;
+
+  /// Also switch the register's own language (texts of notifications, subject
+  /// names) when the app's language changes.
+  bool get syncRegisterLanguage;
+
+  /// The optional features that are switched on, see extras.dart (#38).
+  BuiltList<String> get enabledExtras;
+
+  /// A notification the day before a test, at this time of day (minutes after
+  /// midnight).
+  int get examReminderMinutes;
+
+  /// The Mensa reminder: time of day and weekdays (1 = Monday).
+  int get mensaReminderMinutes;
+  BuiltList<int> get mensaReminderWeekdays;
+
+  /// Lock the app with the device's fingerprint, face or Windows Hello.
+  bool get appLockEnabled;
+
   factory SettingsState([Function(SettingsStateBuilder b)? updates]) =
       _$SettingsState;
   SettingsState._();
@@ -494,9 +520,26 @@ abstract class SettingsState
       ..showSchoolEndCountdown = false
       ..dashboardCompactView = false
       ..eveningSummaryEnabled = true
-      ..eveningSummaryMinutes = 18 * 60;
+      ..eveningSummaryMinutes = 18 * 60
+      ..lessonNotes = ListBuilder<String>()
+      ..appLanguage = "system"
+      ..syncRegisterLanguage = false
+      ..enabledExtras = ListBuilder<String>(defaultEnabledExtras)
+      ..examReminderMinutes = 19 * 60
+      ..mensaReminderMinutes = 9 * 60 + 30
+      ..mensaReminderWeekdays = ListBuilder<int>(const [1, 2, 3, 4, 5])
+      ..appLockEnabled = false;
   }
 }
+
+/// The optional features (#38) that are on in a fresh installation. The rest
+/// waits under Einstellungen → Zusatzfunktionen.
+const defaultEnabledExtras = <String>[
+  "courseMaterials",
+  "examOverview",
+  "plannedAbsences",
+  "lessonNotes",
+];
 
 /// When one lesson of the day runs.
 ///
@@ -523,7 +566,7 @@ abstract class LessonTime implements Built<LessonTime, LessonTimeBuilder> {
   String get rangeLabel => "$startLabel–$endLabel";
 
   /// "3. Stunde (09:45–10:35)"
-  String get fullLabel => "$hour. Stunde ($rangeLabel)";
+  String get fullLabel => tr("{0}. Stunde ({1})", [hour, rangeLabel]);
 }
 
 /// `495` becomes `08:15`.
@@ -766,7 +809,12 @@ abstract class NetworkProtocolItem
 
 /// The pages the app can open on, see [SettingsState.startPage].
 const startPageDashboard = "dashboard";
-const startPages = <String, String>{
+
+/// In the language of the app (#35).
+Map<String, String> get startPages =>
+    {for (final e in _startPagesDe.entries) e.key: tr(e.value)};
+
+const _startPagesDe = <String, String>{
   startPageDashboard: "Hausaufgaben",
   "grades": "Noten",
   "absences": "Absenzen",

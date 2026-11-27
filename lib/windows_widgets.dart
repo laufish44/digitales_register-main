@@ -26,6 +26,7 @@
 /// home_widgets.dart.
 library;
 
+import 'package:dr/i18n.dart';
 import 'dart:io';
 
 const _packageName = "LaurinFeichter.DigitalesRegister.Widgets";
@@ -58,7 +59,7 @@ Future<bool> windowsWidgetsInstalled() async {
 /// in German for the user.
 Future<String?> setUpWindowsWidgets() async {
   if (!windowsWidgetsAvailable) {
-    return "Diese Installation enthält keine Widgets.";
+    return tr("Diese Installation enthält keine Widgets.");
   }
   final sep = Platform.pathSeparator;
   final cer = "$_widgetDir${sep}DigitalesRegisterWidgets.cer";
@@ -82,19 +83,19 @@ try {
 """;
   try {
     final result = await Process.run("powershell.exe",
-        ["-NoProfile", "-ExecutionPolicy", "Bypass", "-Command", script]);
+        ["-NoProfile", "-ExecutionPolicy", tr("Bypass"), "-Command", script]);
     final out = result.stdout.toString().trim();
     if (out.endsWith("OK")) return null;
     if (out.contains("NOTRUST")) {
-      return "Ohne Administratorrechte geht es nicht – Windows muss dem "
-          "Zertifikat einmal vertrauen.";
+      return tr("Ohne Administratorrechte geht es nicht – Windows muss dem "
+          "Zertifikat einmal vertrauen.");
     }
     if (out.contains("WindowsAppRuntime")) {
-      return "Es fehlt die Windows App Runtime 1.8 von Microsoft.";
+      return tr("Es fehlt die Windows App Runtime 1.8 von Microsoft.");
     }
-    return "Die Widgets konnten nicht eingerichtet werden"
-        "${out.startsWith("ERROR ") ? ": ${out.substring(6)}" : "."}";
+    return tr("Die Widgets konnten nicht eingerichtet werden" "{0}",
+        [out.startsWith("ERROR ") ? ": ${out.substring(6)}" : "."]);
   } catch (e) {
-    return "Die Widgets konnten nicht eingerichtet werden.";
+    return tr("Die Widgets konnten nicht eingerichtet werden.");
   }
 }

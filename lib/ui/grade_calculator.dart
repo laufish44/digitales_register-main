@@ -15,6 +15,7 @@
 // You should have received a copy of the GNU General Public License
 // along with digitales_register.  If not, see <http://www.gnu.org/licenses/>.
 
+import 'package:dr/i18n.dart';
 import 'package:built_collection/built_collection.dart';
 import 'package:deleteable_tile/deleteable_tile.dart';
 import 'package:dr/actions/app_actions.dart';
@@ -153,7 +154,7 @@ class _GradeCalculatorState extends State<GradeCalculator> {
         int? weight;
         return StatefulBuilder(
           builder: (context, setState) => InfoDialog(
-            title: const Text("Neue Note erstellen"),
+            title: Text(tr("Neue Note erstellen")),
             content: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
@@ -183,8 +184,8 @@ class _GradeCalculatorState extends State<GradeCalculator> {
                 onPressed: () {
                   Navigator.pop(context);
                 },
-                child: const Text(
-                  "Abbrechen",
+                child: Text(
+                  tr("Abbrechen"),
                 ),
               ),
               ElevatedButton(
@@ -193,8 +194,8 @@ class _GradeCalculatorState extends State<GradeCalculator> {
                         Navigator.pop(context, Tuple2(grade!, weight!));
                       }
                     : null,
-                child: const Text(
-                  "Hinzufügen",
+                child: Text(
+                  tr("Hinzufügen"),
                 ),
               ),
             ],
@@ -247,12 +248,12 @@ class _GradeCalculatorState extends State<GradeCalculator> {
     final showGreeting = grades.isEmpty;
     return Scaffold(
       appBar: AppBar(
-        title: const Text("Notenrechner"),
+        title: Text(tr("Notenrechner")),
         actions: [
           if (!showGreeting)
             IconButton(
               icon: const Icon(Icons.save_alt),
-              tooltip: "Noten importieren",
+              tooltip: tr("Noten importieren"),
               onPressed: importGrades,
             ),
         ],
@@ -275,7 +276,7 @@ class _GradeCalculatorState extends State<GradeCalculator> {
           ? null
           : FloatingActionButton.extended(
               onPressed: addGrade,
-              label: const Text("Note hinzufügen"),
+              label: Text(tr("Note hinzufügen")),
               icon: const Icon(Icons.add),
             ),
     );
@@ -300,9 +301,10 @@ class GradesList extends StatelessWidget {
         Material(
           elevation: 2,
           child: ListTile(
-            title: const Text("Durchschnitt"),
-            subtitle:
-                Text(grades.length == 1 ? "1 Note" : "${grades.length} Noten"),
+            title: Text(tr("Durchschnitt")),
+            subtitle: Text(grades.length == 1
+                ? tr("1 Note")
+                : tr("{0} Noten", [grades.length])),
             trailing: Text(_calculateAverage(grades)),
           ),
         ),
@@ -419,7 +421,7 @@ class Greeting extends StatelessWidget {
         Padding(
           padding: const EdgeInsets.all(32),
           child: Text(
-            "Um zu beginnen, importiere entweder bestehende Noten aus einem oder mehreren Fächern\noder füge eine erste Note hinzu.",
+            tr("Um zu beginnen, importiere entweder bestehende Noten aus einem oder mehreren Fächern\noder füge eine erste Note hinzu."),
             style: Theme.of(context).textTheme.titleLarge,
             textAlign: TextAlign.center,
           ),
@@ -429,12 +431,12 @@ class Greeting extends StatelessWidget {
             padding: const EdgeInsets.all(16),
             child: ElevatedButton(
               onPressed: import,
-              child: const Row(
+              child: Row(
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   Icon(Icons.save_alt),
                   SizedBox(width: 8),
-                  Text("Noten importieren"),
+                  Text(tr("Noten importieren")),
                 ],
               ),
             ),
@@ -445,12 +447,12 @@ class Greeting extends StatelessWidget {
             padding: const EdgeInsets.all(16),
             child: ElevatedButton(
               onPressed: add,
-              child: const Row(
+              child: Row(
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   Icon(Icons.add),
                   SizedBox(width: 8),
-                  Text("Note hinzufügen"),
+                  Text(tr("Note hinzufügen")),
                 ],
               ),
             ),
@@ -517,7 +519,7 @@ class _ImportGradesState extends State<_ImportGrades> {
         widget.subjects.every((s) => selected.contains(s.id));
     return Scaffold(
       appBar: AppBar(
-        title: const Text("Noten importieren"),
+        title: Text(tr("Noten importieren")),
         actions: [
           TextButton(
             onPressed: widget.subjects.isEmpty
@@ -529,7 +531,7 @@ class _ImportGradesState extends State<_ImportGrades> {
                         selected.addAll(widget.subjects.map((s) => s.id));
                       }
                     }),
-            child: Text(allSelected ? "Keine" : "Alle"),
+            child: Text(allSelected ? tr("Keine") : tr("Alle")),
           ),
         ],
       ),
@@ -543,15 +545,15 @@ class _ImportGradesState extends State<_ImportGrades> {
                 segments: [
                   ButtonSegment(
                     value: Semester.first,
-                    label: const Text("1. Semester"),
+                    label: Text(tr("1. Semester")),
                   ),
                   ButtonSegment(
                     value: Semester.second,
-                    label: const Text("2. Semester"),
+                    label: Text(tr("2. Semester")),
                   ),
                   ButtonSegment(
                     value: Semester.all,
-                    label: const Text("Beide"),
+                    label: Text(tr("Beide")),
                   ),
                 ],
                 selected: {semester},
@@ -560,9 +562,9 @@ class _ImportGradesState extends State<_ImportGrades> {
               ),
             ),
           if (widget.subjects.isEmpty)
-            const Padding(
+            Padding(
               padding: EdgeInsets.all(16),
-              child: Text("Noch keine Noten geladen."),
+              child: Text(tr("Noch keine Noten geladen.")),
             ),
           for (final subject in widget.subjects)
             Builder(builder: (context) {
@@ -572,10 +574,10 @@ class _ImportGradesState extends State<_ImportGrades> {
                 title: Text(subject.name),
                 subtitle: Text(
                   count == 0
-                      ? "Keine Noten in diesem Zeitraum"
+                      ? tr("Keine Noten in diesem Zeitraum")
                       : count == 1
-                          ? "1 Note"
-                          : "$count Noten",
+                          ? tr("1 Note")
+                          : tr("{0} Noten", [count]),
                 ),
                 onChanged: (value) => setState(() {
                   if (value == true) {
@@ -593,10 +595,10 @@ class _ImportGradesState extends State<_ImportGrades> {
         icon: const Icon(Icons.save_alt),
         label: Text(
           picked.isEmpty
-              ? "Importieren"
+              ? tr("Importieren")
               : picked.length == 1
-                  ? "1 Note importieren"
-                  : "${picked.length} Noten importieren",
+                  ? tr("1 Note importieren")
+                  : tr("{0} Noten importieren", [picked.length]),
         ),
       ),
     );
@@ -669,9 +671,11 @@ class _InputState extends State<_Input> {
                 focusNode.hasFocus
             ? null
             : widget.inputType == _InputType.grade
-                ? "Noten gehen von 4 bis 10"
-                : "Ungültiger Wert",
-        labelText: widget.inputType == _InputType.grade ? "Note" : "Gewichtung",
+                ? tr("Noten gehen von 4 bis 10")
+                : tr("Ungültiger Wert"),
+        labelText: widget.inputType == _InputType.grade
+            ? tr("Note")
+            : tr("Gewichtung"),
         suffixText: widget.inputType == _InputType.weight ? "%" : null,
       ),
       onChanged: (_) {

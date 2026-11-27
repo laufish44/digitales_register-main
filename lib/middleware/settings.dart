@@ -21,7 +21,53 @@ final _settingsMiddleware =
     MiddlewareBuilder<AppState, AppStateBuilder, AppActions>()
       ..add(GradesActionsNames.loaded, _updateSubjectThemes)
       ..add(DashboardActionsNames.loaded, _updateSubjectThemes)
-      ..add(CalendarActionsNames.loaded, _updateSubjectThemes);
+      ..add(CalendarActionsNames.loaded, _updateSubjectThemes)
+      ..add(SettingsActionsNames.setAppLanguage, _setAppLanguage)
+      ..add(
+          SettingsActionsNames.setSyncRegisterLanguage, _syncRegisterLanguage);
+
+/// #35: the language belongs to the device (i18n.dart keeps it); the store
+/// only mirrors it.
+Future<void> _setAppLanguage(
+    MiddlewareApi<AppState, AppStateBuilder, AppActions> api,
+    ActionHandler next,
+    Action<String> action) async {
+  await next(action);
+  await rememberLanguage(action.payload);
+  if (api.state.settingsState.syncRegisterLanguage) {
+    await _updateRegisterLanguage(api);
+  }
+}
+
+Future<void> _syncRegisterLanguage(
+    MiddlewareApi<AppState, AppStateBuilder, AppActions> api,
+    ActionHandler next,
+    Action<bool> action) async {
+  await next(action);
+  if (action.payload) await _updateRegisterLanguage(api);
+}
+
+/// `api/profile/updateLanguage` (found in the fork by Tobias Bucci): the
+/// register then writes its own texts in that language too. Best effort.
+Future<void> _updateRegisterLanguage(
+    MiddlewareApi<AppState, AppStateBuilder, AppActions> api) async {
+  if (api.state.noInternet || !api.state.loginState.loggedIn) return;
+  try {
+    final dynamic result = await wrapper.send(
+      "api/profile/updateLanguage",
+      args: {"language": currentLanguage},
+    );
+    if (result == null || (result is Map && result["error"] != null)) {
+      showSnackBar(tr("Die Sprache im Register konnte nicht geändert werden."));
+      return;
+    }
+    // What the register wrote before is in the old language.
+    await api.actions.dashboardActions.load(api.state.dashboardState.future);
+    await api.actions.notificationsActions.load();
+  } catch (e) {
+    log("updateLanguage failed", error: e);
+  }
+}
 
 Future<void> _updateSubjectThemes(
     MiddlewareApi<AppState, AppStateBuilder, AppActions> api,

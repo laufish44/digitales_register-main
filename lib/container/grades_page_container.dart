@@ -15,6 +15,7 @@
 // You should have received a copy of the GNU General Public License
 // along with digitales_register.  If not, see <http://www.gnu.org/licenses/>.
 
+import 'package:dr/i18n.dart';
 import 'package:built_collection/built_collection.dart';
 import 'package:built_value/built_value.dart';
 import 'package:dr/actions/app_actions.dart';
@@ -111,7 +112,7 @@ String? _lastFetchedMessage(AppState state) {
   if (timeAgoString == null) {
     return null;
   }
-  return "Offline-Modus aktiv. $timeAgoString.";
+  return tr("Offline-Modus aktiv. {0}.", [timeAgoString]);
 }
 
 String? formatTimeAgoPerSemester({
@@ -132,7 +133,8 @@ String? formatTimeAgoPerSemester({
     final firstFormatted = formatTimeAgo(first);
     final secondFormatted = formatTimeAgo(second);
     if (firstFormatted != secondFormatted) {
-      return "Zuletzt synchronisiert $firstFormatted (1. Semester) / $secondFormatted (2. Semester)";
+      return tr("Zuletzt synchronisiert {0} (1. Semester) / {1} (2. Semester)",
+          [firstFormatted, secondFormatted]);
     }
     lastFetchedFormatted = firstFormatted;
   } else {
@@ -142,5 +144,5 @@ String? formatTimeAgoPerSemester({
     }
     lastFetchedFormatted = formatTimeAgo(last);
   }
-  return "Zuletzt synchronisiert $lastFetchedFormatted";
+  return tr("Zuletzt synchronisiert {0}", [lastFetchedFormatted]);
 }

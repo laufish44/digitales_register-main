@@ -29,9 +29,12 @@ import 'dart:developer';
 import 'dart:io';
 
 import 'package:dr/background/credentials.dart';
+import 'package:dr/i18n.dart';
 import 'package:dr/notifications/notification_service.dart';
 import 'package:dr/notifications/notification_store.dart';
 import 'package:dr/notifications/register_api.dart';
+import 'package:dr/planned_absences.dart';
+import 'package:dr/planned_absences_runner.dart';
 import 'package:dr/windows_data_migration.dart';
 import 'package:flutter/widgets.dart';
 
@@ -60,6 +63,7 @@ Future<void> runWindowsBackgroundService() async {
   }
 
   log("background service started");
+  await applyRememberedLanguage();
   await LocalNotificationService.init();
 
   RegisterApi? api;
@@ -98,6 +102,16 @@ Future<void> runWindowsBackgroundService() async {
           delay = _backoff;
           await Future<void>.delayed(delay);
           continue;
+        }
+      }
+
+      // Planned absences (#30) first: they are tied to the minute.
+      await runDuePlannedAbsences(api);
+      final nextAbsence = await PlannedAbsenceStore.nextSendAt();
+      if (nextAbsence != null) {
+        final until = nextAbsence.difference(DateTime.now());
+        if (until > Duration.zero && until < delay) {
+          delay = until + const Duration(seconds: 5);
         }
       }
 

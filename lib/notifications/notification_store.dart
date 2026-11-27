@@ -123,6 +123,29 @@ class NotificationStore {
   static Future<void> setSubjectNicks(Map<String, String> nicks) async =>
       (await _prefs).setString(_subjectNicksKey, jsonEncode(nicks));
 
+  // The reminders before tests and for the Mensa (10.0.0, #38). Mirrored from
+  // the settings like the evening summary, for the background checks.
+
+  static Future<Map<String, Object?>> get dailyReminders async {
+    try {
+      final raw = (await _prefs).getString("daily_reminders");
+      return raw == null
+          ? const {}
+          : Map<String, Object?>.from(jsonDecode(raw) as Map);
+    } catch (_) {
+      return const {};
+    }
+  }
+
+  static Future<void> setDailyReminders(Map<String, Object?> value) async =>
+      (await _prefs).setString("daily_reminders", jsonEncode(value));
+
+  static Future<String?> lastDayOf(String what) async =>
+      (await _prefs).getString("daily_reminder_last_$what");
+
+  static Future<void> setLastDayOf(String what, String day) async =>
+      (await _prefs).setString("daily_reminder_last_$what", day);
+
   /// The ids of the notifications the user has already been told about.
   ///
   /// Returns null if nothing has ever been recorded. The caller must not treat

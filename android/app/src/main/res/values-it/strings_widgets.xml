@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Il selettore dei widget in italiano (#35). Android lo sceglie in base alla lingua di sistema. -->
+<resources>
+    <string name="widget_name_today">Oggi</string>
+    <string name="widget_desc_today">Verifiche, compiti e ore di oggi</string>
+    <string name="widget_name_tomorrow">Domani</string>
+    <string name="widget_desc_tomorrow">Cosa c\'è domani, con l\'orario</string>
+    <string name="widget_name_upcoming">Prossimamente</string>
+    <string name="widget_desc_upcoming">Tutto delle prossime settimane con conto alla rovescia</string>
+    <string name="widget_name_exams">Verifiche</string>
+    <string name="widget_desc_exams">Le prossime verifiche e i compiti in classe</string>
+    <string name="widget_name_homework">Compiti</string>
+    <string name="widget_desc_homework">Compiti aperti</string>
+    <string name="widget_name_reminders">Promemoria</string>
+    <string name="widget_desc_reminders">I tuoi promemoria personali</string>
+    <string name="widget_name_week">Settimana</string>
+    <string name="widget_desc_week">Da lunedì a venerdì in un colpo d\'occhio</string>
+    <string name="widget_name_timetable_today">Orario di oggi</string>
+    <string name="widget_desc_timetable_today">Le ore di oggi con aula e orario</string>
+    <string name="widget_name_timetable_tomorrow">Orario di domani</string>
+    <string name="widget_desc_timetable_tomorrow">Le ore di domani</string>
+    <string name="widget_name_next_lesson">Prossima ora</string>
+    <string name="widget_desc_next_lesson">Quale materia c\'è ora o dopo</string>
+    <string name="widget_name_grades_subjects">Voti per materia</string>
+    <string name="widget_desc_grades_subjects">Media per materia, le più deboli prima</string>
+    <string name="widget_name_grades_recent">Ultimi voti</string>
+    <string name="widget_desc_grades_recent">I voti più recenti</string>
+    <string name="widget_name_average">Media dei voti</string>
+    <string name="widget_desc_average">Media complessiva con tendenza</string>
+    <string name="widget_name_next_exam">Prossima verifica</string>
+    <string name="widget_desc_next_exam">Conto alla rovescia per la prossima verifica</string>
+    <string name="widget_name_absences">Assenze</string>
+    <string name="widget_desc_absences">Quota di ore perse secondo il registro</string>
+    <string name="widget_name_absence_budget">Ancora possibili</string>
+    <string name="widget_desc_absence_budget">Quante ore puoi ancora mancare</string>
+    <string name="widget_name_holidays">Conto alla rovescia vacanze</string>
+    <string name="widget_desc_holidays">Giorni alle prossime vacanze</string>
+    <string name="widget_name_school_end">Fine della scuola</string>
+    <string name="widget_desc_school_end">Giorni all\'ultimo giorno di scuola</string>
+    <string name="widget_name_messages">Comunicazioni</string>
+    <string name="widget_desc_messages">Comunicazioni non lette</string>
+    <string name="widget_name_unread">Non lette</string>
+    <string name="widget_desc_unread">Numero di comunicazioni non lette</string>
+    <string name="widget_name_overview">Panoramica</string>
+    <string name="widget_desc_overview">Media, assenze, prossima verifica e comunicazioni</string>
+</resources>

@@ -24,7 +24,92 @@ final _messagesMiddleware =
       ..add(MessagesActionsNames.markAsRead, _markAsRead)
       ..add(MessagesActionsNames.openFile, _openFile)
       ..add(MessagesActionsNames.saveFileAs, _saveMessageFileAs)
-      ..add(MessagesActionsNames.copyFile, _copyMessageFile);
+      ..add(MessagesActionsNames.copyFile, _copyMessageFile)
+      ..add(MessagesActionsNames.archiveMessage, _archiveMessage)
+      ..add(MessagesActionsNames.reply, _replyMessage);
+
+/// `api/message/reply`, the website's "Stimme zu" / "Stimme nicht zu".
+Future<void> _replyMessage(
+    MiddlewareApi<AppState, AppStateBuilder, AppActions> api,
+    ActionHandler next,
+    Action<ReplyPayload> action) async {
+  final matches = api.state.messagesState.messages
+      .where((m) => m.id == action.payload.messageId);
+  if (api.state.noInternet ||
+      matches.isEmpty ||
+      !matches.first.canReply ||
+      matches.first.replying) {
+    return;
+  }
+  await next(action);
+  final dynamic response = await wrapper.send(
+    "api/message/reply",
+    args: {
+      "messageId": action.payload.messageId,
+      "response": {"response": action.payload.response},
+    },
+  );
+  final map = getMap(response);
+  final error = map?["error"];
+  final accepted = response != null &&
+      response != false &&
+      !(error != null && error != false && error != 0 && error != "") &&
+      map?["success"] != false &&
+      map?["success"] != 0;
+  await api.actions.messagesActions.replyDone(ReplyPayload(
+    messageId: action.payload.messageId,
+    response: action.payload.response,
+    accepted: accepted,
+  ));
+  if (!accepted) {
+    showSnackBar(tr("Die Antwort konnte nicht gesendet werden."));
+    return;
+  }
+  await api.actions.messagesActions.load();
+}
+
+/// `api/message/archiveMessage` with `archiveType` 1 archives, 2 restores —
+/// what the register's website sends (#37; found in the fork by Tobias Bucci).
+Future<void> _archiveMessage(
+    MiddlewareApi<AppState, AppStateBuilder, AppActions> api,
+    ActionHandler next,
+    Action<int> action) async {
+  final matches =
+      api.state.messagesState.messages.where((m) => m.id == action.payload);
+  final message = matches.isEmpty ? null : matches.first;
+  if (api.state.noInternet ||
+      message == null ||
+      message.archiving ||
+      !(message.canArchive || message.canUnarchive)) {
+    return;
+  }
+  await next(action);
+  final archive = !message.archived;
+  final dynamic response = await wrapper.send(
+    "api/message/archiveMessage",
+    args: {"messageId": action.payload, "archiveType": archive ? 1 : 2},
+  );
+  final map = getMap(response);
+  final error = map?["error"];
+  final failed = response == null ||
+      response == false ||
+      map?["success"] == false ||
+      map?["success"] == 0 ||
+      (error != null && error != false && error != 0 && error != "");
+  if (failed) {
+    await api.actions.messagesActions.archiveMessageFailed(action.payload);
+    showSnackBar(archive
+        ? tr("Die Mitteilung konnte nicht archiviert werden.")
+        : tr("Die Mitteilung konnte nicht wiederhergestellt werden."));
+    return;
+  }
+  await api.actions.messagesActions.archivedMessage(
+    ArchiveMessageResult(messageId: action.payload, archived: archive),
+  );
+  showSnackBar(archive ? tr("Archiviert") : tr("Wiederhergestellt"));
+  // The register knows which folder a restored message belongs in.
+  await api.actions.messagesActions.load();
+}
 
 Future<void> _prefetchMessageAttachments(
     MiddlewareApi<AppState, AppStateBuilder, AppActions> api,

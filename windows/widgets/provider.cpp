@@ -131,6 +131,10 @@ static unsigned WeekdayIndex(chrono::year_month_day d) {
   return (chrono::weekday{chrono::sys_days{d}}.c_encoding() + 6) % 7;
 }
 
+/// The texts in the app's language (#35), from the snapshot; German when the
+/// snapshot has none. Defined below the snapshot.
+static std::wstring T(std::wstring const& german);
+
 static wchar_t const* kShortWeekdays[] = {L"Mo", L"Di", L"Mi", L"Do",
                                           L"Fr", L"Sa", L"So"};
 static wchar_t const* kMonths[] = {L"JÄN", L"FEB", L"MÄR", L"APR",
@@ -138,7 +142,7 @@ static wchar_t const* kMonths[] = {L"JÄN", L"FEB", L"MÄR", L"APR",
                                    L"SEP", L"OKT", L"NOV", L"DEZ"};
 
 static std::wstring ShortDay(chrono::year_month_day d) {
-  return std::wstring(kShortWeekdays[WeekdayIndex(d)]) + L" " +
+  return T(kShortWeekdays[WeekdayIndex(d)]) + L" " +
          std::to_wstring(static_cast<unsigned>(d.day())) + L"." +
          std::to_wstring(static_cast<unsigned>(d.month())) + L".";
 }
@@ -147,7 +151,7 @@ static std::wstring LongWeekday(chrono::year_month_day d) {
   static wchar_t const* names[] = {L"Montag",  L"Dienstag", L"Mittwoch",
                                    L"Donnerstag", L"Freitag", L"Samstag",
                                    L"Sonntag"};
-  return names[WeekdayIndex(d)];
+  return T(names[WeekdayIndex(d)]);
 }
 
 static int ParseClock(std::wstring const& s) {
@@ -163,14 +167,14 @@ static std::wstring Clock(int minutes) {
 /// "23 Min", "1:12 h".
 static std::wstring Duration(int minutes) {
   if (minutes < 0) minutes = 0;
-  if (minutes < 60) return std::to_wstring(minutes) + L" Min";
+  if (minutes < 60) return std::to_wstring(minutes) + T(L" Min");
   return std::to_wstring(minutes / 60) + L":" + Two(minutes % 60) + L" h";
 }
 
 static std::wstring InDays(int days) {
-  if (days <= 0) return L"heute";
-  if (days == 1) return L"morgen";
-  return L"in " + std::to_wstring(days) + L" Tagen";
+  if (days <= 0) return T(L"heute");
+  if (days == 1) return T(L"morgen");
+  return T(L"in ") + std::to_wstring(days) + T(L" Tagen");
 }
 
 static double ParseNumber(std::wstring s) {
@@ -252,6 +256,12 @@ static JsonObject Obj(JsonObject const& o, wchar_t const* key) {
   if (!o || !o.HasKey(key)) return nullptr;
   auto v = o.GetNamedValue(key);
   return v.ValueType() == JsonValueType::Object ? v.GetObject() : nullptr;
+}
+
+static std::wstring T(std::wstring const& german) {
+  auto const i18n = Obj(g_snapshot.Get(), L"i18n");
+  auto const text = Str(i18n, german.c_str());
+  return text.empty() ? german : text;
 }
 
 static std::vector<JsonObject> Arr(JsonObject const& o, wchar_t const* key) {
@@ -453,11 +463,11 @@ static std::wstring CalendarSheetPicture(chrono::year_month_day day,
     gp::SolidBrush onBand(gp::Color(255, 255, 255, 255));
     gp::SolidBrush dark(gp::Color(255, 30, 30, 36));
     gp::SolidBrush grey(gp::Color(255, 110, 110, 120));
-    g.DrawString(kShortWeekdays[WeekdayIndex(day)], -1, &weekday,
+    g.DrawString(T(kShortWeekdays[WeekdayIndex(day)]).c_str(), -1, &weekday,
                  gp::RectF(0, 6, w, 56), &center, &onBand);
     g.DrawString(std::to_wstring(static_cast<unsigned>(day.day())).c_str(), -1,
                  &big, gp::RectF(0, 58, w, 112), &center, &dark);
-    g.DrawString(kMonths[static_cast<unsigned>(day.month()) - 1], -1, &month,
+    g.DrawString(T(kMonths[static_cast<unsigned>(day.month()) - 1]).c_str(), -1, &month,
                  gp::RectF(0, 160, w, 40), &center, &grey);
   });
 }
@@ -777,10 +787,10 @@ static JsonObject CustomizeCard(std::wstring const& definition,
                                 JsonObject const& state) {
   auto const snapshot = g_snapshot.Get();
   JsonArray body;
-  body.Append(Text(L"Widget anpassen", L"medium", true));
+  body.Append(Text(T(L"Widget anpassen"), L"medium", true));
   for (auto const& option : OptionsOf(definition, snapshot)) {
     if (option.choices.empty()) continue;
-    body.Append(Text(option.label, L"small", true));
+    body.Append(Text(T(option.label), L"small", true));
     JsonObject input;
     input.Insert(L"type", JsonValue::CreateStringValue(L"Input.ChoiceSet"));
     input.Insert(L"id", JsonValue::CreateStringValue(option.id));
@@ -790,7 +800,7 @@ static JsonObject CustomizeCard(std::wstring const& definition,
     JsonArray choices;
     for (auto const& choice : option.choices) {
       JsonObject c;
-      c.Insert(L"title", JsonValue::CreateStringValue(choice.title));
+      c.Insert(L"title", JsonValue::CreateStringValue(T(choice.title)));
       c.Insert(L"value", JsonValue::CreateStringValue(choice.value));
       choices.Append(c);
     }
@@ -804,7 +814,7 @@ static JsonObject CustomizeCard(std::wstring const& definition,
     JsonObject action;
     action.Insert(L"type", JsonValue::CreateStringValue(L"Action.Execute"));
     action.Insert(L"verb", JsonValue::CreateStringValue(verb));
-    action.Insert(L"title", JsonValue::CreateStringValue(title));
+    action.Insert(L"title", JsonValue::CreateStringValue(T(title)));
     actions.Append(action);
   }
   card.Insert(L"actions", actions);
@@ -907,8 +917,8 @@ static void LessonLargeExtras(Context const& c, JsonArray& body,
 /// "23" / "Min", "1:12" / "Std".
 static std::pair<std::wstring, std::wstring> RingTime(int seconds) {
   int const minutes = (std::max(seconds, 0) + 59) / 60;
-  if (minutes < 60) return {std::to_wstring(minutes), L"Min"};
-  return {std::to_wstring(minutes / 60) + L":" + Two(minutes % 60), L"Std"};
+  if (minutes < 60) return {std::to_wstring(minutes), T(L"Min")};
+  return {std::to_wstring(minutes / 60) + L":" + Two(minutes % 60), T(L"Std")};
 }
 
 static void LessonWidget(Context const& c, JsonArray& body) {
@@ -940,12 +950,12 @@ static void LessonWidget(Context const& c, JsonArray& body) {
     std::wstring next;
     for (auto const& n : today) {
       if (n.from >= end) {
-        next = L"Danach " + c.Subject(n.subject) + L" um " + Clock(n.from);
+        next = T(L"Danach ") + c.Subject(n.subject) + T(L" um ") + Clock(n.from);
         break;
       }
     }
-    std::wstring until = L"bis " + Clock(end);
-    if (end != l.to) until += L" (Stunde bis " + Clock(l.to) + L")";
+    std::wstring until = T(L"bis ") + Clock(end);
+    if (end != l.to) until += T(L" (Stunde bis ") + Clock(l.to) + L")";
 
     if (c.Graphic()) {
       auto const [big, unit] = RingTime(end * 60 - nowSeconds);
@@ -962,7 +972,7 @@ static void LessonWidget(Context const& c, JsonArray& body) {
         side.push_back(Text(next, L"small", false, nullptr, true, 1));
       }
       if (showEnd && lastEnd != end && !c.Small()) {
-        side.push_back(Text(L"Schulschluss " + Clock(lastEnd), L"small", false,
+        side.push_back(Text(T(L"Schulschluss ") + Clock(lastEnd), L"small", false,
                             L"accent", false, 1));
       }
       RingLayout(c, body, RingPicture(progress, colors::kBlue), big, unit, side);
@@ -972,11 +982,11 @@ static void LessonWidget(Context const& c, JsonArray& body) {
 
     body.Append(Text(c.Subject(l.subject), c.Small() ? L"medium" : L"large", true, nullptr,
                      false, 1));
-    std::wstring left = L"noch " + Duration(end - now);
+    std::wstring left = T(L"noch ") + Duration(end - now);
     if (end != l.to) left += L" (" + Duration(l.to - now) + L")";
     body.Append(Spacing(Text(left, L"medium", false, L"accent"), L"none"));
     if (!c.Small() && showRoom && !l.room.empty()) {
-      body.Append(Spacing(Text(l.hours + L" Stunde · " + l.room, L"small",
+      body.Append(Spacing(Text(l.hours + T(L" Stunde · ") + l.room, L"small",
                                false, nullptr, true),
                           L"none"));
     }
@@ -984,7 +994,7 @@ static void LessonWidget(Context const& c, JsonArray& body) {
       body.Append(Text(next, L"small", false, nullptr, true));
     }
     if (showEnd && lastEnd != end) {
-      body.Append(Text(L"Schulschluss " + Clock(lastEnd) + L" (in " +
+      body.Append(Text(T(L"Schulschluss ") + Clock(lastEnd) + T(L" (in ") +
                            Duration(lastEnd - now) + L")",
                        L"small", false, nullptr, true));
     }
@@ -1002,14 +1012,14 @@ static void LessonWidget(Context const& c, JsonArray& body) {
       double const progress = static_cast<double>(nowSeconds - previousEnd * 60) /
                               std::max(1, (n.from - previousEnd) * 60);
       std::vector<JsonObject> side{
-          Text(L"Pause", c.Small() ? L"default" : L"medium", true)};
-      side.push_back(Text(L"→ " + c.Subject(n.subject) + L" um " + Clock(n.from), L"small",
+          Text(T(L"Pause"), c.Small() ? L"default" : L"medium", true)};
+      side.push_back(Text(T(L"→ ") + c.Subject(n.subject) + T(L" um ") + Clock(n.from), L"small",
                           false, nullptr, true, 2));
       if (showRoom && !n.room.empty() && !c.Small()) {
         side.push_back(Text(n.room, L"small", false, nullptr, true, 1));
       }
       if (showEnd && !c.Small()) {
-        side.push_back(Text(L"Schulschluss " + Clock(lastEnd), L"small", false,
+        side.push_back(Text(T(L"Schulschluss ") + Clock(lastEnd), L"small", false,
                             L"accent", false, 1));
       }
       RingLayout(c, body, RingPicture(progress, colors::kGreen), big, unit,
@@ -1017,13 +1027,13 @@ static void LessonWidget(Context const& c, JsonArray& body) {
       LessonLargeExtras(c, body, today, showRoom);
       return;
     }
-    body.Append(Text(L"Pause", c.Small() ? L"medium" : L"large", true));
-    body.Append(Spacing(Text(L"noch " + Duration(n.from - now) + L" → " +
+    body.Append(Text(T(L"Pause"), c.Small() ? L"medium" : L"large", true));
+    body.Append(Spacing(Text(T(L"noch ") + Duration(n.from - now) + L" → " +
                                  c.Subject(n.subject),
                              L"medium", false, L"accent", false, 1),
                         L"none"));
     if (showEnd) {
-      body.Append(Text(L"Schulschluss " + Clock(lastEnd), L"small", false,
+      body.Append(Text(T(L"Schulschluss ") + Clock(lastEnd), L"small", false,
                        nullptr, true));
     }
     return;
@@ -1035,37 +1045,37 @@ static void LessonWidget(Context const& c, JsonArray& body) {
     if (c.Graphic() && first.from - now <= 120) {
       auto const [big, unit] = RingTime(first.from * 60 - nowSeconds);
       RingLayout(c, body, RingPicture(0, colors::kBlue), big, unit,
-                 {Text(L"Gleich: " + c.Subject(first.subject),
+                 {Text(T(L"Gleich: ") + c.Subject(first.subject),
                        c.Small() ? L"default" : L"medium", true, nullptr, false,
                        1),
-                  Text(L"um " + Clock(first.from), L"small", false, nullptr,
+                  Text(T(L"um ") + Clock(first.from), L"small", false, nullptr,
                        true, 1)});
       return;
     }
-    body.Append(Text(L"Gleich: " + c.Subject(first.subject), L"medium", true, nullptr,
+    body.Append(Text(T(L"Gleich: ") + c.Subject(first.subject), L"medium", true, nullptr,
                      false, 1));
-    body.Append(Spacing(Text(L"um " + Clock(first.from) + L" (in " +
+    body.Append(Spacing(Text(T(L"um ") + Clock(first.from) + T(L" (in ") +
                                  Duration(first.from - now) + L")",
                              L"small", false, L"accent"),
                         L"none"));
     return;
   }
 
-  body.Append(Text(today.empty() ? L"Kein Unterricht" : L"Schulschluss!",
+  body.Append(Text(today.empty() ? T(L"Kein Unterricht") : T(L"Schulschluss!"),
                    L"medium", true));
   chrono::year_month_day next;
   if (NextDayWithLessons(c.snapshot, AddDays(c.now.date, 1), next)) {
     auto const lessons = LessonsOn(c.snapshot, next);
     auto const& first = lessons.front();
     auto const days = DaysBetween(c.now.date, next);
-    std::wstring when = days == 1 ? L"Morgen" : ShortDay(next);
+    std::wstring when = days == 1 ? T(L"Morgen") : ShortDay(next);
     auto const extra = ExtraSchoolDay(c.snapshot, next);
     body.Append(Spacing(
         Text(when + L" " + Clock(first.from) + L" · " + c.Subject(first.subject), L"small",
              false, nullptr, true, 2),
         L"none"));
     if (!extra.empty() && !c.Small()) {
-      body.Append(Text(extra + L" – ausnahmsweise Schule", L"small", false,
+      body.Append(Text(extra + T(L" – ausnahmsweise Schule"), L"small", false,
                        L"warning"));
     }
   }
@@ -1092,16 +1102,16 @@ static void ExamsWidget(Context const& c, JsonArray& body) {
     if (days < 0 || days > range) continue;
     entries.push_back({date, Str(e, L"t"), Str(e, L"s"), kind});
   }
-  std::wstring heading = what == L"homework" ? L"Hausaufgaben"
-                         : what == L"all"     ? L"Anstehend"
-                                              : L"Prüfungen";
+  std::wstring heading = what == L"homework" ? T(L"Hausaufgaben")
+                         : what == L"all"     ? T(L"Anstehend")
+                                              : T(L"Prüfungen");
   if (subject != L"all") heading += L" · " + subject;
   if (entries.empty()) {
     body.Append(Text(heading, L"small", true, nullptr, true, 1));
-    body.Append(Text(what == L"homework" ? L"Keine offenen Hausaufgaben"
-                                         : L"Nichts in Sicht",
+    body.Append(Text(what == L"homework" ? T(L"Keine offenen Hausaufgaben")
+                                         : T(L"Nichts in Sicht"),
                      L"medium", true));
-    body.Append(Text(L"in den nächsten " + std::to_wstring(range) + L" Tagen",
+    body.Append(Text(T(L"in den nächsten ") + std::to_wstring(range) + T(L" Tagen"),
                      L"small", false, nullptr, true));
     return;
   }
@@ -1145,7 +1155,7 @@ static void ExamsWidget(Context const& c, JsonArray& body) {
     }
     if (entries.size() > max + 1) {
       body.Append(Text(L"+ " + std::to_wstring(entries.size() - max - 1) +
-                           L" weitere",
+                           T(L" weitere"),
                        L"small", false, nullptr, true));
     }
     return;
@@ -1158,7 +1168,7 @@ static void ExamsWidget(Context const& c, JsonArray& body) {
     body.Append(Spacing(Text(first.subtitle, L"small", false, nullptr, true, 1),
                         L"none"));
     if (entries.size() > 1) {
-      body.Append(Text(L"+ " + std::to_wstring(entries.size() - 1) + L" weitere",
+      body.Append(Text(L"+ " + std::to_wstring(entries.size() - 1) + T(L" weitere"),
                        L"small", false, nullptr, true));
     }
     return;
@@ -1179,19 +1189,19 @@ static void DayWidget(Context const& c, JsonArray& body) {
   bool const timeline = c.Option(L"timeline") == L"1";
   bool const rooms = c.Option(L"room") == L"1";
   auto day = c.now.date;
-  std::wstring label = L"Heute";
+  std::wstring label = T(L"Heute");
   auto const todayLessons = LessonsOn(c.snapshot, day);
   int todayEnd = -1;
   for (auto const& l : todayLessons) todayEnd = std::max(todayEnd, l.to);
   bool const afterSchool = todayLessons.empty() || c.now.minutes >= todayEnd;
   if (which == L"tomorrow" || (which == L"auto" && afterSchool)) {
     day = AddDays(day, 1);
-    label = L"Morgen";
+    label = T(L"Morgen");
   } else if (which == L"next") {
     chrono::year_month_day next;
     if (NextDayWithLessons(c.snapshot, AddDays(day, 1), next)) day = next;
     else day = AddDays(day, 1);
-    label = DaysBetween(c.now.date, day) == 1 ? L"Morgen" : LongWeekday(day);
+    label = DaysBetween(c.now.date, day) == 1 ? T(L"Morgen") : LongWeekday(day);
   }
   bool const isToday = DaysBetween(c.now.date, day) == 0;
 
@@ -1203,7 +1213,7 @@ static void DayWidget(Context const& c, JsonArray& body) {
   body.Append(Text(label + L" · " + ShortDay(day), L"small", true,
                    extra.empty() ? nullptr : L"warning"));
   if (!extra.empty()) {
-    body.Append(Spacing(Text(extra + L" – ausnahmsweise Schule", L"small",
+    body.Append(Spacing(Text(extra + T(L" – ausnahmsweise Schule"), L"small",
                              false, L"warning", false, 1),
                         L"none"));
   }
@@ -1216,21 +1226,21 @@ static void DayWidget(Context const& c, JsonArray& body) {
     else reminders++;
   }
   std::wstring summary;
-  auto add = [&](int n, wchar_t const* one, wchar_t const* many) {
+  auto add = [&](int n, std::wstring const& one, std::wstring const& many) {
     if (n == 0) return;
     if (!summary.empty()) summary += L" · ";
     summary += std::to_wstring(n) + L" " + (n == 1 ? one : many);
   };
-  add(static_cast<int>(lessons.size()), L"Stunde", L"Stunden");
-  add(tests, L"Test", L"Tests");
-  add(homework, c.Small() ? L"HA" : L"Hausaufgabe",
-      c.Small() ? L"HA" : L"Hausaufgaben");
-  add(reminders, L"Erinnerung", L"Erinnerungen");
+  add(static_cast<int>(lessons.size()), T(L"Stunde"), T(L"Stunden"));
+  add(tests, T(L"Test"), T(L"Tests"));
+  add(homework, c.Small() ? T(L"HA") : T(L"Hausaufgabe"),
+      c.Small() ? T(L"HA") : T(L"Hausaufgaben"));
+  add(reminders, T(L"Erinnerung"), T(L"Erinnerungen"));
 
   if (summary.empty()) {
     auto const weekday = WeekdayIndex(day);
-    body.Append(Text(weekday >= 5 && extra.empty() ? L"Wochenende"
-                                                   : L"Nichts eingetragen",
+    body.Append(Text(weekday >= 5 && extra.empty() ? T(L"Wochenende")
+                                                   : T(L"Nichts eingetragen"),
                      L"medium", true));
     return;
   }
@@ -1262,9 +1272,9 @@ static void DayWidget(Context const& c, JsonArray& body) {
       auto k = Str(e, L"k");
       // A reminder's title is just "Erinnerung"; its text is what matters.
       bool const reminder = k != L"exam" && k != L"homework";
-      body.Append(Row(k == L"exam"       ? L"Test"
-                      : k == L"homework" ? L"HA"
-                                         : L"Notiz",
+      body.Append(Row(k == L"exam"       ? T(L"Test")
+                      : k == L"homework" ? T(L"HA")
+                                         : T(L"Notiz"),
                       reminder ? Str(e, L"s") : Str(e, L"t"),
                       reminder ? L"" : Str(e, L"s"),
                       k == L"exam" ? L"attention" : nullptr));
@@ -1293,13 +1303,13 @@ static std::pair<std::wstring, std::wstring> CountIn(
     for (int i = 0; i < days; i++) {
       if (IsSchoolDay(c.snapshot, AddDays(from, i))) n++;
     }
-    return {std::to_wstring(n), n == 1 ? L"Schultag" : L"Schultage"};
+    return {std::to_wstring(n), n == 1 ? T(L"Schultag") : T(L"Schultage")};
   }
   if (unit == L"weeks") {
-    if (days < 14) return {std::to_wstring(days), days == 1 ? L"Tag" : L"Tage"};
-    return {std::to_wstring(days / 7), L"Wochen"};
+    if (days < 14) return {std::to_wstring(days), days == 1 ? T(L"Tag") : T(L"Tage")};
+    return {std::to_wstring(days / 7), T(L"Wochen")};
   }
-  return {std::to_wstring(days), days == 1 ? L"Tag" : L"Tage"};
+  return {std::to_wstring(days), days == 1 ? T(L"Tag") : T(L"Tage")};
 }
 
 static void CountdownWidget(Context const& c, JsonArray& body) {
@@ -1347,7 +1357,7 @@ static void CountdownWidget(Context const& c, JsonArray& body) {
       if (ongoing) {
         int const left = DaysBetween(c.now.date, bestTo) + 1;
         big = std::to_wstring(left);
-        unitLabel = left == 1 ? L"Tag frei" : L"Tage frei";
+        unitLabel = left == 1 ? T(L"Tag frei") : T(L"Tage frei");
         progress = 1.0 - static_cast<double>(left) /
                              std::max(1, DaysBetween(bestFrom, bestTo) + 1);
         color = colors::kGreen;
@@ -1361,12 +1371,12 @@ static void CountdownWidget(Context const& c, JsonArray& body) {
       std::vector<JsonObject> side{
           Text(name, c.Small() ? L"default" : L"medium", true, nullptr, false,
                1)};
-      side.push_back(Text(ongoing ? L"bis " + ShortDay(bestTo)
-                                  : L"ab " + ShortDay(bestFrom),
+      side.push_back(Text(ongoing ? T(L"bis ") + ShortDay(bestTo)
+                                  : T(L"ab ") + ShortDay(bestFrom),
                           L"small", false, nullptr, true, 1));
       if (target == L"both" && knowsEnd && !c.Small()) {
         auto const [n, u] = CountIn(c, c.now.date, last, unit);
-        side.push_back(Text(L"Schulende in " + n + L" " + u, L"small", false,
+        side.push_back(Text(T(L"Schulende in ") + n + L" " + u, L"small", false,
                             L"accent", false, 1));
       }
       if (c.Graphic()) {
@@ -1385,13 +1395,13 @@ static void CountdownWidget(Context const& c, JsonArray& body) {
             return DaysBetween(a.first, b.first) > 0;
           });
           if (!later.empty()) {
-            body.Append(Spacing(Text(L"Danach", L"small", true, nullptr, true),
+            body.Append(Spacing(Text(T(L"Danach"), L"small", true, nullptr, true),
                                 L"medium"));
           }
           for (size_t i = 0; i < later.size() && i < 5; i++) {
             auto const [n, u] = CountIn(c, c.now.date, later[i].first, unit);
             body.Append(Row(ShortDay(later[i].first), later[i].second,
-                            L"in " + n + L" " + u));
+                            T(L"in ") + n + L" " + u));
           }
         }
       } else {
@@ -1413,20 +1423,20 @@ static void CountdownWidget(Context const& c, JsonArray& body) {
                          std::max(1, DaysBetween(firstDay, last))
                    : 0;
     std::vector<JsonObject> side{
-        Text(L"Schulende", c.Small() ? L"default" : L"medium", true),
+        Text(T(L"Schulende"), c.Small() ? L"default" : L"medium", true),
         Text(ShortDay(last), L"small", false, nullptr, true, 1)};
     if (c.Graphic()) {
       RingLayout(c, body, RingPicture(progress, colors::kOrange), big,
                  unitLabel, side);
     } else {
-      body.Append(Text(L"Schulende", L"small", true, nullptr, true));
+      body.Append(Text(T(L"Schulende"), L"small", true, nullptr, true));
       body.Append(Spacing(Text(big + L" " + unitLabel, L"extraLarge", true,
                                L"accent"),
                           L"none"));
     }
     return;
   }
-  body.Append(Text(L"Keine Ferien eingetragen", L"medium", true));
+  body.Append(Text(T(L"Keine Ferien eingetragen"), L"medium", true));
 }
 
 static gp::ARGB GradeColor(double average) {
@@ -1439,14 +1449,14 @@ static gp::ARGB GradeColor(double average) {
 static void GradesWidget(Context const& c, JsonArray& body) {
   auto const grades = Obj(c.snapshot, L"grades");
   if (!grades) {
-    body.Append(Text(L"Noch keine Noten", L"medium", true));
+    body.Append(Text(T(L"Noch keine Noten"), L"medium", true));
     return;
   }
   auto show = c.Option(L"show");
   auto subjects = Arr(grades, L"subjects");  // weakest first
 
   if (show == L"overall" || show == L"subject") {
-    std::wstring name = L"Gesamtschnitt", value = Str(grades, L"overall");
+    std::wstring name = T(L"Gesamtschnitt"), value = Str(grades, L"overall");
     std::wstring hint;
     if (show == L"subject") {
       auto const wanted = c.Option(L"subject");
@@ -1458,14 +1468,14 @@ static void GradesWidget(Context const& c, JsonArray& body) {
           found = true;
         }
       }
-      if (!found) hint = L"Noch keine Noten in " + wanted;
+      if (!found) hint = T(L"Noch keine Noten in ") + wanted;
     } else {
       auto trend = Str(grades, L"trend");
-      if (!trend.empty()) hint = L"Trend " + trend + L" pro Monat";
+      if (!trend.empty()) hint = T(L"Trend ") + trend + T(L" pro Monat");
     }
     if (value.empty()) {
       body.Append(Text(name, L"medium", true));
-      body.Append(Text(hint.empty() ? L"Noch keine Noten" : hint, L"small",
+      body.Append(Text(hint.empty() ? T(L"Noch keine Noten") : hint, L"small",
                        false, nullptr, true));
       return;
     }
@@ -1478,10 +1488,10 @@ static void GradesWidget(Context const& c, JsonArray& body) {
       }
       RingLayout(c, body,
                  RingPicture((average - 4) / 6, GradeColor(average)), value,
-                 L"Schnitt", side);
+                 T(L"Schnitt"), side);
       if (c.Large() && show == L"overall") {
         // Every subject, best first.
-        body.Append(Spacing(Text(L"Fächer", L"small", true, nullptr, true),
+        body.Append(Spacing(Text(T(L"Fächer"), L"small", true, nullptr, true),
                             L"medium"));
         for (size_t i = subjects.size(), shown = 0; i-- > 0 && shown < 9;
              shown++) {
@@ -1503,7 +1513,7 @@ static void GradesWidget(Context const& c, JsonArray& body) {
   }
   if (show == L"recent") {
     auto const recent = Arr(grades, L"recent");
-    body.Append(Text(L"Letzte Noten", L"small", true));
+    body.Append(Text(T(L"Letzte Noten"), L"small", true));
     size_t const max = c.Small() ? 2 : c.Large() ? 8 : 4;
     for (size_t i = 0; i < recent.size() && i < max; i++) {
       auto const& g = recent[i];
@@ -1513,7 +1523,7 @@ static void GradesWidget(Context const& c, JsonArray& body) {
     return;
   }
   if (show == L"best") std::reverse(subjects.begin(), subjects.end());
-  body.Append(Text(show == L"best" ? L"Beste Fächer" : L"Schwächste Fächer",
+  body.Append(Text(show == L"best" ? T(L"Beste Fächer") : T(L"Schwächste Fächer"),
                    L"small", true));
   size_t const max = c.Small() ? 3 : c.Large() ? 10 : 4;
   for (size_t i = 0; i < subjects.size() && i < max; i++) {
@@ -1526,7 +1536,7 @@ static void GradesWidget(Context const& c, JsonArray& body) {
 static void AbsencesWidget(Context const& c, JsonArray& body) {
   auto const a = Obj(c.snapshot, L"absences");
   if (!a) {
-    body.Append(Text(L"Absenzen noch nicht geladen", L"medium", true));
+    body.Append(Text(T(L"Absenzen noch nicht geladen"), L"medium", true));
     return;
   }
   auto const percent = Str(a, L"percent");
@@ -1543,26 +1553,26 @@ static void AbsencesWidget(Context const& c, JsonArray& body) {
 
   std::wstring const big = showRemaining ? remaining
                                          : (percent.empty() ? L"–" : percent);
-  std::wstring const unit = showRemaining ? L"Std. Luft" : L"%";
+  std::wstring const unit = showRemaining ? T(L"Std. Luft") : L"%";
   std::vector<JsonObject> side{
-      Text(L"Absenzen", c.Small() ? L"default" : L"medium", true)};
-  side.push_back(Text(showRemaining ? L"bis zur Grenze von " + Str(a, L"limit") +
+      Text(T(L"Absenzen"), c.Small() ? L"default" : L"medium", true)};
+  side.push_back(Text(showRemaining ? T(L"bis zur Grenze von ") + Str(a, L"limit") +
                                           L" %"
-                                    : L"Grenze " + Str(a, L"limit") + L" %",
+                                    : T(L"Grenze ") + Str(a, L"limit") + L" %",
                       L"small", false, nullptr, true, 1));
   if (!c.Small() && !showRemaining && !remaining.empty()) {
-    side.push_back(Text(L"Noch " + remaining + L" Stunden Luft", L"small",
+    side.push_back(Text(T(L"Noch ") + remaining + T(L" Stunden Luft"), L"small",
                         false, nullptr, true, 1));
   }
   if (!c.Small() && !open.empty() && open != L"0") {
-    side.push_back(Text(open + L" noch nicht entschuldigt", L"small", false,
+    side.push_back(Text(open + T(L" noch nicht entschuldigt"), L"small", false,
                         L"warning", false, 1));
   }
   if (c.Graphic()) {
     RingLayout(c, body, RingPicture(share, color), big, unit, side);
     return;
   }
-  body.Append(Text(L"Absenzen", L"small", true, nullptr, true));
+  body.Append(Text(T(L"Absenzen"), L"small", true, nullptr, true));
   body.Append(Spacing(Text(big + L" " + unit, L"extraLarge", true,
                            Bool(a, L"overLimit") ? L"attention" : L"accent"),
                       L"none"));
@@ -1577,14 +1587,14 @@ static JsonObject Render(std::wstring const& definition, WidgetSize size,
   auto const snapshot = g_snapshot.Get();
   if (!snapshot) {
     body.Append(Text(L"Digitales Register", L"small", true));
-    body.Append(Text(L"Öffne die App einmal, dann erscheinen hier deine Daten.",
+    body.Append(Text(T(L"Öffne die App einmal, dann erscheinen hier deine Daten."),
                      L"small", false, nullptr, true));
     return Card(body);
   }
   Context c{snapshot, state, definition, size, CurrentTime()};
   if (!Bool(snapshot, L"loggedIn")) {
-    body.Append(Text(L"Nicht angemeldet", L"medium", true));
-    body.Append(Text(L"Melde dich in der App an.", L"small", false, nullptr,
+    body.Append(Text(T(L"Nicht angemeldet"), L"medium", true));
+    body.Append(Text(T(L"Melde dich in der App an."), L"small", false, nullptr,
                      true));
     return Card(body);
   }
@@ -1600,7 +1610,7 @@ static JsonObject Render(std::wstring const& definition, WidgetSize size,
   chrono::year_month_day stamp;
   if (generated.size() >= 10 && ParseDay(generated.substr(0, 10), stamp) &&
       DaysBetween(stamp, c.now.date) > 3 && !c.Small()) {
-    body.Append(Text(L"Stand " + ShortDay(stamp) + L" – öffne die App",
+    body.Append(Text(T(L"Stand ") + ShortDay(stamp) + T(L" – öffne die App"),
                      L"small", false, L"warning"));
   }
   return Card(body);
@@ -1736,7 +1746,7 @@ struct WidgetProvider
                 .Stringify());
       } catch (...) {
         JsonArray body;
-        body.Append(Text(L"Fehler beim Anzeigen", L"small", true));
+        body.Append(Text(T(L"Fehler beim Anzeigen"), L"small", true));
         templateJson = std::wstring(Card(body).Stringify());
       }
       if (!force && templateJson == w.lastSent) return;

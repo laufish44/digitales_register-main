@@ -76,7 +76,7 @@ Future<void> _addReminder(
     },
   );
   if (result == null && !wrapper.noInternet) {
-    showSnackBar("Beim Speichern ist ein Fehler aufgetreten");
+    showSnackBar(tr("Beim Speichern ist ein Fehler aufgetreten"));
     return;
   }
   await api.actions.dashboardActions.homeworkAdded(
@@ -108,7 +108,7 @@ Future<void> _editReminder(
   final saved = getMap(result);
   if (saved == null || saved["id"] == null) {
     if (!wrapper.noInternet) {
-      showSnackBar("Die Erinnerung konnte nicht geändert werden");
+      showSnackBar(tr("Die Erinnerung konnte nicht geändert werden"));
     }
     return;
   }
@@ -145,7 +145,7 @@ Future<void> _deleteHomework(
   if (result != null && result["success"] == true) {
     await next(action);
   } else if (!wrapper.noInternet) {
-    showSnackBar("Beim Speichern ist ein Fehler aufgetreten");
+    showSnackBar(tr("Beim Speichern ist ein Fehler aufgetreten"));
   }
 }
 
@@ -179,7 +179,7 @@ Future<void> _toggleDone(
       ),
     );
     if (!wrapper.noInternet) {
-      showSnackBar("Beim Speichern ist ein Fehler aufgetreten");
+      showSnackBar(tr("Beim Speichern ist ein Fehler aufgetreten"));
     }
   }
 }

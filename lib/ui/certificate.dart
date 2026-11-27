@@ -15,6 +15,7 @@
 // You should have received a copy of the GNU General Public License
 // along with digitales_register.  If not, see <http://www.gnu.org/licenses/>.
 
+import 'package:dr/i18n.dart';
 import 'package:dr/ui/current_lesson.dart';
 import 'package:dr/container/certificate_container.dart';
 import 'package:dr/ui/last_fetched_overlay.dart';
@@ -30,7 +31,7 @@ class Certificate extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: const ResponsiveAppBar(title: PageTitle("Zeugnis")),
+      appBar: ResponsiveAppBar(title: PageTitle(tr("Zeugnis"))),
       body: vm.unavailable
           ? const _CertificateUnavailable()
           : vm.html == null
@@ -71,15 +72,15 @@ class _CertificateUnavailable extends StatelessWidget {
             ),
             const SizedBox(height: 16),
             Text(
-              "Zeugnis nicht verfügbar",
+              tr("Zeugnis nicht verfügbar"),
               style: Theme.of(context).textTheme.titleMedium,
               textAlign: TextAlign.center,
             ),
             const SizedBox(height: 8),
-            const Text(
-              "Dein Register stellt das Zeugnis nicht mehr unter der Adresse "
-              "bereit, die diese App kennt. Bitte rufe es vorerst über die "
-              "Website auf.",
+            Text(
+              tr("Dein Register stellt das Zeugnis nicht mehr unter der Adresse "
+                  "bereit, die diese App kennt. Bitte rufe es vorerst über die "
+                  "Website auf."),
               textAlign: TextAlign.center,
             ),
           ],

@@ -23,11 +23,13 @@
 /// app (850 means 8.5), and that convention is kept here.
 library;
 
+import 'package:dr/i18n.dart';
 import 'dart:math' as math;
 
 import 'package:dr/app_state.dart';
 import 'package:dr/data.dart';
 import 'package:dr/hidden_entries.dart';
+import 'package:dr/reminder_kind.dart';
 import 'package:dr/reminder_links.dart' show linkKeyIn, reminderTextOf;
 import 'package:dr/utc_date_time.dart';
 import 'package:dr/util.dart' show toMonday;
@@ -915,7 +917,10 @@ enum AbsenceMark {
   /// The student was away and the absence is justified.
   justified,
 
-  /// The student was away and it still needs a justification.
+  /// The student was away and it still needs a justification (orange).
+  pending,
+
+  /// The student was away and it was not justified (red).
   notJustified,
 }
 
@@ -965,10 +970,11 @@ class AbsenceMarks {
         final absenceDay = UtcDateTime(
             absence.date.year, absence.date.month, absence.date.day);
         if (absenceDay == day && absence.hour == hour) {
-          return group.justified == AbsenceJustified.notJustified ||
-                  group.justified == AbsenceJustified.notYetJustified
-              ? AbsenceMark.notJustified
-              : AbsenceMark.justified;
+          return switch (group.justified) {
+            AbsenceJustified.notJustified => AbsenceMark.notJustified,
+            AbsenceJustified.notYetJustified => AbsenceMark.pending,
+            _ => AbsenceMark.justified,
+          };
         }
       }
     }
@@ -1045,7 +1051,7 @@ class ExamCountdown {
         if (due.isBefore(today) || due.isAfter(lastDay)) return false;
         if (!includeDone && done.contains(entry.identity)) return false;
         // Shown inside its entry; on its own it would only repeat the entry.
-        if (entry.isNote) return false;
+        if (entry.isNote || entry.isMemo) return false;
         return entry.matches(
           includeExams: includeExams,
           includeHomework: includeHomework,
@@ -1136,20 +1142,25 @@ class Agenda {
         // `homework` is the type the register gives the notes the user wrote
         // themselves ("Erinnerung"), as opposed to `lessonHomework`, which the
         // teacher entered.
-        final isReminder = homework.type == HomeworkType.homework;
+        // One's own entries come as three kinds (#32): a test entered by
+        // oneself counts as a test, a plain reminder counts nowhere.
+        final kind = reminderKindOf(homework);
+        final ownTest = kind == ReminderKind.test;
+        final isReminder = homework.type == HomeworkType.homework && !ownTest;
         entries.add(
           UpcomingExam(
             name: homework.title,
             subject: homework.label ?? "",
             // A reminder linked to an entry carries a tag; it is not text.
-            typeName: isReminder
+            typeName: homework.type == HomeworkType.homework
                 ? reminderTextOf(homework.subtitle)
                 : homework.subtitle,
             deadline: day.date,
-            isExam: isExam && !isReminder,
+            isExam: ownTest || (isExam && !isReminder),
             isReminder: isReminder,
             isNote: isReminder && linkKeyIn(homework.subtitle) != null,
-            warning: homework.warning,
+            isMemo: kind == ReminderKind.memo,
+            warning: homework.warning || ownTest,
             done: homework.checkable && homework.checked,
           ),
         );
@@ -1183,6 +1194,8 @@ class Agenda {
         final due = UtcDateTime(
             entry.deadline.year, entry.deadline.month, entry.deadline.day);
         if (due != wanted) return false;
+        // Plain reminders stay on the register page (#32).
+        if (entry.isMemo) return false;
         if (!includeDone && done.contains(entry.identity)) return false;
         return entry.matches(
           includeExams: includeExams,
@@ -1219,6 +1232,7 @@ class UpcomingExam {
     required this.warning,
     this.isReminder = false,
     this.isNote = false,
+    this.isMemo = false,
     this.done = false,
   });
 
@@ -1233,6 +1247,10 @@ class UpcomingExam {
   /// A reminder written as a note to a teacher's entry (#10). It is part of
   /// that entry, so it never counts as something coming up of its own.
   final bool isNote;
+
+  /// One's own entry marked as a plain reminder (#32): it shows on the
+  /// register page only, smaller, and counts nowhere else.
+  final bool isMemo;
 
   /// Ticked off on the dashboard. Such entries drop out of the cards.
   final bool done;
@@ -1263,11 +1281,11 @@ class UpcomingExam {
 
   String countdownLabel(UtcDateTime now) {
     final days = daysFrom(now);
-    if (days <= 0) return "Heute";
-    if (days == 1) return "Morgen";
-    if (days < 7) return "In $days Tagen";
-    if (days < 14) return "Nächste Woche";
-    return "In ${(days / 7).floor()} Wochen";
+    if (days <= 0) return tr("Heute");
+    if (days == 1) return tr("Morgen");
+    if (days < 7) return tr("In {0} Tagen", [days]);
+    if (days < 14) return tr("Nächste Woche");
+    return tr("In {0} Wochen", [(days / 7).floor()]);
   }
 }
 
@@ -1293,6 +1311,8 @@ class WeekProgress {
       for (final entry in day.homework) {
         if (entry.deleted || !entry.checkable) continue;
         if (isHideMarker(entry) || hidden.hides(entry)) continue;
+        // Reminders and one's own tests are not homework to tick off (#32).
+        if (reminderKindOf(entry) != ReminderKind.homework) continue;
         total++;
         if (entry.checked) done++;
       }

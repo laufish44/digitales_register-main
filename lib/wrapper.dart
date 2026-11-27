@@ -15,6 +15,7 @@
 // You should have received a copy of the GNU General Public License
 // along with digitales_register.  If not, see <http://www.gnu.org/licenses/>.
 
+import 'package:dr/i18n.dart';
 import 'dart:async';
 import 'dart:convert';
 import 'dart:developer';
@@ -199,7 +200,7 @@ class Wrapper {
       if (e is TimeoutException || await refreshNoInternet()) {
         noInternet = true;
       }
-      error = "Unknown Error:\n$e";
+      error = tr("Unknown Error:\n{0}", [e]);
       return null;
     }
     if (getBool(response["loggedIn"]) ?? false) {
@@ -224,8 +225,8 @@ class Wrapper {
             error: e);
         loggedInCompleter.complete(false);
         noInternet = true;
-        error = "Das Register war nicht erreichbar. Bist du mit einem WLAN "
-            "verbunden, das erst eine Anmeldung im Browser verlangt?";
+        error = tr("Das Register war nicht erreichbar. Bist du mit einem WLAN "
+            "verbunden, das erst eine Anmeldung im Browser verlangt?");
         return null;
       }
 
@@ -266,22 +267,23 @@ class Wrapper {
         final textInputController = TextEditingController();
         return StatefulBuilder(
           builder: (context, setState) => InfoDialog(
-            title: Text(
-                wasWrong ? "Ungültiger Code" : "Zweiter Faktor wird benötigt"),
+            title: Text(wasWrong
+                ? tr("Ungültiger Code")
+                : tr("Zweiter Faktor wird benötigt")),
             content: TextField(
               controller: textInputController,
             ),
             actions: [
               TextButton(
                 onPressed: () => Navigator.pop(context),
-                child: const Text("Abbrechen"),
+                child: Text(tr("Abbrechen")),
               ),
               ElevatedButton(
                 onPressed: () => Navigator.pop(
                   context,
                   textInputController.value.text,
                 ),
-                child: const Text("Bestätigen"),
+                child: Text(tr("Bestätigen")),
               ),
             ],
           ),
@@ -308,7 +310,7 @@ class Wrapper {
     } catch (e) {
       _loggedIn = Future.value(false);
       log("Failed to change pass", error: e);
-      error = "Unknown Error:\n$e";
+      error = tr("Unknown Error:\n{0}", [e]);
       return null;
     }
     if (response["error"] != null) {
@@ -551,7 +553,7 @@ class Wrapper {
           ..parameters = stringifyMaybeJson(args)));
         if (isRetryAfterUnexpectedLogout) {
           log("still logged out after logging in again, giving up on $url");
-          error = "Die Sitzung wurde von einer anderen Anmeldung beendet.";
+          error = tr("Die Sitzung wurde von einer anderen Anmeldung beendet.");
           return null;
         }
         Diagnostics.log(
@@ -673,7 +675,7 @@ class Wrapper {
       noInternet = true;
       _loggedIn = Future.value(false);
       await actions.noInternet(true);
-      error = "Keine Internetverbindung";
+      error = tr("Keine Internetverbindung");
     } else {
       error = e.toString();
     }

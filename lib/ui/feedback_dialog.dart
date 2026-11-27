@@ -23,6 +23,7 @@
 /// with their own account.
 library;
 
+import 'package:dr/i18n.dart';
 import 'dart:io';
 
 import 'package:dr/fork_info.dart';
@@ -66,11 +67,11 @@ Uri feedbackIssueUrl({
 }
 
 String get _platformName {
-  if (Platform.isAndroid) return "Android";
-  if (Platform.isWindows) return "Windows";
+  if (Platform.isAndroid) return tr("Android");
+  if (Platform.isWindows) return tr("Windows");
   if (Platform.isIOS) return "iOS";
   if (Platform.isMacOS) return "macOS";
-  if (Platform.isLinux) return "Linux";
+  if (Platform.isLinux) return tr("Linux");
   return Platform.operatingSystem;
 }
 
@@ -120,8 +121,7 @@ class _FeedbackDialogState extends State<_FeedbackDialog> {
       Navigator.pop(context);
     } else {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-            content: Text("Der Browser konnte nicht geöffnet werden")),
+        SnackBar(content: Text(tr("Der Browser konnte nicht geöffnet werden"))),
       );
     }
   }
@@ -134,7 +134,7 @@ class _FeedbackDialogState extends State<_FeedbackDialog> {
         const SingleActivator(LogicalKeyboardKey.enter, control: true): _send,
       },
       child: AlertDialog(
-        title: const Text("Vorschlag oder Fehler melden"),
+        title: Text(tr("Vorschlag oder Fehler melden")),
         content: SizedBox(
           width: 480,
           child: SingleChildScrollView(
@@ -145,7 +145,7 @@ class _FeedbackDialogState extends State<_FeedbackDialog> {
                 SegmentedButton<FeedbackKind>(
                   segments: [
                     for (final k in FeedbackKind.values)
-                      ButtonSegment(value: k, label: Text(k.label)),
+                      ButtonSegment(value: k, label: Text(tr(k.label))),
                   ],
                   selected: {kind},
                   onSelectionChanged: (s) => setState(() => kind = s.first),
@@ -156,10 +156,10 @@ class _FeedbackDialogState extends State<_FeedbackDialog> {
                   autofocus: true,
                   textCapitalization: TextCapitalization.sentences,
                   decoration: InputDecoration(
-                    labelText: "Titel",
+                    labelText: tr("Titel"),
                     hintText: kind == FeedbackKind.idea
-                        ? "z. B. Noten nach Datum sortieren"
-                        : "z. B. Kalender lädt nicht",
+                        ? tr("z. B. Noten nach Datum sortieren")
+                        : tr("z. B. Kalender lädt nicht"),
                   ),
                   onChanged: (_) => setState(() {}),
                 ),
@@ -171,19 +171,21 @@ class _FeedbackDialogState extends State<_FeedbackDialog> {
                   textCapitalization: TextCapitalization.sentences,
                   keyboardType: TextInputType.multiline,
                   decoration: InputDecoration(
-                    labelText: "Beschreibung",
+                    labelText: tr("Beschreibung"),
                     alignLabelWithHint: true,
                     hintText: kind == FeedbackKind.idea
-                        ? "Was soll die App können, und wofür brauchst du es?"
-                        : "Was hast du gemacht, was ist passiert, was hättest "
-                            "du erwartet?",
+                        ? tr(
+                            "Was soll die App können, und wofür brauchst du es?")
+                        : tr(
+                            "Was hast du gemacht, was ist passiert, was hättest "
+                            "du erwartet?"),
                   ),
                 ),
                 const SizedBox(height: 12),
                 Text(
-                  "Öffnet GitHub im Browser, mit allem schon ausgefüllt. Dort "
-                  "nur noch mit deinem GitHub-Konto auf „Create“ tippen. "
-                  "App-Version und Gerät werden angehängt, sonst nichts.",
+                  tr("Öffnet GitHub im Browser, mit allem schon ausgefüllt. Dort "
+                      "nur noch mit deinem GitHub-Konto auf „Create“ tippen. "
+                      "App-Version und Gerät werden angehängt, sonst nichts."),
                   style: theme.textTheme.bodySmall,
                 ),
               ],
@@ -193,12 +195,12 @@ class _FeedbackDialogState extends State<_FeedbackDialog> {
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context),
-            child: const Text("Abbrechen"),
+            child: Text(tr("Abbrechen")),
           ),
           FilledButton.icon(
             onPressed: _canSend ? _send : null,
             icon: const Icon(Icons.open_in_new),
-            label: const Text("Auf GitHub öffnen"),
+            label: Text(tr("Auf GitHub öffnen")),
           ),
         ],
       ),

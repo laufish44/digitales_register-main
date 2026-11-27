@@ -18,6 +18,7 @@
 /// Widgets that present the calculations from `stats.dart`.
 library;
 
+import 'package:dr/i18n.dart';
 import 'package:dr/data.dart';
 import 'package:dr/stats.dart';
 import 'package:dr/util.dart';
@@ -63,8 +64,10 @@ class AbsenceWarningBanner extends StatelessWidget {
                 children: [
                   if (warn)
                     Text(
-                      "Du hast ${gradeAverageFormat.format(percentage)} % der "
-                      "Stunden versäumt (Grenze: $threshold %).",
+                      tr(
+                          "Du hast {0} % der "
+                          "Stunden versäumt (Grenze: {1} %).",
+                          [gradeAverageFormat.format(percentage), threshold]),
                       style: theme.textTheme.bodyMedium
                           ?.copyWith(fontWeight: FontWeight.bold),
                     ),
@@ -73,8 +76,11 @@ class AbsenceWarningBanner extends StatelessWidget {
                       padding: EdgeInsets.only(top: warn ? 4 : 0),
                       child: Text(
                         notYetJustified == 1
-                            ? "Eine Absenz wartet noch auf eine Entschuldigung."
-                            : "$notYetJustified Absenzen warten noch auf eine Entschuldigung.",
+                            ? tr(
+                                "Eine Absenz wartet noch auf eine Entschuldigung.")
+                            : tr(
+                                "{0} Absenzen warten noch auf eine Entschuldigung.",
+                                [notYetJustified]),
                       ),
                     ),
                 ],
@@ -156,24 +162,25 @@ class _GradeTrendCardState extends State<GradeTrendCard> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text("Auswertung", style: theme.textTheme.titleMedium),
+            Text(tr("Auswertung"), style: theme.textTheme.titleMedium),
             const SizedBox(height: 12),
             Wrap(
               spacing: 16,
               runSpacing: 12,
               children: [
-                _Stat(label: "Durchschnitt", value: _format(average)),
+                _Stat(label: tr("Durchschnitt"), value: _format(average)),
                 if (spread != null) ...[
-                  _Stat(label: "Beste", value: _format(spread.best)),
-                  _Stat(label: "Schlechteste", value: _format(spread.worst)),
+                  _Stat(label: tr("Beste"), value: _format(spread.best)),
                   _Stat(
-                    label: "Streuung",
+                      label: tr("Schlechteste"), value: _format(spread.worst)),
+                  _Stat(
+                    label: tr("Streuung"),
                     value: "± ${_format(spread.standardDeviation)}",
                   ),
                 ],
                 if (trend != null)
                   _Stat(
-                    label: "Trend / Monat",
+                    label: tr("Trend / Monat"),
                     value:
                         "${trend >= 0 ? "+" : ""}${gradeAverageFormat.format(trend)}",
                     color: trend >= 0.05
@@ -184,7 +191,7 @@ class _GradeTrendCardState extends State<GradeTrendCard> {
                   ),
                 if (improvement != null)
                   _Stat(
-                    label: "2. vs. 1. Hälfte",
+                    label: tr("2. vs. 1. Hälfte"),
                     value:
                         "${improvement >= 0 ? "+" : ""}${gradeAverageFormat.format(improvement)}",
                     color: improvement >= 0.05
@@ -197,7 +204,7 @@ class _GradeTrendCardState extends State<GradeTrendCard> {
             ),
             if (byType.length > 1) ...[
               const Divider(height: 24),
-              Text("Nach Art", style: theme.textTheme.titleSmall),
+              Text(tr("Nach Art"), style: theme.textTheme.titleSmall),
               const SizedBox(height: 4),
               for (final entry in byType.entries)
                 Padding(
@@ -217,13 +224,13 @@ class _GradeTrendCardState extends State<GradeTrendCard> {
             Row(
               children: [
                 Expanded(
-                  child: Text("Was brauche ich noch?",
+                  child: Text(tr("Was brauche ich noch?"),
                       style: theme.textTheme.titleSmall),
                 ),
                 if (widget.target != null && widget.onTargetChanged != null)
                   TextButton(
                     onPressed: () => widget.onTargetChanged!(0),
-                    child: const Text("Ziel löschen"),
+                    child: Text(tr("Ziel löschen")),
                   ),
               ],
             ),
@@ -246,7 +253,7 @@ class _GradeTrendCardState extends State<GradeTrendCard> {
                 SizedBox(
                   width: 56,
                   child: Text(
-                    "Ziel ${gradeAverageFormat.format(target)}",
+                    tr("Ziel {0}", [gradeAverageFormat.format(target)]),
                     style: theme.textTheme.labelMedium,
                   ),
                 ),
@@ -259,19 +266,20 @@ class _GradeTrendCardState extends State<GradeTrendCard> {
                 Row(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    const Text("Noch ausstehend"),
+                    Text(tr("Noch ausstehend")),
                     const SizedBox(width: 12),
                     DropdownButton<int>(
                       value: upcomingGrades,
                       items: [
-                        const DropdownMenuItem(
+                        DropdownMenuItem(
                           value: 0,
-                          child: Text("so wenige wie nötig"),
+                          child: Text(tr("so wenige wie nötig")),
                         ),
                         for (var n = 1; n <= 8; n++)
                           DropdownMenuItem(
                             value: n,
-                            child: Text(n == 1 ? "1 Note" : "$n Noten"),
+                            child: Text(
+                                n == 1 ? tr("1 Note") : tr("{0} Noten", [n])),
                           ),
                       ],
                       onChanged: (value) =>
@@ -282,7 +290,7 @@ class _GradeTrendCardState extends State<GradeTrendCard> {
                 Row(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    const Text("Gewichtung je Note"),
+                    Text(tr("Gewichtung je Note")),
                     const SizedBox(width: 12),
                     DropdownButton<int>(
                       value: targetWeight,
@@ -325,21 +333,22 @@ class _PlanText extends StatelessWidget {
     final theme = Theme.of(context);
     final plan = this.plan;
     if (plan == null) {
-      return const Text("Noch keine Noten für eine Berechnung.");
+      return Text(tr("Noch keine Noten für eine Berechnung."));
     }
-    final grades = plan.count == 1 ? "einer Note" : "${plan.count} Noten";
+    final grades =
+        plan.count == 1 ? tr("einer Note") : tr("{0} Noten", [plan.count]);
     if (plan.alreadySafe) {
-      return const Text(
-        "Das Ziel ist auch mit den schlechtesten Noten noch sicher.",
+      return Text(
+        tr("Das Ziel ist auch mit den schlechtesten Noten noch sicher."),
         style: TextStyle(color: Colors.green),
       );
     }
     if (!plan.reachable) {
       return Text(
         fixedCount
-            ? "Mit $grades nicht erreichbar: nötig wäre im Schnitt "
-                "${_format(plan.average)}."
-            : "Auch mit $grades lauter Zehnern nicht erreichbar.",
+            ? tr("Mit {0} nicht erreichbar: nötig wäre im Schnitt " "{1}.",
+                [grades, _format(plan.average)])
+            : tr("Auch mit {0} lauter Zehnern nicht erreichbar.", [grades]),
         style: TextStyle(color: theme.colorScheme.error),
       );
     }
@@ -348,15 +357,15 @@ class _PlanText extends StatelessWidget {
         children: [
           TextSpan(
             text: plan.count == 1
-                ? "Du brauchst mindestens "
-                : "Mit $grades brauchst du im Schnitt mindestens ",
+                ? tr("Du brauchst mindestens ")
+                : tr("Mit {0} brauchst du im Schnitt mindestens ", [grades]),
           ),
           TextSpan(
             text: _format(plan.average),
             style: const TextStyle(fontWeight: FontWeight.bold),
           ),
           if (plan.count > 1) ...[
-            const TextSpan(text: ", zum Beispiel "),
+            TextSpan(text: tr(", zum Beispiel ")),
             TextSpan(
               text: plan.grades.map(formatGradeFromInt).join(" · "),
               style: const TextStyle(fontWeight: FontWeight.bold),

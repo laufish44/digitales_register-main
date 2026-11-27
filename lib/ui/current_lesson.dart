@@ -18,6 +18,7 @@
 /// The lesson going on right now, next to the page title (#26).
 library;
 
+import 'package:dr/i18n.dart';
 import 'package:built_collection/built_collection.dart';
 import 'package:dr/actions/app_actions.dart';
 import 'package:dr/app_state.dart';
@@ -85,7 +86,8 @@ class CurrentLessonIndicator extends StatelessWidget {
               text: breakLabel(subjectNick(vm.$3, pause.subject), pause.start,
                   now, vm.$4 ? end : null),
               tooltip: [
-                "Pause bis ${_clock(pause.start)}, dann ${pause.subject}",
+                tr("Pause bis {0}, dann {1}",
+                    [_clock(pause.start), pause.subject]),
                 if (end != null) schoolEndLabel(end, now),
               ].join("\n"),
             );
@@ -107,14 +109,14 @@ String _clock(UtcDateTime t) =>
     "${t.hour.toString().padLeft(2, "0")}:${t.minute.toString().padLeft(2, "0")}";
 
 /// "Schulschluss in 2:15:00".
-String schoolEndLabel(UtcDateTime end, UtcDateTime now) =>
-    "Schulschluss in ${CurrentLessonChip.countdown(end.difference(now))}";
+String schoolEndLabel(UtcDateTime end, UtcDateTime now) => tr(
+    "Schulschluss in {0}", [CurrentLessonChip.countdown(end.difference(now))]);
 
 /// "Pause · noch 8:30 → Ita", with the school end when [end] is given.
 String breakLabel(
     String next, UtcDateTime start, UtcDateTime now, UtcDateTime? end) {
-  final text =
-      "Pause · noch ${CurrentLessonChip.countdown(start.difference(now))} → $next";
+  final text = tr("Pause · noch {0} → {1}",
+      [CurrentLessonChip.countdown(start.difference(now)), next]);
   return end == null ? text : "$text · ${schoolEndLabel(end, now)}";
 }
 
@@ -147,7 +149,8 @@ class CurrentLessonChip extends StatelessWidget {
   /// "Mat · noch 1:30:15 (40:15)": in the first hour of a double lesson the
   /// end of that hour in brackets.
   static String label(String subject, CurrentLesson lesson, UtcDateTime now) {
-    final total = "$subject · noch ${countdown(lesson.remaining(now))}";
+    final total =
+        tr("{0} · noch {1}", [subject, countdown(lesson.remaining(now))]);
     return lesson.isDouble
         ? "$total (${countdown(lesson.remainingInLesson(now))})"
         : total;
@@ -156,8 +159,8 @@ class CurrentLessonChip extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final hours = lesson.fromHour == lesson.toHour
-        ? "${lesson.fromHour}. Stunde"
-        : "${lesson.fromHour}.–${lesson.toHour}. Stunde";
+        ? tr("{0}. Stunde", [lesson.fromHour])
+        : tr("{0}.–{1}. Stunde", [lesson.fromHour, lesson.toHour]);
     final end = schoolEnd;
     // The school end only when it is not just the end of this lesson.
     final showEnd = end != null && end != lesson.end;
@@ -168,7 +171,7 @@ class CurrentLessonChip extends StatelessWidget {
         if (showSchoolEnd && showEnd) schoolEndLabel(end, now),
       ].join(" · "),
       tooltip: [
-        "$hours · bis ${_clock(lesson.end)}",
+        tr("{0} · bis {1}", [hours, _clock(lesson.end)]),
         if (showEnd) schoolEndLabel(end, now),
       ].join("\n"),
     );

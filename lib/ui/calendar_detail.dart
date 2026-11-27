@@ -15,11 +15,13 @@
 // You should have received a copy of the GNU General Public License
 // along with digitales_register.  If not, see <http://www.gnu.org/licenses/>.
 
+import 'package:dr/i18n.dart';
 import 'package:dr/app_state.dart';
 import 'package:dr/container/calendar_card_container.dart';
 import 'package:dr/container/calendar_detail_container.dart';
 import 'package:dr/data.dart';
 import 'package:dr/main.dart';
+import 'package:dr/ui/calendar_extras.dart';
 import 'package:dr/ui/calendar_week.dart';
 import 'package:dr/ui/last_fetched_overlay.dart';
 import 'package:dr/ui/no_internet.dart';
@@ -210,8 +212,8 @@ class _CalendarDetailPageState extends State<CalendarDetailPage> {
             duration: const Duration(milliseconds: 250),
             child: Text(
               selectedDate != null
-                  ? DateFormat.MMMEd("de").format(selectedDate!)
-                  : "Detailansicht",
+                  ? DateFormat.MMMEd(dateLocale).format(selectedDate!)
+                  : tr("Detailansicht"),
               key: ValueKey(selectedDate),
             ),
           ),
@@ -346,21 +348,44 @@ class _CalendarDetailState extends State<CalendarDetail> {
 
   @override
   Widget build(BuildContext context) {
-    return ScrollablePositionedList.builder(
-      itemScrollController: itemScrollController,
-      itemCount: widget.day.hours.length,
-      itemBuilder: (context, index) {
-        return Padding(
-          padding: const EdgeInsets.symmetric(
-            horizontal: 8.0,
-            vertical: 4,
+    return Column(
+      children: [
+        // Planned absence and notes of the day (#29, #30).
+        CalendarDayExtras(
+          date: widget.day.date,
+          lastHour: widget.day.hours.isEmpty ? null : widget.day.toHour,
+        ),
+        Expanded(
+          child: ScrollablePositionedList.builder(
+            itemScrollController: itemScrollController,
+            itemCount: widget.day.hours.length,
+            itemBuilder: (context, index) {
+              final hour = widget.day.hours[index];
+              return Padding(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 8.0,
+                  vertical: 4,
+                ),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    CalendarCardContainer(
+                      hourIndex: index,
+                      day: widget.day.date,
+                    ),
+                    LessonNotesStrip(
+                      date: widget.day.date,
+                      fromHour: hour.fromHour,
+                      toHour: hour.toHour,
+                      subject: hour.subject,
+                    ),
+                  ],
+                ),
+              );
+            },
           ),
-          child: CalendarCardContainer(
-            hourIndex: index,
-            day: widget.day.date,
-          ),
-        );
-      },
+        ),
+      ],
     );
   }
 }
@@ -376,13 +401,15 @@ class _NoSchool extends StatelessWidget {
     return Column(
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
+        // A day without lessons can still get a note.
+        CalendarDayExtras(date: date),
         findHolidayIconForSeason(
           date,
           Theme.of(context).iconTheme.color!,
           150,
         ),
         Text(
-          "Keine Schule",
+          tr("Keine Schule"),
           style: Theme.of(context).textTheme.headlineMedium,
         ),
       ],

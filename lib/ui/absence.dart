@@ -15,6 +15,7 @@
 // You should have received a copy of the GNU General Public License
 // along with digitales_register.  If not, see <http://www.gnu.org/licenses/>.
 
+import 'package:dr/i18n.dart';
 import 'package:dr/container/absence_group_container.dart';
 import 'package:dr/data.dart';
 import 'package:flutter/material.dart';
@@ -86,8 +87,8 @@ class AbsenceGroupWidget extends StatelessWidget {
                   label: Text(
                     vm.justified == AbsenceJustified.notYetJustified ||
                             vm.justified == AbsenceJustified.notJustified
-                        ? "Entschuldigen"
-                        : "Bearbeiten",
+                        ? tr("Entschuldigen")
+                        : tr("Bearbeiten"),
                   ),
                 ),
               ),
@@ -115,7 +116,7 @@ class FutureAbsenceWidget extends StatelessWidget {
     var fromTo = "";
     if (absence.startDate == absence.endDate) {
       fromTo +=
-          "${DateFormat("EE d.M.yyyy", "de").format(absence.startDate)}, ";
+          "${DateFormat("EE d.M.yyyy", dateLocale).format(absence.startDate)}, ";
       if (absence.startHour == absence.endHour) {
         fromTo += "${absence.startHour}. h";
       } else {
@@ -123,19 +124,19 @@ class FutureAbsenceWidget extends StatelessWidget {
       }
     } else {
       fromTo +=
-          "${DateFormat("EE d.M.yyyy", "de").format(absence.startDate)} ${absence.startHour}. h - ${DateFormat("EE d.M.yyyy", "de").format(absence.endDate)} ${absence.endHour}. h ";
+          "${DateFormat("EE d.M.yyyy", dateLocale).format(absence.startDate)} ${absence.startHour}. h - ${DateFormat("EE d.M.yyyy", dateLocale).format(absence.endDate)} ${absence.endHour}. h ";
     }
 
     String justifiedString;
     switch (absence.justified) {
       case AbsenceJustified.justified:
-        justifiedString = "Entschuldigt";
+        justifiedString = tr("Entschuldigt");
       case AbsenceJustified.forSchool:
-        justifiedString = "Im Auftrag der Schule (entschuldigt)";
+        justifiedString = tr("Im Auftrag der Schule (entschuldigt)");
       case AbsenceJustified.notJustified:
-        justifiedString = "Nicht entschuldigt";
+        justifiedString = tr("Nicht entschuldigt");
       default:
-        justifiedString = "Noch nicht entschuldigt";
+        justifiedString = tr("Noch nicht entschuldigt");
     }
 
     const divider = Row(
@@ -181,7 +182,11 @@ class FutureAbsenceWidget extends StatelessWidget {
             if (absence.reasonTimestamp != null &&
                 absence.reasonSignature != null)
               Text(
-                "${DateFormat("EE d.M.yyyy 'um' HH:mm", "de").format(absence.reasonTimestamp!)} als „${absence.reasonSignature}“ eingetragen",
+                tr("{0} als „{1}“ eingetragen", [
+                  DateFormat(tr("EE d.M.yyyy 'um' HH:mm"), dateLocale)
+                      .format(absence.reasonTimestamp!),
+                  absence.reasonSignature
+                ]),
               ),
             divider,
             Text(justifiedString),
@@ -191,7 +196,7 @@ class FutureAbsenceWidget extends StatelessWidget {
                 child: TextButton.icon(
                   onPressed: onRemove,
                   icon: const Icon(Icons.delete_outline),
-                  label: const Text("Entfernen"),
+                  label: Text(tr("Entfernen")),
                 ),
               ),
           ],

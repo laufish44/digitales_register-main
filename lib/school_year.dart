@@ -29,6 +29,7 @@
 /// them.
 library;
 
+import 'package:dr/i18n.dart';
 import 'dart:math' as math;
 
 import 'package:dr/app_state.dart';
@@ -72,7 +73,11 @@ class ExtraSchoolDay {
   /// The last lesson held (the rest of [timetableOf]'s lessons are dropped).
   final int? lastHour;
 
-  static const weekdayNames = {
+  /// In the language of the app (#35).
+  static Map<int, String> get weekdayNames =>
+      {for (final e in _weekdayNamesDe.entries) e.key: tr(e.value)};
+
+  static const _weekdayNamesDe = {
     1: "Montag",
     2: "Dienstag",
     3: "Mittwoch",
@@ -86,8 +91,9 @@ class ExtraSchoolDay {
   String? get timetableLabel {
     final of = timetableOf;
     if (of == null) return null;
-    final hours = lastHour == null ? "" : ", 1.–$lastHour. Stunde";
-    return "Stundenplan vom ${weekdayNames[of] ?? "Freitag"}$hours";
+    final hours = lastHour == null ? "" : tr(", 1.–{0}. Stunde", [lastHour]);
+    return tr(
+        "Stundenplan vom {0}{1}", [weekdayNames[of] ?? tr("Freitag"), hours]);
   }
 }
 
@@ -331,10 +337,10 @@ class Countdown {
   final bool ongoing;
 
   String get daysLabel {
-    if (ongoing) return "läuft";
-    if (days <= 0) return "heute";
-    if (days == 1) return "morgen";
-    return "$days Tage";
+    if (ongoing) return tr("läuft");
+    if (days <= 0) return tr("heute");
+    if (days == 1) return tr("morgen");
+    return tr("{0} Tage", [days]);
   }
 }
 
@@ -359,7 +365,7 @@ class SchoolYear {
 
     final ongoing = best.contains(today);
     return Countdown(
-      label: best.name,
+      label: tr(best.name),
       date: best.start,
       days: best.start.difference(today).inDays,
       ongoing: ongoing,
@@ -375,7 +381,7 @@ class SchoolYear {
         UtcDateTime(lastSchoolDay.year, lastSchoolDay.month, lastSchoolDay.day);
     if (last.isBefore(today)) return null;
     return Countdown(
-      label: "Schulende",
+      label: tr("Schulende"),
       date: last,
       days: last.difference(today).inDays,
     );

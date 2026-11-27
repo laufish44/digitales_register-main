@@ -16,6 +16,7 @@
 // along with digitales_register.  If not, see <http://www.gnu.org/licenses/>.
 
 import 'package:dr/actions/app_actions.dart';
+import 'package:dr/actions/messages_actions.dart';
 import 'package:dr/app_state.dart';
 import 'package:dr/ui/messages.dart';
 import 'package:flutter/material.dart';
@@ -36,6 +37,9 @@ class MessagesPageContainer extends StatelessWidget {
           onSaveFileAs: actions.messagesActions.saveFileAs.call,
           onCopyFile: actions.messagesActions.copyFile.call,
           onMarkAsRead: (m) => actions.messagesActions.markAsRead(m.id),
+          onArchive: (m) => actions.messagesActions.archiveMessage(m.id),
+          onReply: (m, response) => actions.messagesActions
+              .reply(ReplyPayload(messageId: m.id, response: response)),
           onMessageSent: actions.messagesActions.load.call,
         );
       },

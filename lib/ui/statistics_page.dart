@@ -18,6 +18,7 @@
 /// One page with everything the app can work out from the register's data.
 library;
 
+import 'package:dr/i18n.dart';
 import 'package:dr/ui/current_lesson.dart';
 import 'package:dr/ui/year_review.dart';
 import 'package:dr/app_state.dart';
@@ -30,7 +31,10 @@ import 'package:dr/util.dart';
 import 'package:flutter/material.dart';
 import 'package:responsive_scaffold/responsive_scaffold.dart';
 
-const _weekdayNames = {
+Map<int, String> get _weekdayNames =>
+    {for (final e in _weekdayNamesDe.entries) e.key: tr(e.value)};
+
+const _weekdayNamesDe = {
   DateTime.monday: "Montag",
   DateTime.tuesday: "Dienstag",
   DateTime.wednesday: "Mittwoch",
@@ -40,7 +44,9 @@ const _weekdayNames = {
   DateTime.sunday: "Sonntag",
 };
 
-const _monthNames = [
+List<String> get _monthNames => [for (final m in _monthNamesDe) tr(m)];
+
+const _monthNamesDe = [
   "Jänner",
   "Februar",
   "März",
@@ -84,7 +90,7 @@ class StatisticsPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: const ResponsiveAppBar(title: PageTitle("Statistik")),
+      appBar: ResponsiveAppBar(title: PageTitle(tr("Statistik"))),
       body: ListView(
         padding: const EdgeInsets.only(bottom: 32),
         children: [
@@ -98,10 +104,10 @@ class StatisticsPage extends StatelessWidget {
             child: Card(
               child: ListTile(
                 leading: const Icon(Icons.auto_awesome),
-                title: const Text("Schuljahr im Rückblick"),
-                subtitle: const Text(
-                    "Bestes Fach, Fehlstunden, Tests und Notenverlauf – "
-                    "auch als Bild zum Teilen"),
+                title: Text(tr("Schuljahr im Rückblick")),
+                subtitle: Text(
+                    tr("Bestes Fach, Fehlstunden, Tests und Notenverlauf – "
+                        "auch als Bild zum Teilen")),
                 trailing: const Icon(Icons.chevron_right),
                 onTap: () => Navigator.of(context, rootNavigator: true).push(
                   MaterialPageRoute<void>(
@@ -347,9 +353,9 @@ class _GradeStatistics extends StatelessWidget {
         GradeStats.overallAverage(grades.subjects, semester, ignored: ignored);
     final pooled = GradeStats.weightedAverage(all);
     if (pooled == null) {
-      return const _Section(
-        title: "Noten",
-        emptyText: "Noch keine Noten geladen.",
+      return _Section(
+        title: tr("Noten"),
+        emptyText: tr("Noch keine Noten geladen."),
         children: [],
       );
     }
@@ -370,59 +376,59 @@ class _GradeStatistics extends StatelessWidget {
     final countingTotal = all.where(countsTowardsAverage).length;
 
     return _Section(
-      title: "Noten",
+      title: tr("Noten"),
       children: [
         _Row(
-          label: "Gesamtschnitt",
+          label: tr("Gesamtschnitt"),
           value: overall == null ? "/" : _grade(overall),
-          hint: "Schnitt der Fächerschnitte, wie in der Notenübersicht",
+          hint: tr("Schnitt der Fächerschnitte, wie in der Notenübersicht"),
         ),
         _Row(
-          label: "Schnitt aller Noten",
+          label: tr("Schnitt aller Noten"),
           value: _grade(pooled),
-          hint: "Jede Note nach ihrem Gewicht, egal aus welchem Fach",
+          hint: tr("Jede Note nach ihrem Gewicht, egal aus welchem Fach"),
         ),
-        _Row(label: "Anzahl Noten", value: "$countingTotal"),
-        _Row(label: "Beste Note", value: _grade(spread.best)),
-        _Row(label: "Schlechteste Note", value: _grade(spread.worst)),
+        _Row(label: tr("Anzahl Noten"), value: "$countingTotal"),
+        _Row(label: tr("Beste Note"), value: _grade(spread.best)),
+        _Row(label: tr("Schlechteste Note"), value: _grade(spread.worst)),
         _Row(
-          label: "Streuung",
+          label: tr("Streuung"),
           value: "± ${_grade(spread.standardDeviation)}",
-          hint: "Je kleiner, desto gleichmäßiger",
+          hint: tr("Je kleiner, desto gleichmäßiger"),
         ),
         if (trend != null)
           _Row(
-            label: "Trend pro Monat",
+            label: tr("Trend pro Monat"),
             value: "${trend >= 0 ? "+" : ""}"
                 "${gradeAverageFormat.format(trend)}",
           ),
         if (improvement != null)
           _Row(
-            label: "2. gegen 1. Hälfte",
+            label: tr("2. gegen 1. Hälfte"),
             value: "${improvement >= 0 ? "+" : ""}"
                 "${gradeAverageFormat.format(improvement)}",
           ),
         if (sorted.isNotEmpty) ...[
           const Divider(),
-          const _SubHeading("Nach Fach"),
+          _SubHeading(tr("Nach Fach")),
           for (final entry in sorted)
             _Row(
               label: entry.key,
               value: _grade(entry.value),
-              hint: "${countPerSubject[entry.key]} Noten",
+              hint: tr("{0} Noten", [countPerSubject[entry.key]]),
             ),
-          _Row(label: "Bestes Fach", value: sorted.first.key),
-          _Row(label: "Schwächstes Fach", value: sorted.last.key),
+          _Row(label: tr("Bestes Fach"), value: sorted.first.key),
+          _Row(label: tr("Schwächstes Fach"), value: sorted.last.key),
         ],
         if (byType.length > 1) ...[
           const Divider(),
-          const _SubHeading("Nach Art der Bewertung"),
+          _SubHeading(tr("Nach Art der Bewertung")),
           for (final entry in byType.entries)
             _Row(label: entry.key, value: _grade(entry.value)),
         ],
         if (perMonth.length > 1) ...[
           const Divider(),
-          const _SubHeading("Noten pro Monat"),
+          _SubHeading(tr("Noten pro Monat")),
           for (final entry
               in (perMonth.entries.toList()
                 ..sort((a, b) => a.key.compareTo(b.key))))
@@ -451,15 +457,23 @@ class _ReportForecastSection extends StatelessWidget {
     final theme = Theme.of(context);
     final close = forecasts.where((f) => f.close).length;
     return _Section(
-      title: "Zeugnis-Prognose",
+      title: tr("Zeugnis-Prognose"),
       children: [
         Padding(
           padding: const EdgeInsets.fromLTRB(16, 4, 16, 8),
           child: Text(
-            "Der jetzige Schnitt jedes Fachs, auf eine ganze Note gerundet. "
-            "„Knapp“ heißt: höchstens 0,1 von der Grenze entfernt – "
-            "${close == 0 ? "gerade kein Fach" : close == 1 ? "1 Fach" : "$close Fächer"}. "
-            "Die Lehrer entscheiden am Ende selbst.",
+            tr(
+                "Der jetzige Schnitt jedes Fachs, auf eine ganze Note gerundet. "
+                "„Knapp“ heißt: höchstens 0,1 von der Grenze entfernt – "
+                "{0}. "
+                "Die Lehrer entscheiden am Ende selbst.",
+                [
+                  close == 0
+                      ? tr("gerade kein Fach")
+                      : close == 1
+                          ? tr("1 Fach")
+                          : tr("{0} Fächer", [close])
+                ]),
             style: theme.textTheme.bodySmall,
           ),
         ),
@@ -467,8 +481,8 @@ class _ReportForecastSection extends StatelessWidget {
           ListTile(
             dense: true,
             title: Text(f.subject),
-            subtitle:
-                Text("Schnitt ${gradeAverageFormat.format(f.average / 100)}"),
+            subtitle: Text(tr(
+                "Schnitt {0}", [gradeAverageFormat.format(f.average / 100)])),
             trailing: Row(
               mainAxisSize: MainAxisSize.min,
               children: [
@@ -476,7 +490,7 @@ class _ReportForecastSection extends StatelessWidget {
                   Padding(
                     padding: const EdgeInsets.only(right: 8),
                     child: Chip(
-                      label: const Text("knapp"),
+                      label: Text(tr("knapp")),
                       visualDensity: VisualDensity.compact,
                       labelStyle: theme.textTheme.labelSmall,
                       side: BorderSide(color: theme.colorScheme.tertiary),
@@ -519,9 +533,9 @@ class _AbsenceStatistics extends StatelessWidget {
     final statistic = absences.statistic;
     final groups = absences.absences.toList();
     if (statistic == null) {
-      return const _Section(
-        title: "Absenzen",
-        emptyText: "Noch keine Absenzen geladen.",
+      return _Section(
+        title: tr("Absenzen"),
+        emptyText: tr("Noch keine Absenzen geladen."),
         children: [],
       );
     }
@@ -573,9 +587,9 @@ class _AbsenceStatistics extends StatelessWidget {
     final worstWeekday = _largestKey(byWeekday);
 
     return _Section(
-      title: "Absenzen",
+      title: tr("Absenzen"),
       children: [
-        _Row(label: "Versäumte Stunden", value: "${missed.round()}"),
+        _Row(label: tr("Versäumte Stunden"), value: "${missed.round()}"),
         // Two percentages, because one number cannot mean both things: missing
         // the first day of the year is 100 % of what has happened so far and
         // almost nothing of the year.
@@ -584,122 +598,134 @@ class _AbsenceStatistics extends StatelessWidget {
           // is checked against, and it counts lessons only up to a cut-off of
           // its own, so a count up to today would read lower.
           _Row(
-            label: "Anteil bisher",
+            label: tr("Anteil bisher"),
             value:
                 "${gradeAverageFormat.format(percentage ?? year.percentageSoFar)} %",
             hint: percentage != null
-                ? "laut Register"
-                : "von den ${year.census.elapsed} Stunden, die bisher "
-                    "stattgefunden haben",
+                ? tr("laut Register")
+                : tr("von den {0} Stunden, die bisher " "stattgefunden haben",
+                    [year.census.elapsed]),
           ),
           _Row(
-            label: "Anteil am Schuljahr",
+            label: tr("Anteil am Schuljahr"),
             value: "${gradeAverageFormat.format(year.percentageOfYear)} %",
-            hint: "von allen ${year.census.total} Stunden des Schuljahres",
+            hint: tr(
+                "von allen {0} Stunden des Schuljahres", [year.census.total]),
           ),
         ] else if (percentage != null)
           _Row(
-            label: "Anteil",
+            label: tr("Anteil"),
             value: "${gradeAverageFormat.format(percentage)} %",
-            hint: "laut Register",
+            hint: tr("laut Register"),
           ),
         if (statistic.counter != null)
-          _Row(label: "Absenzen", value: "${statistic.counter}"),
+          _Row(label: tr("Absenzen"), value: "${statistic.counter}"),
         if (statistic.justified != null)
-          _Row(label: "Entschuldigt", value: "${statistic.justified}"),
+          _Row(label: tr("Entschuldigt"), value: "${statistic.justified}"),
         if (statistic.notJustified != null)
-          _Row(label: "Nicht entschuldigt", value: "${statistic.notJustified}"),
+          _Row(
+              label: tr("Nicht entschuldigt"),
+              value: "${statistic.notJustified}"),
         if (statistic.delayed != null)
-          _Row(label: "Verspätungen", value: "${statistic.delayed}"),
+          _Row(label: tr("Verspätungen"), value: "${statistic.delayed}"),
         if (statistic.counterForSchool != null)
           _Row(
-            label: "Im Auftrag der Schule",
+            label: tr("Im Auftrag der Schule"),
             value: "${statistic.counterForSchool}",
           ),
         if (year != null) ...[
           const Divider(),
           _SubHeading(
-            "Wie viel noch geht",
-            hint: "Bis zum Ende des Schuljahres, gerechnet auf alle "
-                "${year.census.total} Stunden",
+            tr("Wie viel noch geht"),
+            hint: tr(
+                "Bis zum Ende des Schuljahres, gerechnet auf alle "
+                "{0} Stunden",
+                [year.census.total]),
           ),
           _BigNumber(
             value: year.exceeded
                 ? "${(-year.remainingLessons).ceil()}"
                 : "${year.remainingLessons.floor()}",
-            unit: "Stunden",
+            unit: tr("Stunden"),
             label: year.exceeded
-                ? "über der Grenze von $limitPercentage %"
-                : "kannst du noch fehlen",
+                ? tr("über der Grenze von {0} %", [limitPercentage])
+                : tr("kannst du noch fehlen"),
             highlight: year.exceeded,
           ),
           if (!year.exceeded) ...[
             _Row(
-              label: "Das sind",
-              value: "${year.remainingDays.floor()} ganze Schultage",
-              hint: "bei rund "
-                  "${gradeAverageFormat.format(year.census.lessonsPerDay)} "
-                  "Stunden am Tag",
+              label: tr("Das sind"),
+              value: tr("{0} ganze Schultage", [year.remainingDays.floor()]),
+              hint: tr("bei rund " "{0} " "Stunden am Tag",
+                  [gradeAverageFormat.format(year.census.lessonsPerDay)]),
             ),
             _Row(
-              label: "Oder",
-              value: "${year.remainingWeeks.floor()} ganze Schulwochen",
+              label: tr("Oder"),
+              value: tr("{0} ganze Schulwochen", [year.remainingWeeks.floor()]),
             ),
           ],
           _Row(
-            label: "Erlaubt im ganzen Jahr",
-            value: "${year.allowedLessons.floor()} Stunden",
-            hint: "Grenze: $limitPercentage % von ${year.census.total}",
+            label: tr("Erlaubt im ganzen Jahr"),
+            value: tr("{0} Stunden", [year.allowedLessons.floor()]),
+            hint: tr(
+                "Grenze: {0} % von {1}", [limitPercentage, year.census.total]),
           ),
           _Row(
-            label: "Stunden bisher / im Jahr",
+            label: tr("Stunden bisher / im Jahr"),
             value: "${year.census.elapsed} / ${year.census.total}",
             hint: year.census.schoolDays == null
-                ? "aus dem Stundenplan gezählt, nicht geschätzt"
-                : "${year.census.schoolDays} Schultage laut Schulkalender, "
+                ? tr("aus dem Stundenplan gezählt, nicht geschätzt")
+                : tr(
+                    "{0} Schultage laut Schulkalender, "
                     "Stunden aus dem Stundenplan",
+                    [year.census.schoolDays]),
           ),
         ] else if (budget != null) ...[
           const Divider(),
-          const _SubHeading(
-            "Wie viel noch geht",
-            hint: "Der Kalender ist noch nicht geladen — geschätzt aus dem "
-                "Prozentsatz des Registers",
+          _SubHeading(
+            tr("Wie viel noch geht"),
+            hint: tr("Der Kalender ist noch nicht geladen — geschätzt aus dem "
+                "Prozentsatz des Registers"),
           ),
           _Row(
-            label: budget.exceeded ? "Über der Grenze" : "Noch möglich",
+            label: budget.exceeded ? tr("Über der Grenze") : tr("Noch möglich"),
             value: budget.exceeded
-                ? "${(-budget.remainingLessons).ceil()} Stunden"
-                : "${budget.remainingLessons.floor()} Stunden",
-            hint: "Grenze: $limitPercentage %",
+                ? tr("{0} Stunden", [(-budget.remainingLessons).ceil()])
+                : tr("{0} Stunden", [budget.remainingLessons.floor()]),
+            hint: tr("Grenze: {0} %", [limitPercentage]),
           ),
         ],
         if (lateDays.isNotEmpty) ...[
           const Divider(),
           _SubHeading(
-            "Verspätungen",
-            hint: "${lateDays.length} Tage, zusammen "
-                "${lateDays.fold<int>(0, (s, d) => s + d.minutes)} Minuten",
+            tr("Verspätungen"),
+            hint: tr("{0} Tage, zusammen " "{1} Minuten", [
+              lateDays.length,
+              lateDays.fold<int>(0, (s, d) => s + d.minutes)
+            ]),
           ),
           for (final day in lateDays.take(12))
             _Row(
               label: _formatDayLong(day.date),
               value: "${day.minutes} min",
-              hint:
-                  day.lessons == 1 ? null : "${day.lessons} Stunden betroffen",
+              hint: day.lessons == 1
+                  ? null
+                  : tr("{0} Stunden betroffen", [day.lessons]),
             ),
           if (lateDays.length > 12)
             _Row(
               label: "…",
-              value: "${lateDays.length - 12} weitere Tage",
+              value: tr("{0} weitere Tage", [lateDays.length - 12]),
             ),
         ],
         if (earlyLeaves.isNotEmpty) ...[
           const Divider(),
           _SubHeading(
-            "Früher gegangen",
-            hint: "${earlyLeaves.length} Mal, zusammen "
-                "${earlyLeaves.fold<int>(0, (s, e) => s + e.minutes)} Minuten",
+            tr("Früher gegangen"),
+            hint: tr("{0} Mal, zusammen " "{1} Minuten", [
+              earlyLeaves.length,
+              earlyLeaves.fold<int>(0, (s, e) => s + e.minutes)
+            ]),
           ),
           for (final leave in earlyLeaves.take(8))
             _Row(
@@ -711,11 +737,11 @@ class _AbsenceStatistics extends StatelessWidget {
         if (byLesson.isNotEmpty) ...[
           const Divider(),
           _SubHeading(
-            "Nach Stunde",
+            tr("Nach Stunde"),
             hint: worstLesson == null
                 ? null
-                : "Am häufigsten fehlst du in der "
-                    "${LessonTimes.label(lessonTimes, worstLesson)}",
+                : tr("Am häufigsten fehlst du in der " "{0}",
+                    [LessonTimes.label(lessonTimes, worstLesson)]),
           ),
           for (final entry
               in (byLesson.entries.toList()
@@ -730,10 +756,10 @@ class _AbsenceStatistics extends StatelessWidget {
         if (byWeekday.isNotEmpty) ...[
           const Divider(),
           _SubHeading(
-            "Nach Wochentag",
+            tr("Nach Wochentag"),
             hint: worstWeekday == null
                 ? null
-                : "Am häufigsten am ${_weekdayNames[worstWeekday]}",
+                : tr("Am häufigsten am {0}", [_weekdayNames[worstWeekday]]),
           ),
           for (final entry
               in (byWeekday.entries.toList()
@@ -748,12 +774,18 @@ class _AbsenceStatistics extends StatelessWidget {
         if (subjectLoad.isNotEmpty) ...[
           const Divider(),
           _SubHeading(
-            "Nach Fach, gewichtet",
-            hint: "Gemessen in Wochen des jeweiligen Faches: eine versäumte "
+            tr("Nach Fach, gewichtet"),
+            hint: tr(
+                "Gemessen in Wochen des jeweiligen Faches: eine versäumte "
                 "Italienischstunde bei einer Wochenstunde wiegt so schwer wie "
                 "zehn versäumte BWL-Stunden bei zehn Wochenstunden."
-                "${bySubject.unmatched > 0 ? " ${bySubject.unmatched} Stunden "
-                    "lassen sich keinem Fach zuordnen." : ""}",
+                "{0}",
+                [
+                  bySubject.unmatched > 0
+                      ? tr(" {0} Stunden " "lassen sich keinem Fach zuordnen.",
+                          [bySubject.unmatched])
+                      : ""
+                ]),
           ),
           for (final load in subjectLoad)
             _BarRow(
@@ -762,12 +794,14 @@ class _AbsenceStatistics extends StatelessWidget {
               // the comparable figure; the count stays the raw hours.
               count: load.missedLessons,
               total: load.totalLessons,
-              valueOverride: "${load.missedLessons} h · "
-                  "${gradeAverageFormat.format(load.weeksMissed)} Wochen",
+              valueOverride: tr("{0} h · " "{1} Wochen", [
+                load.missedLessons,
+                gradeAverageFormat.format(load.weeksMissed)
+              ]),
               highlight: load == subjectLoad.first && subjectLoad.length > 1,
             ),
           const Divider(height: 8),
-          const _SubHeading("Nach Fach, roh"),
+          _SubHeading(tr("Nach Fach, roh")),
           for (final entry
               in (bySubject.bySubject.entries.toList()
                 ..sort((a, b) => b.value.compareTo(a.value))))
@@ -778,14 +812,15 @@ class _AbsenceStatistics extends StatelessWidget {
             ),
         ] else ...[
           const Divider(),
-          const _SubHeading(
-            "Nach Fach",
-            hint: "Noch keine Absenzen, die sich einem Fach zuordnen lassen",
+          _SubHeading(
+            tr("Nach Fach"),
+            hint:
+                tr("Noch keine Absenzen, die sich einem Fach zuordnen lassen"),
           ),
         ],
         if (byMonth.length > 1) ...[
           const Divider(),
-          const _SubHeading("Nach Monat"),
+          _SubHeading(tr("Nach Monat")),
           for (final entry
               in (byMonth.entries.toList()
                 ..sort((a, b) => a.key.compareTo(b.key))))
@@ -810,9 +845,9 @@ class _EntryStatistics extends StatelessWidget {
   Widget build(BuildContext context) {
     final entries = Agenda.collect(calendar: calendar, dashboard: dashboard);
     if (entries.isEmpty) {
-      return const _Section(
-        title: "Einträge",
-        emptyText: "Noch nichts geladen.",
+      return _Section(
+        title: tr("Einträge"),
+        emptyText: tr("Noch nichts geladen."),
         children: [],
       );
     }
@@ -829,13 +864,13 @@ class _EntryStatistics extends StatelessWidget {
     }
 
     return _Section(
-      title: "Einträge",
+      title: tr("Einträge"),
       children: [
-        _Row(label: "Prüfungen und Tests", value: "$exams"),
-        _Row(label: "Hausaufgaben", value: "$homework"),
+        _Row(label: tr("Prüfungen und Tests"), value: "$exams"),
+        _Row(label: tr("Hausaufgaben"), value: "$homework"),
         if (perSubject.isNotEmpty) ...[
           const Divider(),
-          const _SubHeading("Nach Fach"),
+          _SubHeading(tr("Nach Fach")),
           for (final entry
               in (perSubject.entries.toList()
                 ..sort((a, b) => b.value.compareTo(a.value))))
@@ -865,20 +900,23 @@ class _YearStatistics extends StatelessWidget {
         : SchoolYear.schoolDaysBetween(now, lastSchoolDay!, holidays: holidays);
 
     return _Section(
-      title: "Schuljahr",
-      emptyText: "In den Einstellungen unter „Schuljahr“ eintragen.",
+      title: tr("Schuljahr"),
+      emptyText: tr("In den Einstellungen unter „Schuljahr“ eintragen."),
       children: [
         if (nextHolidays != null)
           _Row(
             label: nextHolidays.label,
             value: nextHolidays.daysLabel,
-            hint: nextHolidays.ongoing ? "Läuft gerade" : "Nächste Ferien",
+            hint: nextHolidays.ongoing
+                ? tr("Läuft gerade")
+                : tr("Nächste Ferien"),
           ),
-        if (lastDay != null) _Row(label: "Schulende", value: lastDay.daysLabel),
+        if (lastDay != null)
+          _Row(label: tr("Schulende"), value: lastDay.daysLabel),
         if (schoolDaysLeft != null && schoolDaysLeft > 0) ...[
-          _Row(label: "Schultage übrig", value: "$schoolDaysLeft"),
+          _Row(label: tr("Schultage übrig"), value: "$schoolDaysLeft"),
           _Row(
-            label: "Schulwochen übrig",
+            label: tr("Schulwochen übrig"),
             value: gradeAverageFormat.format(schoolDaysLeft / 5),
           ),
         ],

@@ -25,6 +25,7 @@
 /// answer to "put this file somewhere", so that is what is offered there.
 library;
 
+import 'package:dr/i18n.dart';
 import 'dart:developer';
 import 'dart:ffi';
 import 'dart:io';
@@ -77,8 +78,8 @@ Future<FileActionResult> saveFileAs(
 }) async {
   final source = File(normalizePath(sourcePath));
   if (!source.existsSync()) {
-    return const FileActionResult.failure(
-      "Die Datei wurde nicht gefunden. Bitte lade sie erneut herunter.",
+    return FileActionResult.failure(
+      tr("Die Datei wurde nicht gefunden. Bitte lade sie erneut herunter."),
     );
   }
 
@@ -93,19 +94,20 @@ Future<FileActionResult> saveFileAs(
     target = _askWhereToSave(name);
   } catch (e, trace) {
     log("save dialog failed", error: e, stackTrace: trace);
-    return const FileActionResult.failure(
-      "Das Fenster zum Speichern konnte nicht geöffnet werden.",
+    return FileActionResult.failure(
+      tr("Das Fenster zum Speichern konnte nicht geöffnet werden."),
     );
   }
   if (target == null) return const FileActionResult.cancelled();
 
   try {
     await source.copy(target);
-    return FileActionResult.success("Gespeichert: ${_baseName(target)}");
+    return FileActionResult.success(
+        tr("Gespeichert: {0}", [_baseName(target)]));
   } catch (e) {
     log("failed to copy $sourcePath to $target", error: e);
-    return const FileActionResult.failure(
-      "Die Datei konnte nicht gespeichert werden.",
+    return FileActionResult.failure(
+      tr("Die Datei konnte nicht gespeichert werden."),
     );
   }
 }
@@ -116,8 +118,8 @@ Future<FileActionResult> _shareFile(File source, String name) async {
     return const FileActionResult.success();
   } catch (e) {
     log("failed to share ${source.path}", error: e);
-    return const FileActionResult.failure(
-      "Die Datei konnte nicht weitergegeben werden.",
+    return FileActionResult.failure(
+      tr("Die Datei konnte nicht weitergegeben werden."),
     );
   }
 }
@@ -126,27 +128,27 @@ Future<FileActionResult> _shareFile(File source, String name) async {
 /// an e-mail or a document.
 Future<FileActionResult> copyFileToClipboard(String path) async {
   if (!canCopyFileToClipboard) {
-    return const FileActionResult.failure(
-      "Auf diesem Gerät können keine Dateien kopiert werden.",
+    return FileActionResult.failure(
+      tr("Auf diesem Gerät können keine Dateien kopiert werden."),
     );
   }
   final file = File(normalizePath(path));
   if (!file.existsSync()) {
-    return const FileActionResult.failure(
-      "Die Datei wurde nicht gefunden. Bitte lade sie erneut herunter.",
+    return FileActionResult.failure(
+      tr("Die Datei wurde nicht gefunden. Bitte lade sie erneut herunter."),
     );
   }
   try {
     final ok = _putFileOnWindowsClipboard(file.path);
     return ok
-        ? const FileActionResult.success("In die Zwischenablage kopiert")
-        : const FileActionResult.failure(
-            "Die Datei konnte nicht kopiert werden.",
+        ? FileActionResult.success(tr("In die Zwischenablage kopiert"))
+        : FileActionResult.failure(
+            tr("Die Datei konnte nicht kopiert werden."),
           );
   } catch (e, trace) {
     log("failed to copy file to clipboard", error: e, stackTrace: trace);
-    return const FileActionResult.failure(
-      "Die Datei konnte nicht kopiert werden.",
+    return FileActionResult.failure(
+      tr("Die Datei konnte nicht kopiert werden."),
     );
   }
 }
@@ -227,7 +229,7 @@ String? _askWhereToSave(String suggestedName) {
 
   final struct = calloc<_OpenFileNameW>();
   final buffer = calloc<Uint16>(_maxPath + 1).cast<Utf16>();
-  final title = "Anhang speichern".toNativeUtf16();
+  final title = tr("Anhang speichern").toNativeUtf16();
 
   // The extension of the suggested name becomes the default one, so a name
   // typed without an extension still gets the right one.
@@ -236,7 +238,7 @@ String? _askWhereToSave(String suggestedName) {
 
   // A filter of "Alle Dateien" keeps the dialog from hiding the very file type
   // we are saving. Each entry is null terminated, the list itself twice.
-  final filter = _doubleNullTerminated(["Alle Dateien (*.*)", "*.*"]);
+  final filter = _doubleNullTerminated([tr("Alle Dateien (*.*)"), "*.*"]);
 
   try {
     _writeUtf16(buffer, suggestedName, _maxPath);

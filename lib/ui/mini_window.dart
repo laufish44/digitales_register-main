@@ -21,6 +21,7 @@
 /// back is instant.
 library;
 
+import 'package:dr/i18n.dart';
 import 'dart:io';
 
 import 'package:built_collection/built_collection.dart';
@@ -117,7 +118,7 @@ class _MiniContent extends StatelessWidget {
                             Expanded(
                               child: Text(
                                 exam == null
-                                    ? "Keine Prüfung eingetragen"
+                                    ? tr("Keine Prüfung eingetragen")
                                     : "${exam.countdownLabel(now)}: "
                                         "${exam.name} ${exam.subject}",
                                 maxLines: 2,
@@ -136,7 +137,7 @@ class _MiniContent extends StatelessWidget {
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   IconButton(
-                    tooltip: "Normales Fenster",
+                    tooltip: tr("Normales Fenster"),
                     icon: const Icon(Icons.open_in_full),
                     onPressed: toggleMiniWindow,
                   ),
@@ -171,8 +172,8 @@ class _LessonLine extends StatelessWidget {
               padding: const EdgeInsets.symmetric(vertical: 4),
               child: Text(
                 vm.$1.days.isEmpty
-                    ? "Kalender wird geladen"
-                    : "Gerade kein Unterricht",
+                    ? tr("Kalender wird geladen")
+                    : tr("Gerade kein Unterricht"),
                 style: Theme.of(context)
                     .textTheme
                     .bodyMedium

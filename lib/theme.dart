@@ -38,6 +38,7 @@
 /// future Flutter release cannot quietly change them again.
 library;
 
+import 'package:dr/i18n.dart';
 import 'package:flutter/material.dart';
 
 /// The surface colours the original app used. Material 2 derives these from
@@ -163,13 +164,87 @@ class AppThemeDesign {
     cornerRadius: 12,
     appBarElevation: 0,
   );
+
+  /// Frosted panes on a soft gradient — after the "glass" design of Tobias
+  /// Bucci's fork (#38).
+  static const glass = AppThemeDesign(
+    cornerRadius: 18,
+    cardElevation: 0,
+    cardMargin: EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+    outlinedCards: true,
+    appBarElevation: 0,
+    filledButtons: true,
+  );
+}
+
+/// The light behind the glass design, painted under the whole app.
+class GlassBackdrop extends StatelessWidget {
+  const GlassBackdrop({super.key, required this.child});
+
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final dark = theme.brightness == Brightness.dark;
+    final accent = theme.colorScheme.primary;
+    return DecoratedBox(
+      decoration: BoxDecoration(
+        gradient: LinearGradient(
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+          colors: dark
+              ? const [Color(0xFF0E1328), Color(0xFF1A1236), Color(0xFF0A2427)]
+              : const [Color(0xFFE6EBFF), Color(0xFFF6E9FF), Color(0xFFE1F5F2)],
+        ),
+      ),
+      child: Stack(
+        children: [
+          // Two soft lights, so the panes have something to be frosted over.
+          Positioned(
+            top: -120,
+            left: -80,
+            child: _Glow(color: accent.withValues(alpha: dark ? 0.35 : 0.30)),
+          ),
+          Positioned(
+            bottom: -140,
+            right: -100,
+            child: _Glow(
+                color: (dark ? Colors.tealAccent : Colors.pinkAccent)
+                    .withValues(alpha: dark ? 0.18 : 0.22)),
+          ),
+          Positioned.fill(child: child),
+        ],
+      ),
+    );
+  }
+}
+
+class _Glow extends StatelessWidget {
+  const _Glow({required this.color});
+
+  final Color color;
+
+  @override
+  Widget build(BuildContext context) {
+    return IgnorePointer(
+      child: Container(
+        width: 420,
+        height: 420,
+        decoration: BoxDecoration(
+          shape: BoxShape.circle,
+          gradient: RadialGradient(colors: [color, color.withValues(alpha: 0)]),
+        ),
+      ),
+    );
+  }
 }
 
 class AppThemePreset {
   const AppThemePreset({
     required this.id,
-    required this.name,
-    required this.description,
+    required String name,
+    required String description,
     required this.swatch,
     this.design = AppThemeDesign.classic,
     this.useMaterial3 = false,
@@ -178,13 +253,20 @@ class AppThemePreset {
     this.lightSurfaceOverride,
     this.darkScaffoldOverride,
     this.darkSurfaceOverride,
-  });
+    this.glass = false,
+  })  : _name = name,
+        _description = description;
+
+  /// See-through surfaces over [GlassBackdrop] (#38).
+  final bool glass;
 
   /// Stored in the settings; must stay stable.
   final String id;
 
-  final String name;
-  final String description;
+  /// German; shown through tr() (#35).
+  final String _name, _description;
+  String get name => tr(_name);
+  String get description => tr(_description);
 
   /// The accent colour. A full [MaterialColor] because the Material 2 base
   /// needs the shades, not just one tone.
@@ -266,6 +348,10 @@ class AppThemePreset {
       );
     }
 
+    if (glass) {
+      return _glass(base, colorScheme, textTheme, isDark);
+    }
+
     return base.copyWith(
       scaffoldBackgroundColor: useMaterial3 ? null : scaffold,
       canvasColor: useMaterial3 ? null : scaffold,
@@ -327,6 +413,76 @@ class AppThemePreset {
       ),
     );
   }
+}
+
+ThemeData _glass(
+    ThemeData base, ColorScheme scheme, TextTheme textTheme, bool isDark) {
+  final pane = isDark
+      ? Colors.white.withValues(alpha: 0.08)
+      : Colors.white.withValues(alpha: 0.55);
+  final edge = isDark
+      ? Colors.white.withValues(alpha: 0.16)
+      : Colors.white.withValues(alpha: 0.85);
+  // Dialogs and menus float over content, not over the backdrop: nearly solid.
+  final solid = isDark ? const Color(0xF0202436) : const Color(0xF5FAFAFF);
+  final radius = BorderRadius.circular(AppThemeDesign.glass.cornerRadius);
+  return base.copyWith(
+    scaffoldBackgroundColor: Colors.transparent,
+    canvasColor: solid,
+    cardColor: pane,
+    colorScheme: scheme.copyWith(surface: solid),
+    textTheme: textTheme,
+    cardTheme: base.cardTheme.copyWith(
+      color: pane,
+      elevation: 0,
+      margin: AppThemeDesign.glass.cardMargin,
+      shape: RoundedRectangleBorder(
+          borderRadius: radius, side: BorderSide(color: edge)),
+    ),
+    appBarTheme: base.appBarTheme.copyWith(
+      backgroundColor: isDark
+          ? Colors.white.withValues(alpha: 0.06)
+          : Colors.white.withValues(alpha: 0.45),
+      foregroundColor: scheme.onSurface,
+      elevation: 0,
+      scrolledUnderElevation: 0,
+      shadowColor: Colors.transparent,
+      surfaceTintColor: Colors.transparent,
+    ),
+    dialogTheme: base.dialogTheme.copyWith(
+      backgroundColor: solid,
+      shape: RoundedRectangleBorder(borderRadius: radius),
+    ),
+    bottomSheetTheme: base.bottomSheetTheme
+        .copyWith(backgroundColor: solid, modalBackgroundColor: solid),
+    popupMenuTheme: base.popupMenuTheme.copyWith(color: solid),
+    dividerTheme: base.dividerTheme.copyWith(color: edge),
+    inputDecorationTheme: base.inputDecorationTheme.copyWith(
+      filled: true,
+      fillColor: pane,
+      border: OutlineInputBorder(borderRadius: radius),
+    ),
+    elevatedButtonTheme: ElevatedButtonThemeData(
+      style: ElevatedButton.styleFrom(
+        elevation: 0,
+        backgroundColor: scheme.primary,
+        foregroundColor: scheme.onPrimary,
+        shape: RoundedRectangleBorder(borderRadius: radius),
+      ),
+    ),
+    outlinedButtonTheme: OutlinedButtonThemeData(
+      style: OutlinedButton.styleFrom(
+          shape: RoundedRectangleBorder(borderRadius: radius)),
+    ),
+    floatingActionButtonTheme: base.floatingActionButtonTheme.copyWith(
+      elevation: 2,
+      shape: RoundedRectangleBorder(borderRadius: radius),
+    ),
+    snackBarTheme: base.snackBarTheme.copyWith(
+      behavior: SnackBarBehavior.floating,
+      shape: RoundedRectangleBorder(borderRadius: radius),
+    ),
+  );
 }
 
 /// Shifts the letter spacing of every style by [delta].
@@ -447,6 +603,25 @@ const appThemePresets = <AppThemePreset>[
     swatch: Colors.deepOrange,
     design: AppThemeDesign.material3,
     useMaterial3: true,
+  ),
+  AppThemePreset(
+    id: "glass",
+    name: "Glas",
+    description: "Durchscheinende Flächen auf sanftem Verlauf "
+        "(nach dem Design von Tobias Bucci)",
+    swatch: Colors.indigo,
+    design: AppThemeDesign.glass,
+    useMaterial3: true,
+    glass: true,
+  ),
+  AppThemePreset(
+    id: "glass-teal",
+    name: "Glas Türkis",
+    description: "Das Glas-Design in Türkis",
+    swatch: Colors.teal,
+    design: AppThemeDesign.glass,
+    useMaterial3: true,
+    glass: true,
   ),
 ];
 

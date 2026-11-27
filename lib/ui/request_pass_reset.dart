@@ -15,6 +15,7 @@
 // You should have received a copy of the GNU General Public License
 // along with digitales_register.  If not, see <http://www.gnu.org/licenses/>.
 
+import 'package:dr/i18n.dart';
 import 'package:flutter/material.dart';
 
 class RequestPassReset extends StatefulWidget {
@@ -41,7 +42,7 @@ class _RequestPassResetState extends State<RequestPassReset> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text("Passwort vergessen"),
+        title: Text(tr("Passwort vergessen")),
       ),
       body: Padding(
         padding: const EdgeInsets.all(8.0),
@@ -53,13 +54,13 @@ class _RequestPassResetState extends State<RequestPassReset> {
                 TextField(
                   autofillHints: const [AutofillHints.username],
                   controller: _usernameController,
-                  decoration: const InputDecoration(labelText: 'Benutzername'),
+                  decoration: InputDecoration(labelText: tr('Benutzername')),
                 ),
                 TextField(
                   autofillHints: const [AutofillHints.email],
                   keyboardType: TextInputType.emailAddress,
                   controller: _emailController,
-                  decoration: const InputDecoration(labelText: 'Email-Adresse'),
+                  decoration: InputDecoration(labelText: tr('Email-Adresse')),
                 ),
                 const SizedBox(height: 16),
                 ElevatedButton(
@@ -67,7 +68,7 @@ class _RequestPassResetState extends State<RequestPassReset> {
                     _usernameController.text,
                     _emailController.text,
                   ),
-                  child: const Text("Anfrage zum Zurücksetzen senden"),
+                  child: Text(tr("Anfrage zum Zurücksetzen senden")),
                 ),
                 const SizedBox(height: 16),
                 if (widget.message != null)

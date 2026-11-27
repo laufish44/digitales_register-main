@@ -22,6 +22,7 @@
 /// own widget with open, save and copy.
 library;
 
+import 'package:dr/i18n.dart';
 import 'package:dr/ui/link_text.dart';
 import 'package:dr/ui/messages.dart' show plainTextOfMessage;
 import 'package:flutter/material.dart';
@@ -57,7 +58,7 @@ class TeacherAttachment extends StatelessWidget {
     final body = isLink ? (link ?? "") : teacherAttachmentText(text);
     final heading = title?.trim().isNotEmpty == true
         ? title!.trim()
-        : (isLink ? "Link" : "Text");
+        : (isLink ? tr("Link") : tr("Text"));
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [

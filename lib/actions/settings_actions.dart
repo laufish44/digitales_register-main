@@ -88,4 +88,16 @@ abstract class SettingsActions extends ReduxActions {
 
   /// Minutes after midnight.
   abstract final ActionDispatcher<int> setEveningSummaryMinutes;
+
+  /// The whole list of lesson notes, encoded (lesson_notes.dart).
+  abstract final ActionDispatcher<BuiltList<String>> setLessonNotes;
+  abstract final ActionDispatcher<String> setAppLanguage;
+  abstract final ActionDispatcher<bool> setSyncRegisterLanguage;
+
+  /// Switches one optional feature (extras.dart) on or off.
+  abstract final ActionDispatcher<MapEntry<String, bool>> setExtraEnabled;
+  abstract final ActionDispatcher<int> setExamReminderMinutes;
+  abstract final ActionDispatcher<int> setMensaReminderMinutes;
+  abstract final ActionDispatcher<BuiltList<int>> setMensaReminderWeekdays;
+  abstract final ActionDispatcher<bool> setAppLockEnabled;
 }

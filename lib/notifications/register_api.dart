@@ -29,6 +29,7 @@ import 'dart:developer';
 import 'package:cookie_jar/cookie_jar.dart';
 import 'package:dio/dio.dart';
 import 'package:dio_cookie_manager/dio_cookie_manager.dart';
+import 'package:dr/notifications/daily_reminders.dart';
 import 'package:dr/notifications/notification_watcher.dart';
 import 'package:dr/notifications/summaries.dart';
 import 'package:dr/utc_date_time.dart';
@@ -141,6 +142,10 @@ class RegisterApi {
       now: DateTime.now(),
       loadDashboard: futureDashboard,
       loadCalendar: calendarWeek,
+    );
+    await DailyReminders.runIfDue(
+      now: DateTime.now(),
+      loadDashboard: futureDashboard,
     );
   }
 

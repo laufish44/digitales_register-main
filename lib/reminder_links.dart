@@ -26,6 +26,7 @@
 library;
 
 import 'package:dr/data.dart';
+import 'package:dr/reminder_kind.dart';
 
 final _tag = RegExp(r"\s*\[#([a-z])(\d+)\]\s*$");
 
@@ -51,8 +52,10 @@ String? linkKeyIn(String text) {
   return match == null ? null : "${match.group(1)}${match.group(2)}";
 }
 
-/// The reminder's text as the user wrote it, without the tag.
-String reminderTextOf(String text) => text.replaceFirst(_tag, "");
+/// The reminder's text as the user wrote it, without the tag and without the
+/// marker of its kind (reminder_kind.dart).
+String reminderTextOf(String text) =>
+    stripReminderKind(text.replaceFirst(_tag, ""));
 
 bool isReminder(Homework entry) => entry.type == HomeworkType.homework;
 

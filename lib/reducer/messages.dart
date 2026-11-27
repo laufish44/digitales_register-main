@@ -15,6 +15,7 @@
 // You should have received a copy of the GNU General Public License
 // along with digitales_register.  If not, see <http://www.gnu.org/licenses/>.
 
+import 'package:dr/i18n.dart';
 import 'package:built_collection/built_collection.dart';
 import 'package:built_redux/built_redux.dart';
 import 'package:collection/collection.dart' show IterableExtension;
@@ -35,7 +36,54 @@ final messagesReducerBuilder = NestedReducerBuilder<AppState, AppStateBuilder,
   ..add(MessagesActionsNames.fileAvailable, _fileAvailable)
   ..add(MessagesActionsNames.downloadFile, _downloadFile)
   ..add(MessagesActionsNames.markAsRead, _markAsRead)
-  ..add(MessagesActionsNames.markedAsRead, _markedAsRead);
+  ..add(MessagesActionsNames.markedAsRead, _markedAsRead)
+  ..add(MessagesActionsNames.archiveMessage,
+      (s, a, b) => _setArchiving(s, a.payload, b, true))
+  ..add(MessagesActionsNames.archiveMessageFailed,
+      (s, a, b) => _setArchiving(s, a.payload, b, false))
+  ..add(MessagesActionsNames.archivedMessage, _archived)
+  ..add(MessagesActionsNames.reply, (s, a, b) {
+    final index = s.messages.indexWhere((m) => m.id == a.payload.messageId);
+    if (index == -1) return;
+    b.messages[index] = s.messages[index].rebuild((b) => b..replying = true);
+  })
+  ..add(MessagesActionsNames.replyDone, (s, a, b) {
+    final index = s.messages.indexWhere((m) => m.id == a.payload.messageId);
+    if (index == -1) return;
+    b.messages[index] = s.messages[index].rebuild((m) {
+      m.replying = false;
+      if (a.payload.accepted) {
+        m
+          ..needsResponse = false
+          ..historyString = a.payload.response == "agree"
+              ? tr("Mit „Stimme zu“ beantwortet.")
+              : tr("Mit „Stimme nicht zu“ beantwortet.");
+      }
+    });
+  });
+
+void _setArchiving(
+    MessagesState state, int id, MessagesStateBuilder builder, bool value) {
+  final index = state.messages.indexWhere((m) => m.id == id);
+  if (index == -1) return;
+  builder.messages[index] =
+      state.messages[index].rebuild((b) => b..archiving = value);
+}
+
+void _archived(MessagesState state, Action<ArchiveMessageResult> action,
+    MessagesStateBuilder builder) {
+  final index =
+      state.messages.indexWhere((m) => m.id == action.payload.messageId);
+  if (index == -1) return;
+  final archived = action.payload.archived;
+  builder.messages[index] = state.messages[index].rebuild(
+    (b) => b
+      ..archiving = false
+      ..archived = archived
+      // Restored: back where it came from until the reload says otherwise.
+      ..incoming = !archived && (b.toUserId ?? 0) > 0,
+  );
+}
 
 void _loaded(
     MessagesState state, Action<List> action, MessagesStateBuilder builder) {
@@ -133,10 +181,24 @@ Message _parseMessage(Map json, MessagesState state) {
     ..timeRead = json["timeRead"] != null
         ? UtcDateTime.parse(getString(json["timeRead"])!)
         : null
-    ..recipientString = getString(json["recipientString"])
+    ..recipientString = tidyRecipientString(getString(json["recipientString"]))
     ..fromName = getString(json["fromName"])
     ..id = getInt(json["id"])
     ..toUserId = getInt(json["toUserId"]) ?? 0
+    ..archived = (_flag(json["label_archived"]) ?? false) ||
+        (_flag(json["archived"]) ?? false) ||
+        (_flag(json["rarchived"]) ?? false)
+    ..showReply = _flag(json["showReply"])
+    ..needsResponse = _flag(json["needsResponse"])
+    ..historyString = getString(json["historyString"])
+    // Older register versions send no labels: then the user's own messages
+    // (toUserId 0) are the outgoing ones, everything else came in.
+    ..outgoing =
+        _flag(json["label_outgoing"]) ?? ((getInt(json["toUserId"]) ?? 0) <= 0)
+    ..incoming = _flag(json["label_incoming"]) ??
+        ((getInt(json["toUserId"]) ?? 0) > 0 &&
+            !(_flag(json["label_archived"]) ?? false))
+    ..archiveMessageEnabled = getInt(json["archiveMessageEnabled"]) ?? 0
     ..fromUserId = getInt(json["fromUserId"])
     ..responseRequired = getBool(json["responseRequired"]) ?? false
     ..response = getString(json["response"])
@@ -155,6 +217,20 @@ Message _parseMessage(Map json, MessagesState state) {
   }
   message.attachments = attachments;
   return message.build();
+}
+
+/// The register sends its labels as true/false, 1/0 or "1"/"0".
+bool? _flag(dynamic value) {
+  if (value == null) return null;
+  if (value is bool) return value;
+  if (value is num) return value != 0;
+  if (value is String) {
+    if (value == "1" || value.toLowerCase() == "true") return true;
+    if (value == "0" || value.toLowerCase() == "false" || value.isEmpty) {
+      return false;
+    }
+  }
+  return null;
 }
 
 MessageAttachmentFile? _parseAttachment(Map json, Message? oldMessage) {

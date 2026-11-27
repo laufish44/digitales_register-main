@@ -43,6 +43,37 @@ abstract class MessagesActions extends ReduxActions {
 
   /// Carries the timestamp the server assigned when marking a message as read.
   abstract final ActionDispatcher<MarkedAsReadPayload> markedAsRead;
+
+  /// Moves the message with this id into the archive, or out of it when it is
+  /// archived already (#37).
+  abstract final ActionDispatcher<int> archiveMessage;
+  abstract final ActionDispatcher<ArchiveMessageResult> archivedMessage;
+  abstract final ActionDispatcher<int> archiveMessageFailed;
+
+  /// "Stimme zu" (`agree`) or "Stimme nicht zu" (`not_agree`).
+  abstract final ActionDispatcher<ReplyPayload> reply;
+  abstract final ActionDispatcher<ReplyPayload> replyDone;
+}
+
+class ReplyPayload {
+  const ReplyPayload({
+    required this.messageId,
+    required this.response,
+    this.accepted = false,
+  });
+
+  final int messageId;
+  final String response;
+
+  /// Set on [MessagesActions.replyDone]: the register took the answer.
+  final bool accepted;
+}
+
+class ArchiveMessageResult {
+  const ArchiveMessageResult({required this.messageId, required this.archived});
+
+  final int messageId;
+  final bool archived;
 }
 
 abstract class MarkedAsReadPayload

@@ -15,6 +15,7 @@
 // You should have received a copy of the GNU General Public License
 // along with digitales_register.  If not, see <http://www.gnu.org/licenses/>.
 
+import 'package:dr/i18n.dart';
 import 'package:deleteable_tile/deleteable_tile.dart';
 import 'package:dr/data.dart';
 import 'package:dr/main.dart';
@@ -60,11 +61,11 @@ class NotificationPage extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text("Benachrichtigungen"),
+        title: Text(tr("Benachrichtigungen")),
         actions: [
           IconButton(
             icon: const Icon(Icons.history),
-            tooltip: "Verlauf",
+            tooltip: tr("Verlauf"),
             onPressed: () => _openHistory(context),
           ),
         ],
@@ -80,14 +81,14 @@ class NotificationPage extends StatelessWidget {
                     mainAxisSize: MainAxisSize.min,
                     children: [
                       Text(
-                        "Keine neuen Benachrichtigungen",
+                        tr("Keine neuen Benachrichtigungen"),
                         style: Theme.of(context).textTheme.headlineMedium,
                         textAlign: TextAlign.center,
                       ),
                       const SizedBox(height: 16),
                       OutlinedButton.icon(
                         icon: const Icon(Icons.history),
-                        label: const Text("Verlauf anzeigen"),
+                        label: Text(tr("Verlauf anzeigen")),
                         onPressed: () => _openHistory(context),
                       ),
                     ],
@@ -103,10 +104,10 @@ class NotificationPage extends StatelessWidget {
                         alignment: Alignment.centerRight,
                         child: TextButton(
                           onPressed: noInternet ? null : deleteAllNotifications,
-                          child: const Row(
+                          child: Row(
                             mainAxisSize: MainAxisSize.min,
                             children: [
-                              Text("Alle gelesen"),
+                              Text(tr("Alle gelesen")),
                               SizedBox(width: 8),
                               Icon(Icons.done_all),
                             ],
@@ -148,14 +149,14 @@ class NotificationHistoryPage extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     return Scaffold(
-      appBar: AppBar(title: const Text("Verlauf")),
+      appBar: AppBar(title: Text(tr("Verlauf"))),
       body: history.isEmpty
           ? Center(
               child: Padding(
                 padding: const EdgeInsets.all(16),
                 child: Text(
-                  "Noch keine Benachrichtigungen. Ab jetzt bleibt hier jede "
-                  "stehen, auch wenn sie gelesen ist.",
+                  tr("Noch keine Benachrichtigungen. Ab jetzt bleibt hier jede "
+                      "stehen, auch wenn sie gelesen ist."),
                   style: theme.textTheme.titleMedium,
                   textAlign: TextAlign.center,
                 ),
@@ -263,7 +264,7 @@ class NotificationWidget extends StatelessWidget {
                   icon: const Icon(
                     Icons.done,
                   ),
-                  tooltip: "Gelesen",
+                  tooltip: tr("Gelesen"),
                   onPressed: noInternet!
                       ? null
                       : () async {
@@ -276,7 +277,7 @@ class NotificationWidget extends StatelessWidget {
                   icon: const Icon(
                     Icons.exit_to_app,
                   ),
-                  tooltip: "Zu Mitteilungen wechseln",
+                  tooltip: tr("Zu Mitteilungen wechseln"),
                   onPressed: () => goToMessage(notification.objectId!),
                 )
             ],

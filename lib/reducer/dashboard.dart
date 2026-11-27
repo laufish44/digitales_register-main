@@ -25,6 +25,7 @@ import 'package:dr/actions/dashboard_actions.dart';
 import 'package:dr/app_state.dart';
 import 'package:dr/settings_sync.dart' show isSettingsSyncText;
 import 'package:dr/data.dart';
+import 'package:dr/reminder_kind.dart';
 import 'package:dr/utc_date_time.dart';
 import 'package:dr/util.dart';
 
@@ -210,7 +211,11 @@ Homework _parseHomework(Map data) {
       ..title = getString(data["title"])
       ..subtitle = getString(data["subtitle"])
       ..label = getString(data["label"])
-      ..warning = data["homework"] == 0
+      // A test one entered oneself is red like the teacher's (#32).
+      ..warning = data["homework"] == 0 ||
+          (getString(data["type"]) == "homework" &&
+              reminderKindOfText(getString(data["subtitle"])) ==
+                  ReminderKind.test)
       ..checkable = getBool(data["checkable"]) ?? b.checkable
       ..checked = getBool(data["checked"]) ?? false
       ..deleteable = getBool(data["deleteable"]) ?? b.deleteable

@@ -30,6 +30,22 @@ für Android und Windows.
 * Reparaturen: Dateien öffnen unter Windows, gelesene Mitteilungen bleiben
   gelesen, „Zeugnis" lädt wieder, „Demnächst" findet auch ohne geöffneten
   Kalender etwas.
+* **Seit 10.0:** Deutsch, English und Italiano; Mitteilungen mit Ordnern
+  (Alle, Empfangen, Gesendet, Archiviert), Archivieren und „Stimme zu"; eigene
+  Einträge als Hausaufgabe, Erinnerung oder Prüfung; Notizen zu Stunden und
+  Fächern im Kalender; geplante Abwesenheiten, die auf Wunsch selbst
+  eingetragen werden; Absenzen direkt in der Wochenansicht; ein leuchtender
+  Heute-Tag; „Mehr …" in der Seitenleiste mit Lernmaterialien,
+  Prüfungsübersicht und Export (CSV/PDF); Erinnerungen vor Tests und an die
+  Mensa; App-Sperre; das Glas-Design.
+
+## Danke
+
+Viele Funktionen von Version 10 sind aus dem Fork von
+[Tobias Bucci](https://github.com/Tobias-Bucci/digitales_register)
+übernommen (ebenfalls GPL v3): Glas-Design, Lernmaterialien, Archivieren und
+Antworten bei Mitteilungen, Export, Erinnerungen vor Tests und an die Mensa,
+App-Sperre und die Sprache im Register. Danke!
 
 ## Installation
 

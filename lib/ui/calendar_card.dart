@@ -15,6 +15,7 @@
 // You should have received a copy of the GNU General Public License
 // along with digitales_register.  If not, see <http://www.gnu.org/licenses/>.
 
+import 'package:dr/i18n.dart';
 import 'package:built_collection/built_collection.dart';
 import 'package:dr/app_state.dart';
 import 'package:dr/data.dart';
@@ -50,22 +51,28 @@ AbsenceStyle? absenceStyle(BuildContext context, AbsenceMark mark) {
     case AbsenceMark.none:
       return null;
     case AbsenceMark.announced:
-      return const AbsenceStyle(
-        color: Colors.orange,
+      return AbsenceStyle(
+        color: Colors.green,
         icon: Icons.event_busy,
-        label: "Vorentschuldigt",
+        label: tr("Vorentschuldigt"),
       );
     case AbsenceMark.justified:
-      return const AbsenceStyle(
+      return AbsenceStyle(
         color: Colors.green,
         icon: Icons.check_circle_outline,
-        label: "Absenz, entschuldigt",
+        label: tr("Absenz, entschuldigt"),
+      );
+    case AbsenceMark.pending:
+      return AbsenceStyle(
+        color: Colors.orange.shade800,
+        icon: Icons.schedule,
+        label: tr("Absenz, noch nicht entschuldigt"),
       );
     case AbsenceMark.notJustified:
       return AbsenceStyle(
         color: Theme.of(context).colorScheme.error,
         icon: Icons.error_outline,
-        label: "Absenz, nicht entschuldigt",
+        label: tr("Absenz, nicht entschuldigt"),
       );
   }
 }
@@ -107,7 +114,7 @@ class CalendarCard extends StatelessWidget {
   });
 
   String formatTime(UtcDateTime dateTime) {
-    return DateFormat.Hm("de").format(dateTime);
+    return DateFormat.Hm(dateLocale).format(dateTime);
   }
 
   /// The block's span according to the configured timetable.
@@ -193,8 +200,8 @@ class CalendarCard extends StatelessWidget {
             // must not be the one place that still shows them.
             _ContentItem(
               title: hour.fromHour == hour.toHour
-                  ? "${hour.fromHour}. Stunde"
-                  : "${hour.fromHour}. – ${hour.toHour}. Stunde",
+                  ? tr("{0}. Stunde", [hour.fromHour])
+                  : tr("{0}. – {1}. Stunde", [hour.fromHour, hour.toHour]),
               content: _lessonTimeLabel(),
               icon: Icons.schedule,
             ),
@@ -202,7 +209,9 @@ class CalendarCard extends StatelessWidget {
             // Content
             if (hour.teachers.isNotEmpty)
               _ContentItem(
-                title: hour.teachers.length == 1 ? "Lehrer*in" : "Lehrer*innen",
+                title: hour.teachers.length == 1
+                    ? tr("Lehrer*in")
+                    : tr("Lehrer*innen"),
                 content: hour.teachers
                     .map((t) => "${t.firstName} ${t.lastName}")
                     .join(", "),
@@ -210,7 +219,7 @@ class CalendarCard extends StatelessWidget {
               ),
             if (hour.rooms.isNotEmpty)
               _ContentItem(
-                title: "Räume",
+                title: tr("Räume"),
                 content: hour.rooms.join(", "),
                 icon: Icons.meeting_room,
               ),
@@ -253,8 +262,8 @@ class CalendarCard extends StatelessWidget {
                   content: homeworkExam.name,
                   icon: Icons.assignment,
                 ),
-              for (final submission
-                  in homeworkExam.submissions ?? BuiltList<GradeGroupSubmission>())
+              for (final submission in homeworkExam.submissions ??
+                  BuiltList<GradeGroupSubmission>())
                 if (!submission.isFile)
                   _Indented(
                     TeacherAttachment(
@@ -427,8 +436,8 @@ class _SubmissionWidget extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const Text(
-                "Anhang",
+              Text(
+                tr("Anhang"),
                 style: TextStyle(fontWeight: FontWeight.bold),
               ),
               AttachmentActions(

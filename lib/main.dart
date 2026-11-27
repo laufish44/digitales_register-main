@@ -35,10 +35,14 @@ import 'package:dr/container/request_pass_reset_container.dart';
 import 'package:dr/container/settings_page.dart';
 import 'package:dr/desktop.dart';
 import 'package:dr/diagnostics.dart';
+import 'package:dr/i18n.dart';
 import 'package:dr/middleware/middleware.dart';
+import 'package:dr/planned_absences_runner.dart';
+import 'package:intl/date_symbol_data_local.dart';
 import 'package:dr/reducer/reducer.dart';
 import 'package:dr/remote_config.dart';
 import 'package:dr/theme.dart';
+import 'package:dr/ui/app_lock.dart';
 import 'package:dr/ui/grade_calculator.dart';
 import 'package:dr/ui/grades_chart_page.dart';
 import 'package:dr/ui/mini_window.dart';
@@ -111,6 +115,10 @@ Future<void> main(List<String> args) async {
       buildNumber: "Unknown",
     );
   }
+  // The language (#35) before the first text is built; the stored settings
+  // confirm or change it once they are loaded.
+  await applyRememberedLanguage();
+  await initializeDateFormatting();
   // The school calendar and notices fetched last time, in place before the
   // state is loaded (see remote_config.dart).
   await RemoteConfig.loadCached();
@@ -126,6 +134,14 @@ Future<void> main(List<String> args) async {
     middleware: middleware(),
   );
   runApp(RegisterApp(store: store));
+  // Planned absences (#30) that are due go out through the app's own
+  // connection while it is open.
+  startPlannedAbsenceTimer(
+    (path, args) => sendApiRequest(path, args: args),
+    ready: () => store.state.loginState.loggedIn && !store.state.noInternet,
+    onEntered: (_) => store.actions.absencesActions.load(),
+  );
+  unawaited(schedulePlannedAbsenceWakeups());
   WidgetsBinding.instance.addPostFrameCallback(
     (_) async {
       binding.allowFirstFrame();
@@ -173,102 +189,125 @@ class RegisterApp extends StatelessWidget {
         // recompute the theme (see DynamicThemeState.didUpdateWidget).
         child: StoreConnection<AppState, AppActions, String>(
           connect: (state) => state.settingsState.themePreset,
-          builder: (context, presetId, actions) => DynamicTheme(
-            data: (brightness, overridePlatform) {
-              TargetPlatform? platform;
-              if (overridePlatform && Platform.isAndroid) {
-                platform = TargetPlatform.iOS;
+          builder: (context, presetId, actions) =>
+              ValueListenableBuilder<String>(
+            valueListenable: languageSetting,
+            builder: (context, language, _) {
+              // #35: a changed language takes effect for every text built from
+              // now on; the widgets already built are built again.
+              if (applyLanguage(language)) {
+                WidgetsBinding.instance
+                    .addPostFrameCallback((_) => rebuildAllWidgets());
               }
-              return themePresetById(presetId).build(brightness, platform);
-            },
-            themedWidgetBuilder: (context, theme) => MaterialApp(
-              localizationsDelegates: const [
-                GlobalCupertinoLocalizations.delegate,
-                GlobalMaterialLocalizations.delegate,
-                GlobalWidgetsLocalizations.delegate,
-              ],
-              supportedLocales: const [
-                Locale("de"),
-              ],
-              navigatorKey: navigatorKey,
-              scaffoldMessengerKey: scaffoldMessengerKey,
-              initialRoute: "/",
-              onGenerateRoute: (RouteSettings settings) {
-                final List<String> pathElements = settings.name!.split("/");
-                if (pathElements[0] != "") return null;
-                switch (pathElements[1]) {
-                  case "":
-                    return MaterialPageRoute<void>(
-                      settings: settings,
-                      builder: (_) => HomePage(),
-                    );
-                  case "login":
-                    return MaterialPageRoute<void>(
-                      settings: settings,
-                      builder: (_) => LoginPage(),
-                    );
-                  case "request_pass_reset":
-                    return MaterialPageRoute<void>(
-                      settings: settings,
-                      builder: (_) => RequestPassResetContainer(),
-                    );
-                  case "pass_reset":
-                    return MaterialPageRoute<void>(
-                      settings: settings,
-                      builder: (_) => PassResetContainer(),
-                    );
-                  case "change_email":
-                    return MaterialPageRoute<void>(
-                      settings: settings,
-                      builder: (_) => ChangeEmailContainer(),
-                    );
-                  case "profile":
-                    return MaterialPageRoute<void>(
-                      settings: settings,
-                      builder: (_) => ProfileContainer(),
-                    );
-                  case "notifications":
-                    return MaterialPageRoute<void>(
-                      settings: settings,
-                      builder: (_) => NotificationPageContainer(),
-                      fullscreenDialog: true,
-                    );
-                  case "gradesChart":
-                    return MaterialPageRoute<void>(
-                      settings: settings,
-                      builder: (_) => const GradesChartPage(),
-                      fullscreenDialog: true,
-                    );
-                  case "gradeCalculator":
-                    return MaterialPageRoute<void>(
-                      settings: settings,
-                      builder: (_) => const GradeCalculator(),
-                      fullscreenDialog: true,
-                    );
-                  case "settings":
-                    return MaterialPageRoute<void>(
-                      settings: settings,
-                      builder: (_) => SettingsPageContainer(),
-                      fullscreenDialog: true,
-                    );
-                  default:
-                    throw Exception("Unknown Route ${pathElements[1]}");
-                }
-              },
-              theme: theme,
-              debugShowCheckedModeBanner: false,
-              // The mini window (Windows) lies over the app, which stays
-              // alive underneath so nothing is lost when going back.
-              builder: (context, child) => ValueListenableBuilder<bool>(
-                valueListenable: miniWindow,
-                builder: (context, mini, _) => Stack(
-                  children: [
-                    Offstage(offstage: mini, child: child),
-                    if (mini) const Positioned.fill(child: MiniWindowView()),
+              return DynamicTheme(
+                data: (brightness, overridePlatform) {
+                  TargetPlatform? platform;
+                  if (overridePlatform && Platform.isAndroid) {
+                    platform = TargetPlatform.iOS;
+                  }
+                  return themePresetById(presetId).build(brightness, platform);
+                },
+                themedWidgetBuilder: (context, theme) => MaterialApp(
+                  localizationsDelegates: const [
+                    GlobalCupertinoLocalizations.delegate,
+                    GlobalMaterialLocalizations.delegate,
+                    GlobalWidgetsLocalizations.delegate,
                   ],
+                  locale: Locale(currentLanguage),
+                  supportedLocales: const [
+                    Locale("de"),
+                    Locale("en"),
+                    Locale("it"),
+                  ],
+                  navigatorKey: navigatorKey,
+                  scaffoldMessengerKey: scaffoldMessengerKey,
+                  initialRoute: "/",
+                  onGenerateRoute: (RouteSettings settings) {
+                    final List<String> pathElements = settings.name!.split("/");
+                    if (pathElements[0] != "") return null;
+                    switch (pathElements[1]) {
+                      case "":
+                        return MaterialPageRoute<void>(
+                          settings: settings,
+                          builder: (_) => HomePage(),
+                        );
+                      case "login":
+                        return MaterialPageRoute<void>(
+                          settings: settings,
+                          builder: (_) => LoginPage(),
+                        );
+                      case "request_pass_reset":
+                        return MaterialPageRoute<void>(
+                          settings: settings,
+                          builder: (_) => RequestPassResetContainer(),
+                        );
+                      case "pass_reset":
+                        return MaterialPageRoute<void>(
+                          settings: settings,
+                          builder: (_) => PassResetContainer(),
+                        );
+                      case "change_email":
+                        return MaterialPageRoute<void>(
+                          settings: settings,
+                          builder: (_) => ChangeEmailContainer(),
+                        );
+                      case "profile":
+                        return MaterialPageRoute<void>(
+                          settings: settings,
+                          builder: (_) => ProfileContainer(),
+                        );
+                      case "notifications":
+                        return MaterialPageRoute<void>(
+                          settings: settings,
+                          builder: (_) => NotificationPageContainer(),
+                          fullscreenDialog: true,
+                        );
+                      case "gradesChart":
+                        return MaterialPageRoute<void>(
+                          settings: settings,
+                          builder: (_) => const GradesChartPage(),
+                          fullscreenDialog: true,
+                        );
+                      case "gradeCalculator":
+                        return MaterialPageRoute<void>(
+                          settings: settings,
+                          builder: (_) => const GradeCalculator(),
+                          fullscreenDialog: true,
+                        );
+                      case "settings":
+                        return MaterialPageRoute<void>(
+                          settings: settings,
+                          builder: (_) => SettingsPageContainer(),
+                          fullscreenDialog: true,
+                        );
+                      default:
+                        throw Exception("Unknown Route ${pathElements[1]}");
+                    }
+                  },
+                  theme: theme,
+                  debugShowCheckedModeBanner: false,
+                  // The mini window (Windows) lies over the app, which stays
+                  // alive underneath so nothing is lost when going back.
+                  builder: (context, child) {
+                    Widget app = ValueListenableBuilder<bool>(
+                      valueListenable: miniWindow,
+                      builder: (context, mini, _) => Stack(
+                        children: [
+                          Offstage(offstage: mini, child: child),
+                          if (mini)
+                            const Positioned.fill(child: MiniWindowView()),
+                        ],
+                      ),
+                    );
+                    // The glass design (#38) needs its light under everything.
+                    if (themePresetById(presetId).glass) {
+                      app = GlassBackdrop(child: app);
+                    }
+                    return AppLockGate(child: app);
+                  },
                 ),
-              ),
-            ),
+              );
+            },
           ),
         ),
       ),

@@ -15,6 +15,7 @@
 // You should have received a copy of the GNU General Public License
 // along with digitales_register.  If not, see <http://www.gnu.org/licenses/>.
 
+import 'package:dr/i18n.dart';
 import 'package:dr/ui/current_lesson.dart';
 import 'package:dr/container/calendar_container.dart';
 import 'package:dr/container/calendar_detail_container.dart';
@@ -258,7 +259,7 @@ class _CalendarState extends State<Calendar> with TickerProviderStateMixin {
                   children: [
                     Scaffold(
                       appBar: ResponsiveAppBar(
-                        title: const PageTitle("Kalender"),
+                        title: PageTitle(tr("Kalender")),
                         actions: <Widget>[
                           if (toMonday(now) != widget.vm.currentMonday)
                             TextButton(
@@ -269,8 +270,8 @@ class _CalendarState extends State<Calendar> with TickerProviderStateMixin {
                                     const EdgeInsets.symmetric(horizontal: 16),
                               ),
                               onPressed: _goToCurrentWeek,
-                              child: const Text(
-                                "Aktuelle Woche",
+                              child: Text(
+                                tr("Aktuelle Woche"),
                               ),
                             ),
                         ],
@@ -339,7 +340,7 @@ class _CalendarState extends State<Calendar> with TickerProviderStateMixin {
                                             ],
                                           )
                                         : widget.vm.noInternet
-                                            ? const Text("Wähle ein Datum")
+                                            ? Text(tr("Wähle ein Datum"))
                                             : const CircularProgressIndicator(),
                                   ),
                                 ),
@@ -472,11 +473,11 @@ class EditNickBar extends StatelessWidget {
                       padding: const EdgeInsets.symmetric(horizontal: 8),
                       child: TextButton(
                         onPressed: onShowEditNicks,
-                        child: const Row(
+                        child: Row(
                           children: [
                             Padding(
                               padding: EdgeInsets.symmetric(horizontal: 8),
-                              child: Text("Kürzel bearbeiten"),
+                              child: Text(tr("Kürzel bearbeiten")),
                             ),
                             Spacer(),
                           ],
@@ -513,7 +514,7 @@ class _ExamDensityBadge extends StatelessWidget {
   Widget build(BuildContext context) {
     final color = Theme.of(context).colorScheme.error;
     return Tooltip(
-      message: "$count Prüfungen in dieser Woche",
+      message: tr("{0} Prüfungen in dieser Woche", [count]),
       child: Container(
         margin: const EdgeInsets.only(left: 8),
         padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 1),

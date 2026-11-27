@@ -15,6 +15,7 @@
 // You should have received a copy of the GNU General Public License
 // along with digitales_register.  If not, see <http://www.gnu.org/licenses/>.
 
+import 'package:dr/i18n.dart';
 import 'dart:convert';
 
 import 'package:badges/badges.dart' as badge;
@@ -42,6 +43,8 @@ class MessagesPage extends StatelessWidget {
   final void Function(MessageAttachmentFile message) onSaveFileAs;
   final void Function(MessageAttachmentFile message) onCopyFile;
   final void Function(Message message) onMarkAsRead;
+  final void Function(Message message) onArchive;
+  final void Function(Message message, String response) onReply;
   final VoidCallback onMessageSent;
 
   const MessagesPage({
@@ -53,65 +56,165 @@ class MessagesPage extends StatelessWidget {
     required this.onSaveFileAs,
     required this.onCopyFile,
     required this.onMarkAsRead,
+    required this.onArchive,
+    required this.onReply,
     required this.onMessageSent,
   });
+
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: const ResponsiveAppBar(
-        title: PageTitle("Mitteilungen"),
-      ),
-      floatingActionButton: composeEnabled
-          ? FloatingActionButton.extended(
-              onPressed: () async {
-                if (await showComposeMessage(context)) onMessageSent();
-              },
-              icon: const Icon(Icons.edit),
-              label: const Text("Schreiben"),
-            )
-          : null,
-      body: state == null
-          ? noInternet
-              ? const NoInternet()
-              : const Center(child: CircularProgressIndicator())
-          : LastFetchedOverlay(
-              lastFetched: state!.lastFetched,
-              noInternet: noInternet,
-              child: Stack(
-                children: <Widget>[
-                  AnimatedLinearProgressIndicator(
-                    show: state!.showMessage != null &&
-                        !state!.messages.any((m) => m.id == state!.showMessage),
+    return DefaultTabController(
+      length: MessageFolder.values.length,
+      child: Scaffold(
+        appBar: ResponsiveAppBar(
+          title: PageTitle(tr("Mitteilungen")),
+        ),
+        floatingActionButton: composeEnabled
+            ? FloatingActionButton.extended(
+                onPressed: () async {
+                  if (await showComposeMessage(context)) onMessageSent();
+                },
+                icon: const Icon(Icons.edit),
+                label: Text(tr("Schreiben")),
+              )
+            : null,
+        body: state == null
+            ? noInternet
+                ? const NoInternet()
+                : const Center(child: CircularProgressIndicator())
+            : Column(
+                children: [
+                  // In the body rather than the app bar: ResponsiveAppBar has
+                  // no `bottom`, and the page should not grow a second bar.
+                  Material(
+                    color: Theme.of(context).colorScheme.surface,
+                    child: TabBar(
+                      isScrollable: true,
+                      tabAlignment: TabAlignment.start,
+                      labelColor: Theme.of(context).colorScheme.secondary,
+                      unselectedLabelColor:
+                          Theme.of(context).textTheme.bodyMedium?.color,
+                      tabs: [
+                        for (final folder in MessageFolder.values)
+                          Tab(
+                            child: Row(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                Icon(folder.icon, size: 18),
+                                const SizedBox(width: 6),
+                                Text(_tabLabel(folder)),
+                              ],
+                            ),
+                          ),
+                      ],
+                    ),
                   ),
-                  if (state!.messages.isEmpty)
-                    Center(
-                      child: Text(
-                        "Noch keine Mitteilungen",
-                        style: Theme.of(context).textTheme.headlineMedium,
-                        textAlign: TextAlign.center,
+                  Expanded(
+                    child: LastFetchedOverlay(
+                      lastFetched: state!.lastFetched,
+                      noInternet: noInternet,
+                      child: Stack(
+                        children: <Widget>[
+                          AnimatedLinearProgressIndicator(
+                            show: state!.showMessage != null &&
+                                !state!.messages
+                                    .any((m) => m.id == state!.showMessage),
+                          ),
+                          TabBarView(
+                            children: [
+                              for (final folder in MessageFolder.values)
+                                _folderList(context, folder),
+                            ],
+                          ),
+                        ],
                       ),
                     ),
-                  ListView.builder(
-                    itemCount: state!.messages.length,
-                    itemBuilder: (context, i) {
-                      return MessageWidget(
-                        message: state!.messages[i],
-                        onOpenFile: onOpenFile,
-                        onSaveFileAs: onSaveFileAs,
-                        onCopyFile: onCopyFile,
-                        onMarkAsRead: onMarkAsRead,
-                        noInternet: noInternet,
-                        expand: state!.messages[i].id == state!.showMessage,
-                        composeEnabled: composeEnabled,
-                        onMessageSent: onMessageSent,
-                      );
-                    },
                   ),
                 ],
               ),
-            ),
+      ),
     );
   }
+
+  String _tabLabel(MessageFolder folder) {
+    final unread = state!.messages.where(folder.contains).where((m) => m.isNew);
+    return unread.isEmpty ? folder.label : "${folder.label} (${unread.length})";
+  }
+
+  Widget _folderList(BuildContext context, MessageFolder folder) {
+    final messages = state!.messages.where(folder.contains).toList();
+    if (messages.isEmpty) {
+      return Center(
+        child: Padding(
+          padding: const EdgeInsets.all(24),
+          child: Text(
+            folder.emptyText,
+            style: Theme.of(context).textTheme.headlineSmall,
+            textAlign: TextAlign.center,
+          ),
+        ),
+      );
+    }
+    return ListView.builder(
+      // Room for the floating button over the last message.
+      padding: const EdgeInsets.only(bottom: 80),
+      itemCount: messages.length,
+      itemBuilder: (context, i) {
+        return MessageWidget(
+          key: ValueKey(messages[i].id),
+          message: messages[i],
+          onOpenFile: onOpenFile,
+          onSaveFileAs: onSaveFileAs,
+          onCopyFile: onCopyFile,
+          onMarkAsRead: onMarkAsRead,
+          onArchive: onArchive,
+          onReply: onReply,
+          noInternet: noInternet,
+          expand: messages[i].id == state!.showMessage,
+          composeEnabled: composeEnabled,
+          onMessageSent: onMessageSent,
+        );
+      },
+    );
+  }
+}
+
+/// The tabs of the messages page (#37), as on the register's website.
+enum MessageFolder {
+  all,
+  received,
+  sent,
+  archived;
+
+  String get label => switch (this) {
+        all => tr("Alle"),
+        received => tr("Empfangen"),
+        sent => tr("Gesendet"),
+        archived => tr("Archiviert"),
+      };
+
+  IconData get icon => switch (this) {
+        all => Icons.all_inbox_outlined,
+        received => Icons.move_to_inbox_outlined,
+        sent => Icons.outbox_outlined,
+        archived => Icons.archive_outlined,
+      };
+
+  String get emptyText => switch (this) {
+        all => tr("Noch keine Mitteilungen"),
+        received => tr("Keine empfangenen Mitteilungen"),
+        sent => tr("Du hast noch keine Mitteilungen geschrieben"),
+        archived => tr("Nichts im Archiv"),
+      };
+
+  /// "Alle" leaves the archive out, like the website does: archiving is how
+  /// one gets a message out of the way.
+  bool contains(Message m) => switch (this) {
+        all => !m.archived,
+        received => !m.archived && m.incoming,
+        sent => !m.archived && m.outgoing,
+        archived => m.archived,
+      };
 }
 
 class MessageWidget extends StatefulWidget {
@@ -120,6 +223,8 @@ class MessageWidget extends StatefulWidget {
   final void Function(MessageAttachmentFile message) onSaveFileAs;
   final void Function(MessageAttachmentFile message) onCopyFile;
   final void Function(Message message) onMarkAsRead;
+  final void Function(Message message)? onArchive;
+  final void Function(Message message, String response)? onReply;
   final bool noInternet;
   final bool expand;
 
@@ -135,6 +240,8 @@ class MessageWidget extends StatefulWidget {
     required this.onCopyFile,
     required this.noInternet,
     required this.onMarkAsRead,
+    this.onArchive,
+    this.onReply,
     required this.expand,
     required this.composeEnabled,
     required this.onMessageSent,
@@ -188,7 +295,7 @@ class _MessageWidgetState extends State<MessageWidget> {
               badgeContent: Text(
                 // A message that was opened but still waits for an answer or a
                 // signature stays flagged - saying "neu" would be misleading.
-                widget.message.needsAction ? "offen" : "neu",
+                widget.message.needsAction ? tr("offen") : tr("neu"),
                 style: const TextStyle(color: Colors.white),
               ),
             )
@@ -215,27 +322,35 @@ class _MessageWidgetState extends State<MessageWidget> {
                     Text.rich(
                       TextSpan(
                         children: [
-                          const TextSpan(
-                            text: "Gesendet: ",
+                          TextSpan(
+                            text: tr("Gesendet: "),
                             style: TextStyle(fontWeight: FontWeight.bold),
                           ),
                           TextSpan(
                               text:
                                   "${DateFormat("d.M.yy H:mm").format(widget.message.timeSent)}\n"),
-                          const TextSpan(
-                            text: "Von: ",
+                          TextSpan(
+                            text: tr("Von: "),
                             style: TextStyle(fontWeight: FontWeight.bold),
                           ),
                           TextSpan(text: "${widget.message.fromName}\n"),
-                          const TextSpan(
-                            text: "An: ",
+                          TextSpan(
+                            text: tr("An: "),
                             style: TextStyle(fontWeight: FontWeight.bold),
                           ),
                           TextSpan(text: widget.message.recipientString)
                         ],
                       ),
                     ),
-                    if (widget.message.needsAction)
+                    if (widget.message.historyString?.isNotEmpty ?? false)
+                      Padding(
+                        padding: const EdgeInsets.only(top: 8),
+                        child: Text(
+                          widget.message.historyString!,
+                          style: const TextStyle(fontStyle: FontStyle.italic),
+                        ),
+                      ),
+                    if (widget.message.needsAction && !widget.message.canReply)
                       Padding(
                         padding: const EdgeInsets.only(top: 8),
                         child: Row(
@@ -247,10 +362,12 @@ class _MessageWidgetState extends State<MessageWidget> {
                               child: Text(
                                 widget.message.responseRequired &&
                                         widget.message.response == null
-                                    ? "Diese Mitteilung erwartet eine Antwort. "
-                                        "Bitte über die Website beantworten."
-                                    : "Diese Mitteilung muss noch unterschrieben "
-                                        "werden. Bitte über die Website erledigen.",
+                                    ? tr(
+                                        "Diese Mitteilung erwartet eine Antwort. "
+                                        "Bitte über die Website beantworten.")
+                                    : tr(
+                                        "Diese Mitteilung muss noch unterschrieben "
+                                        "werden. Bitte über die Website erledigen."),
                                 style: Theme.of(context).textTheme.bodySmall,
                               ),
                             ),
@@ -266,8 +383,8 @@ class _MessageWidgetState extends State<MessageWidget> {
                 const Divider(),
                 Text(
                   widget.message.attachments.length > 1
-                      ? "Anhänge:"
-                      : "Anhang:",
+                      ? tr("Anhänge:")
+                      : tr("Anhang:"),
                   style: const TextStyle(fontWeight: FontWeight.bold),
                 ),
               ],
@@ -288,30 +405,80 @@ class _MessageWidgetState extends State<MessageWidget> {
                     ),
                   ]
               ].intersperse(const Divider()),
-              if (widget.composeEnabled) ...[
+              if (widget.message.canReply && widget.onReply != null) ...[
                 const Divider(),
+                Text(
+                  tr("Diese Mitteilung erwartet eine Antwort:"),
+                  style: Theme.of(context).textTheme.bodySmall,
+                ),
+                const SizedBox(height: 6),
                 Wrap(
-                  spacing: 8,
+                  spacing: 12,
+                  runSpacing: 8,
                   children: [
-                    if (widget.message.fromUserId != null)
-                      TextButton.icon(
-                        onPressed: () => _compose(ComposeMode.reply),
-                        icon: const Icon(Icons.reply, size: 20),
-                        label: const Text("Antworten"),
-                      ),
-                    TextButton.icon(
-                      onPressed: () => _compose(ComposeMode.forward),
-                      icon: const Icon(Icons.forward, size: 20),
-                      label: const Text("Weiterleiten"),
+                    FilledButton.icon(
+                      style: FilledButton.styleFrom(
+                          backgroundColor: Colors.green.shade700),
+                      onPressed: widget.noInternet || widget.message.replying
+                          ? null
+                          : () => widget.onReply!(widget.message, "agree"),
+                      icon: const Icon(Icons.check),
+                      label: Text(tr("Stimme zu")),
                     ),
-                    TextButton.icon(
-                      onPressed: _share,
-                      icon: const Icon(Icons.ios_share, size: 20),
-                      label: const Text("Teilen / Drucken"),
+                    FilledButton.icon(
+                      style: FilledButton.styleFrom(
+                          backgroundColor: Theme.of(context).colorScheme.error),
+                      onPressed: widget.noInternet || widget.message.replying
+                          ? null
+                          : () => widget.onReply!(widget.message, "not_agree"),
+                      icon: const Icon(Icons.close),
+                      label: Text(tr("Stimme nicht zu")),
                     ),
                   ],
                 ),
               ],
+              const Divider(),
+              Wrap(
+                spacing: 8,
+                children: [
+                  if (widget.composeEnabled &&
+                      widget.message.fromUserId != null &&
+                      !widget.message.outgoing)
+                    TextButton.icon(
+                      onPressed: () => _compose(ComposeMode.reply),
+                      icon: const Icon(Icons.reply, size: 20),
+                      label: Text(tr("Antworten")),
+                    ),
+                  if (widget.composeEnabled)
+                    TextButton.icon(
+                      onPressed: () => _compose(ComposeMode.forward),
+                      icon: const Icon(Icons.forward, size: 20),
+                      label: Text(tr("Weiterleiten")),
+                    ),
+                  TextButton.icon(
+                    onPressed: _share,
+                    icon: const Icon(Icons.ios_share, size: 20),
+                    label: Text(tr("Teilen / Drucken")),
+                  ),
+                  if (widget.onArchive != null &&
+                      (widget.message.canArchive ||
+                          widget.message.canUnarchive))
+                    TextButton.icon(
+                      onPressed: widget.noInternet || widget.message.archiving
+                          ? null
+                          : () => widget.onArchive!(widget.message),
+                      icon: Icon(
+                        widget.message.archived
+                            ? Icons.unarchive_outlined
+                            : Icons.archive_outlined,
+                        size: 20,
+                      ),
+                      label: Text(widget.message.archived
+                          ? tr("Wiederherstellen")
+                          : tr("Archivieren")),
+                    ),
+                ],
+              ),
             ],
           ),
         ),
@@ -331,10 +498,10 @@ class _MessageWidgetState extends State<MessageWidget> {
     final body = StringBuffer()
       ..writeln(widget.message.subject)
       ..writeln()
-      ..writeln("Von: ${widget.message.fromName}")
-      ..writeln("An: ${widget.message.recipientString}")
-      ..writeln(
-          "Gesendet: ${DateFormat("d.M.yy H:mm").format(widget.message.timeSent)}")
+      ..writeln(tr("Von: {0}", [widget.message.fromName]))
+      ..writeln(tr("An: {0}", [widget.message.recipientString]))
+      ..writeln(tr("Gesendet: {0}",
+          [DateFormat("d.M.yy H:mm").format(widget.message.timeSent)]))
       ..writeln()
       ..writeln(plainTextOfMessage(widget.message.text));
     await shareText(

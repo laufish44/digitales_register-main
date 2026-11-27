@@ -19,6 +19,7 @@
 /// tests and how the grades went — also as a picture to share.
 library;
 
+import 'package:dr/i18n.dart';
 import 'dart:io';
 import 'dart:ui' as ui;
 
@@ -36,7 +37,9 @@ import 'package:flutter/rendering.dart';
 import 'package:flutter_built_redux/flutter_built_redux.dart';
 import 'package:path_provider/path_provider.dart';
 
-const _months = [
+List<String> get _months => [for (final m in _monthsDe) tr(m)];
+
+const _monthsDe = [
   "Jän",
   "Feb",
   "Mär",
@@ -218,7 +221,7 @@ class _YearReviewPageState extends State<YearReviewPage> {
       final result = await saveFileAs(file.path, suggestedName: name);
       if (result.message != null) showSnackBar(result.message!);
     } catch (e) {
-      showSnackBar("Das Bild konnte nicht erstellt werden.");
+      showSnackBar(tr("Das Bild konnte nicht erstellt werden."));
     } finally {
       if (mounted) setState(() => _saving = false);
     }
@@ -228,10 +231,12 @@ class _YearReviewPageState extends State<YearReviewPage> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text("Schuljahr im Rückblick"),
+        title: Text(tr("Schuljahr im Rückblick")),
         actions: [
           IconButton(
-            tooltip: hasSaveAsDialog ? "Als Bild speichern" : "Als Bild teilen",
+            tooltip: hasSaveAsDialog
+                ? tr("Als Bild speichern")
+                : tr("Als Bild teilen"),
             icon: _saving
                 ? const SizedBox(
                     width: 20,
@@ -274,19 +279,24 @@ class _ReviewCard extends StatelessWidget {
     final subjects = review.subjects;
     final tiles = <(String, String, IconData)>[
       if (review.overall != null)
-        ("Gesamtschnitt", _g(review.overall!), Icons.star_outline),
-      ("Noten", "${review.gradeCount}", Icons.format_list_numbered),
-      ("Tests", "${review.tests}", Icons.assignment_outlined),
-      if (review.lessons > 0) ("Stunden", "${review.lessons}", Icons.schedule),
+        (tr("Gesamtschnitt"), _g(review.overall!), Icons.star_outline),
+      (tr("Noten"), "${review.gradeCount}", Icons.format_list_numbered),
+      (tr("Tests"), "${review.tests}", Icons.assignment_outlined),
+      if (review.lessons > 0)
+        (tr("Stunden"), "${review.lessons}", Icons.schedule),
       if (review.missedLessons != null)
         (
-          "Gefehlt",
+          tr("Gefehlt"),
           "${review.missedLessons} h"
               "${review.missedShare == null ? "" : " · ${review.missedShare!.replaceAll(".", ",")} %"}",
           Icons.event_busy
         ),
       if (review.bestGrade != null)
-        ("Beste Note", _g(review.bestGrade!.toDouble()), Icons.emoji_events),
+        (
+          tr("Beste Note"),
+          _g(review.bestGrade!.toDouble()),
+          Icons.emoji_events
+        ),
     ];
 
     return Container(
@@ -305,7 +315,7 @@ class _ReviewCard extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text("Schuljahr ${review.schoolYear}",
+            Text(tr("Schuljahr {0}", [review.schoolYear]),
                 style: theme.textTheme.headlineSmall?.copyWith(
                     fontWeight: FontWeight.bold,
                     color: scheme.onPrimaryContainer)),
@@ -341,19 +351,19 @@ class _ReviewCard extends StatelessWidget {
               const SizedBox(height: 16),
               _Highlight(
                 icon: Icons.trending_up,
-                label: "Bestes Fach",
+                label: tr("Bestes Fach"),
                 value: "${subjects.first.$1} · ${_g(subjects.first.$2)}",
               ),
               if (subjects.length > 1)
                 _Highlight(
                   icon: Icons.trending_down,
-                  label: "Schwächstes Fach",
+                  label: tr("Schwächstes Fach"),
                   value: "${subjects.last.$1} · ${_g(subjects.last.$2)}",
                 ),
             ],
             if (review.perMonth.length > 1) ...[
               const SizedBox(height: 16),
-              Text("Notenverlauf",
+              Text(tr("Notenverlauf"),
                   style: theme.textTheme.titleMedium
                       ?.copyWith(color: scheme.onPrimaryContainer)),
               const SizedBox(height: 8),
@@ -396,8 +406,8 @@ class _ReviewCard extends StatelessWidget {
             const SizedBox(height: 12),
             Align(
               alignment: Alignment.centerRight,
-              child:
-                  Text("Digitales Register", style: theme.textTheme.labelSmall),
+              child: Text(tr("Digitales Register"),
+                  style: theme.textTheme.labelSmall),
             ),
           ],
         ),

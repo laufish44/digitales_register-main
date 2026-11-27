@@ -15,6 +15,7 @@
 // You should have received a copy of the GNU General Public License
 // along with digitales_register.  If not, see <http://www.gnu.org/licenses/>.
 
+import 'package:dr/i18n.dart';
 import 'package:built_collection/built_collection.dart';
 import 'package:charts_flutter/flutter.dart' as charts;
 import 'package:dr/app_state.dart';
@@ -329,7 +330,7 @@ class SelectionWidget extends StatelessWidget {
                     color: Colors.black,
                   ),
                   child: Text(
-                    DateFormat.MMMMd("de").format(date!),
+                    DateFormat.MMMMd(dateLocale).format(date!),
                     style: const TextStyle(color: Colors.white),
                   ),
                 ),
@@ -367,8 +368,8 @@ class SelectionWidget extends StatelessWidget {
                 borderRadius: BorderRadius.circular(4),
                 color: Colors.grey.shade700,
               ),
-              child: const Text(
-                "Tippe auf das Diagramm, um Details zu sehen",
+              child: Text(
+                tr("Tippe auf das Diagramm, um Details zu sehen"),
                 style: TextStyle(color: Colors.white),
               ),
             ),

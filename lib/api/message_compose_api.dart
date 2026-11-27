@@ -36,6 +36,7 @@
 /// it is worth persisting.
 library;
 
+import 'package:dr/i18n.dart';
 import 'dart:convert';
 import 'dart:io';
 import 'dart:developer';
@@ -59,7 +60,7 @@ class RecipientGroup {
       final value = raw[key];
       if (value is String && value.trim().isNotEmpty) return value;
     }
-    return id?.toString() ?? "Unbekannt";
+    return id?.toString() ?? tr("Unbekannt");
   }
 
   /// An extra line of context, e.g. the class or the role.
@@ -89,7 +90,7 @@ class RecipientDetailGroup {
       final value = raw[key];
       if (value is String && value.trim().isNotEmpty) return value;
     }
-    return "Empfänger";
+    return tr("Empfänger");
   }
 
   /// The group, with the current selection written back into it.
@@ -113,7 +114,7 @@ class RecipientDetail {
       final value = raw[key];
       if (value is String && value.trim().isNotEmpty) return value;
     }
-    return raw["id"]?.toString() ?? "Unbekannt";
+    return raw["id"]?.toString() ?? tr("Unbekannt");
   }
 
   Map<dynamic, dynamic> toJson() => {...raw, "selected": selected};
@@ -134,7 +135,7 @@ class MessageSendType {
       final value = raw[key];
       if (value is String && value.trim().isNotEmpty) return value;
     }
-    return typeId?.toString() ?? "Standard";
+    return typeId?.toString() ?? tr("Standard");
   }
 }
 
@@ -151,7 +152,7 @@ class MessagePermission {
       final value = raw[key];
       if (value is String && value.trim().isNotEmpty) return value;
     }
-    return id?.toString() ?? "Standard";
+    return id?.toString() ?? tr("Standard");
   }
 }
 
@@ -237,16 +238,16 @@ class MessageComposeApi {
     );
     final map = getMap(response);
     if (map == null)
-      return (attachment: null, error: "Keine Antwort vom Server");
+      return (attachment: null, error: tr("Keine Antwort vom Server"));
     if (map["error"] != null) {
       return (
         attachment: null,
-        error: getString(map["message"]) ?? "Hochladen abgelehnt",
+        error: getString(map["message"]) ?? tr("Hochladen abgelehnt"),
       );
     }
     final id = getInt(map["submissionId"]);
     if (id == null || id == 0) {
-      return (attachment: null, error: "Hochladen fehlgeschlagen");
+      return (attachment: null, error: tr("Hochladen fehlgeschlagen"));
     }
     return (
       attachment: MessageAttachmentDraft.uploaded(
@@ -291,13 +292,13 @@ class MessageComposeApi {
       },
     );
     final map = getMap(response);
-    if (map == null) return "Keine Antwort vom Server";
+    if (map == null) return tr("Keine Antwort vom Server");
     if (map["success"] == true) return null;
     final error = getString(map["error"]);
     log("sendMessage failed: $error");
     return error == null
-        ? "Die Mitteilung konnte nicht gesendet werden"
-        : "Die Mitteilung wurde abgelehnt ($error)";
+        ? tr("Die Mitteilung konnte nicht gesendet werden")
+        : tr("Die Mitteilung wurde abgelehnt ({0})", [error]);
   }
 }
 

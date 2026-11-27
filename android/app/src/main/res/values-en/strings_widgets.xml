@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The widget picker in English (#35). Android picks it by the system language. -->
+<resources>
+    <string name="widget_name_today">Today</string>
+    <string name="widget_desc_today">Today's tests, homework and lessons</string>
+    <string name="widget_name_tomorrow">Tomorrow</string>
+    <string name="widget_desc_tomorrow">What is coming up tomorrow, with the timetable</string>
+    <string name="widget_name_upcoming">Coming up</string>
+    <string name="widget_desc_upcoming">Everything of the next weeks with a day countdown</string>
+    <string name="widget_name_exams">Tests</string>
+    <string name="widget_desc_exams">The next tests and exams</string>
+    <string name="widget_name_homework">Homework</string>
+    <string name="widget_desc_homework">Open homework</string>
+    <string name="widget_name_reminders">Reminders</string>
+    <string name="widget_desc_reminders">Your own reminders</string>
+    <string name="widget_name_week">Week</string>
+    <string name="widget_desc_week">Monday to Friday at a glance</string>
+    <string name="widget_name_timetable_today">Timetable today</string>
+    <string name="widget_desc_timetable_today">Today's lessons with room and time</string>
+    <string name="widget_name_timetable_tomorrow">Timetable tomorrow</string>
+    <string name="widget_desc_timetable_tomorrow">Tomorrow's lessons</string>
+    <string name="widget_name_next_lesson">Next lesson</string>
+    <string name="widget_desc_next_lesson">Which subject is on now or next</string>
+    <string name="widget_name_grades_subjects">Grades by subject</string>
+    <string name="widget_desc_grades_subjects">Average per subject, weakest first</string>
+    <string name="widget_name_grades_recent">Latest grades</string>
+    <string name="widget_desc_grades_recent">The newest grades</string>
+    <string name="widget_name_average">Grade average</string>
+    <string name="widget_desc_average">Overall average with trend</string>
+    <string name="widget_name_next_exam">Next test</string>
+    <string name="widget_desc_next_exam">Countdown to the next test</string>
+    <string name="widget_name_absences">Absences</string>
+    <string name="widget_desc_absences">Share of missed lessons according to the register</string>
+    <string name="widget_name_absence_budget">Still allowed</string>
+    <string name="widget_desc_absence_budget">How many lessons you can still miss</string>
+    <string name="widget_name_holidays">Holiday countdown</string>
+    <string name="widget_desc_holidays">Days until the next holidays</string>
+    <string name="widget_name_school_end">End of school</string>
+    <string name="widget_desc_school_end">Days until the last school day</string>
+    <string name="widget_name_messages">Messages</string>
+    <string name="widget_desc_messages">Unread messages</string>
+    <string name="widget_name_unread">Unread</string>
+    <string name="widget_desc_unread">Number of unread messages</string>
+    <string name="widget_name_overview">Overview</string>
+    <string name="widget_desc_overview">Average, absences, next test and messages</string>
+</resources>

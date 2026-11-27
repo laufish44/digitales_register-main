@@ -59,6 +59,7 @@ class SidebarContainer extends StatelessWidget {
           showGrades: actions.routingActions.showGrades.call,
           showMessages: actions.routingActions.showMessages.call,
           showStatistics: actions.routingActions.showStatistics.call,
+          showMore: actions.routingActions.showMore.call,
           showSettings: actions.routingActions.showSettings.call,
           otherAccounts: state.otherAccounts.toList(),
           selectAccount: actions.loginActions.selectAccount.call,

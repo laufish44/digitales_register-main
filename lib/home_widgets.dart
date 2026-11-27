@@ -44,6 +44,7 @@ import 'package:dr/utc_date_time.dart';
 import 'package:dr/util.dart' as util;
 import 'package:dr/util.dart' show gradeAverageFormat;
 import 'package:dr/widgets/dashboard_widgets.dart';
+import 'package:dr/widgets/native_texts.dart';
 import 'package:flutter/services.dart';
 import 'package:path_provider/path_provider.dart';
 
@@ -122,6 +123,8 @@ Map<String, Object?> homeWidgetSnapshot(
     "v": homeWidgetSnapshotVersion,
     "loggedIn": loggedIn,
     "generated": DateTime.now().toIso8601String(),
+    // The widgets' own texts in the app's language (#35, native_texts.dart).
+    "i18n": nativeWidgetTranslations(),
     "days": days,
     "upcoming": [
       for (final e in upcoming.take(40))

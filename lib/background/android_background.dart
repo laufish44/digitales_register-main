@@ -34,9 +34,11 @@ import 'dart:ui';
 
 import 'package:android_alarm_manager_plus/android_alarm_manager_plus.dart';
 import 'package:dr/background/credentials.dart';
+import 'package:dr/i18n.dart';
 import 'package:dr/notifications/notification_service.dart';
 import 'package:dr/notifications/notification_store.dart';
 import 'package:dr/notifications/register_api.dart';
+import 'package:dr/planned_absences_runner.dart';
 import 'package:flutter/widgets.dart';
 
 /// How often the system wakes us.
@@ -103,6 +105,8 @@ Future<void> androidBackgroundCheck() async {
   // The isolate is a fresh one: it has no plugins registered and no binding.
   WidgetsFlutterBinding.ensureInitialized();
   DartPluginRegistrant.ensureInitialized();
+  // The notifications speak the app's language (#35).
+  await applyRememberedLanguage();
 
   RegisterApi? api;
   try {
@@ -124,6 +128,9 @@ Future<void> androidBackgroundCheck() async {
       log("background check: login failed");
       return;
     }
+
+    // A planned absence whose exact alarm was missed (#30).
+    await runDuePlannedAbsences(api);
 
     final unread = await api.unreadNotifications();
     if (unread == null) {
