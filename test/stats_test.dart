@@ -360,7 +360,8 @@ void main() {
           _future(startDay: 10, endDay: 10, startHour: 1, endHour: 8)
         ],
       );
-      expect(mark, AbsenceMark.notJustified);
+      // Not yet justified is orange since 10.0.0, apart from red.
+      expect(mark, AbsenceMark.pending);
     });
 
     test("distinguishes justified from not yet justified", () {
@@ -401,7 +402,8 @@ void main() {
         ],
         futureAbsences: const [],
       );
-      expect(mark, AbsenceMark.notJustified);
+      // Not yet justified is orange since 10.0.0, apart from red.
+      expect(mark, AbsenceMark.pending);
     });
   });
 }
