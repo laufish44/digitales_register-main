@@ -130,7 +130,7 @@ Future<void> androidBackgroundCheck() async {
     }
 
     // A planned absence whose exact alarm was missed (#30).
-    await runDuePlannedAbsences(api);
+    await syncAndRunPlannedAbsences(api);
 
     final unread = await api.unreadNotifications();
     if (unread == null) {

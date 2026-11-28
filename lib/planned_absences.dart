@@ -60,6 +60,7 @@ class PlannedAbsence {
     this.attempts = 0,
     this.lastError,
     this.lastAttempt,
+    this.remoteId,
   });
 
   final String id;
@@ -85,6 +86,10 @@ class PlannedAbsence {
 
   /// When the last try failed; the next one waits five minutes.
   final DateTime? lastAttempt;
+
+  /// The invisible reminder in the register that carries this plan to the
+  /// other devices (planned_absence_sync.dart); null until it is written.
+  final int? remoteId;
 
   bool get isDue =>
       autoEnter &&
@@ -116,6 +121,8 @@ class PlannedAbsence {
     String? lastError,
     bool? autoEnter,
     DateTime? lastAttempt,
+    int? remoteId,
+    bool clearRemote = false,
   }) =>
       PlannedAbsence(
         id: id,
@@ -130,6 +137,7 @@ class PlannedAbsence {
         attempts: attempts ?? this.attempts,
         lastError: lastError,
         lastAttempt: lastAttempt ?? this.lastAttempt,
+        remoteId: clearRemote ? null : remoteId ?? this.remoteId,
       );
 
   Map<String, Object?> toJson() => {
@@ -145,6 +153,7 @@ class PlannedAbsence {
         "attempts": attempts,
         if (lastError != null) "error": lastError,
         if (lastAttempt != null) "lastAttempt": lastAttempt!.toIso8601String(),
+        if (remoteId != null) "rid": remoteId,
       };
 
   static PlannedAbsence? fromJson(Object? json) {
@@ -166,6 +175,7 @@ class PlannedAbsence {
         ),
         attempts: json["attempts"] as int? ?? 0,
         lastError: json["error"] as String?,
+        remoteId: json["rid"] as int?,
         lastAttempt: json["lastAttempt"] is String
             ? DateTime.tryParse(json["lastAttempt"] as String)
             : null,
@@ -300,8 +310,23 @@ class PlannedAbsenceStore {
     Future<dynamic> Function(String path, Map<String, Object?> args) post,
   ) async {
     final entered = <PlannedAbsence>[];
-    for (final absence in await load()) {
-      if (!absence.isDue) continue;
+    final due = (await load()).where((a) => a.isDue).toList();
+    if (due.isEmpty) return entered;
+    // Another device may have entered it already (the plans travel through
+    // the register, planned_absence_sync.dart): look before sending.
+    dynamic registered;
+    try {
+      registered = await post("api/student/dashboard/absences", const {});
+    } catch (_) {}
+    for (final absence in due) {
+      if (alreadyInRegister(registered, absence)) {
+        final done = absence.copyWith(
+            status: PlannedAbsenceStatus.entered, clearRemote: true);
+        await _dropRemote(post, absence);
+        await replace(done);
+        log("planned absence ${absence.id}: already in the register");
+        continue;
+      }
       dynamic response;
       String? error;
       try {
@@ -333,12 +358,59 @@ class PlannedAbsenceStore {
             ? null
             : (error ?? serverError?.toString() ?? tr("keine Antwort")),
       );
-      await replace(updated);
+      if (ok) await _dropRemote(post, absence);
+      await replace(ok ? updated.copyWith(clearRemote: true) : updated);
       if (ok) entered.add(updated);
       log("planned absence ${absence.id}: ${ok ? "entered" : "failed"}");
     }
     return entered;
   }
+}
+
+/// Entered: the invisible reminder has done its job, the other devices drop
+/// the plan when it is gone.
+Future<void> _dropRemote(
+  Future<dynamic> Function(String path, Map<String, Object?> args) post,
+  PlannedAbsence absence,
+) async {
+  final rid = absence.remoteId;
+  if (rid == null) return;
+  try {
+    await post("api/student/dashboard/delete_reminder", {"id": rid});
+  } catch (_) {}
+}
+
+/// Whether the answer of `api/student/dashboard/absences` already has
+/// [absence]: an announcement covering one of its lessons, or a recorded
+/// absence in one of them.
+bool alreadyInRegister(dynamic registered, PlannedAbsence absence) {
+  if (registered is! Map) return false;
+  final day = absenceDate(absence.date);
+  bool overlaps(int? from, int? to) =>
+      from != null &&
+      to != null &&
+      from <= absence.toHour &&
+      to >= absence.fromHour;
+  for (final dynamic f in registered["futureAbsences"] as List? ?? const []) {
+    if (f is! Map) continue;
+    final start = "${f["startDate"]}".substring(0, 10);
+    final end = "${f["endDate"] ?? f["startDate"]}".substring(0, 10);
+    if (day.compareTo(start) < 0 || day.compareTo(end) > 0) continue;
+    final from = start == day ? int.tryParse("${f["startTime"]}") : 1;
+    final to = end == day ? int.tryParse("${f["endTime"]}") : 99;
+    if (overlaps(from, to)) return true;
+  }
+  for (final dynamic g in registered["absences"] as List? ?? const []) {
+    if (g is! Map) continue;
+    for (final dynamic a
+        in g["group"] as List? ?? g["absences"] as List? ?? const []) {
+      if (a is! Map) continue;
+      final date = "${a["date"]}";
+      final hour = int.tryParse("${a["hour"]}");
+      if (date.startsWith(day) && overlaps(hour, hour)) return true;
+    }
+  }
+  return false;
 }
 
 String newPlannedAbsenceId() =>

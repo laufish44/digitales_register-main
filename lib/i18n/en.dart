@@ -20,11 +20,16 @@
 // ignore_for_file: lines_longer_than_80_chars
 
 const en = <String, String>{
-  "\n\nApp Version: {0}\nOS: {1}\nServer: {2}": "\n\nApp version: {0}\nOS: {1}\nServer: {2}",
-  "\nBeim Einlesen der Daten ist ein Fehler aufgetreten.\nBitte benachrichtige uns, damit wir diesen Fehler beheben können.\nBitte beachte, dass das Fehlerprotokoll möglicherweise private Daten enthält.": "\nAn error occurred while reading the data.\nPlease let us know so we can fix it.\nPlease note that the error log may contain private data.",
-  "\nDieser Fehler kann auftreten, wenn zwei Geräte gleichzeitig auf dasselbe Konto zugreifen.\nIn diesem Fall kannst du versuchen, die App zu schließen und erneut zu öffnen.\n\nFalls dies nicht zutrifft, bitte benachrichtige uns, damit wir diesen Fehler beheben können.": "\nThis error can happen when two devices use the same account at the same time.\nIn that case, try closing and reopening the app.\n\nIf that is not the case, please let us know so we can fix it.",
-  "\nEine Funktion wird eventuell noch nicht unterstützt.\nBitte benachrichtige uns, damit wir diesen Fehler beheben können:": "\nA feature may not be supported yet.\nPlease let us know so we can fix it:",
-  "\n{0} – noch nicht im Register eingetragen": "\n{0} – not entered in the register yet",
+  "\n\nApp Version: {0}\nOS: {1}\nServer: {2}":
+      "\n\nApp version: {0}\nOS: {1}\nServer: {2}",
+  "\nBeim Einlesen der Daten ist ein Fehler aufgetreten.\nBitte benachrichtige uns, damit wir diesen Fehler beheben können.\nBitte beachte, dass das Fehlerprotokoll möglicherweise private Daten enthält.":
+      "\nAn error occurred while reading the data.\nPlease let us know so we can fix it.\nPlease note that the error log may contain private data.",
+  "\nDieser Fehler kann auftreten, wenn zwei Geräte gleichzeitig auf dasselbe Konto zugreifen.\nIn diesem Fall kannst du versuchen, die App zu schließen und erneut zu öffnen.\n\nFalls dies nicht zutrifft, bitte benachrichtige uns, damit wir diesen Fehler beheben können.":
+      "\nThis error can happen when two devices use the same account at the same time.\nIn that case, try closing and reopening the app.\n\nIf that is not the case, please let us know so we can fix it.",
+  "\nEine Funktion wird eventuell noch nicht unterstützt.\nBitte benachrichtige uns, damit wir diesen Fehler beheben können:":
+      "\nA feature may not be supported yet.\nPlease let us know so we can fix it:",
+  "\n{0} – noch nicht im Register eingetragen":
+      "\n{0} – not entered in the register yet",
   " (Stunde bis ": " (lesson until ",
   " (in ": " (in ",
   " Min": " min",
@@ -37,12 +42,14 @@ const en = <String, String>{
   " pro Monat": " per month",
   " um ": " at ",
   " weitere": " more",
-  " {0} Stunden lassen sich keinem Fach zuordnen.": " {0} lessons cannot be assigned to a subject.",
+  " {0} Stunden lassen sich keinem Fach zuordnen.":
+      " {0} lessons cannot be assigned to a subject.",
   " · wie {0}": " · like {0}",
   " – ausnahmsweise Schule": " – school as an exception",
   " – danke!": " – thank you!",
   " – öffne die App": " – open the app",
-  "* Du hast dieses Fach aus dem Notendurchschnitt ausgeschlossen": "* You excluded this subject from the grade average",
+  "* Du hast dieses Fach aus dem Notendurchschnitt ausgeschlossen":
+      "* You excluded this subject from the grade average",
   ", 1.–{0}. Stunde": ", lessons 1–{0}",
   ", zum Beispiel ": ", for example ",
   "1 Eintrag": "1 entry",
@@ -65,7 +72,8 @@ const en = <String, String>{
   "Ab {0} · {1}. Stunde": "From {0} · lesson {1}",
   "Abbrechen": "Cancel",
   "Abendübersicht": "Evening summary",
-  "Abgehakte Einträge von Montag bis Sonntag": "Entries ticked off from Monday to Sunday",
+  "Abgehakte Einträge von Montag bis Sonntag":
+      "Entries ticked off from Monday to Sunday",
   "Abmelden": "Log out",
   "Absenz entschuldigen": "Justify absence",
   "Absenz ohne Grund": "Absence without reason",
@@ -76,7 +84,8 @@ const en = <String, String>{
   "Absenz-Budget": "Absence budget",
   "Absenzen": "Absences",
   "Absenzen einmal in der App öffnen": "Open the absences once in the app",
-  "Absenzen einmal öffnen, dann stehen sie auch hier.": "Open the absences once, then they show up here too.",
+  "Absenzen einmal öffnen, dann stehen sie auch hier.":
+      "Open the absences once, then they show up here too.",
   "Absenzen eintragen": "Enter absences",
   "Absenzen im Auftrag der Schule": "Absences on behalf of the school",
   "Absenzen im Kalender markieren": "Mark absences in the calendar",
@@ -95,7 +104,8 @@ const en = <String, String>{
   "Account wechseln": "Switch account",
   "Adresse": "Address",
   "Aktualisieren": "Refresh",
-  "Aktuelle Stunde, Prüfungen, Tagesübersicht, Ferien-Countdown, Noten und Absenzen im Widgets-Board und auf dem Sperrbildschirm. Beim Einrichten fragt Windows einmal nach Administratorrechten.": "Current lesson, tests, day overview, holiday countdown, grades and absences in the widgets board and on the lock screen. Windows asks once for administrator rights when setting it up.",
+  "Aktuelle Stunde, Prüfungen, Tagesübersicht, Ferien-Countdown, Noten und Absenzen im Widgets-Board und auf dem Sperrbildschirm. Beim Einrichten fragt Windows einmal nach Administratorrechten.":
+      "Current lesson, tests, day overview, holiday countdown, grades and absences in the widgets board and on the lock screen. Windows asks once for administrator rights when setting it up.",
   "Aktuelle Woche": "Current week",
   "Aktuelles Passwort": "Current password",
   "Alle": "all",
@@ -103,7 +113,8 @@ const en = <String, String>{
   "Alle Einträge zeigen": "Show all entries",
   "Alle Fächer": "All subjects",
   "Alle gelesen": "All read",
-  "Alle kommenden Tests auf einer Zeitleiste": "All upcoming tests on a timeline",
+  "Alle kommenden Tests auf einer Zeitleiste":
+      "All upcoming tests on a timeline",
   "Alle {0} Minuten": "Every {0} minutes",
   "Alle {0} Sekunden": "Every {0} seconds",
   "Allerheiligen": "All Saints' Day",
@@ -113,7 +124,8 @@ const en = <String, String>{
   "Als Bild teilen": "Share as image",
   "Als CSV oder PDF speichern": "Save as CSV or PDF",
   "Altes Passwort": "Old password",
-  "Am Vorabend: wie viele Stunden, welche Hausaufgaben und Tests": "The evening before: how many lessons, which homework and tests",
+  "Am Vorabend: wie viele Stunden, welche Hausaufgaben und Tests":
+      "The evening before: how many lessons, which homework and tests",
   "Am häufigsten am {0}": "Most often on {0}",
   "Am häufigsten fehlst du in der {0}": "You are absent most often in {0}",
   "Am {0} zwischen {1} und {2}": "On {0} between {1} and {2}",
@@ -122,7 +134,8 @@ const en = <String, String>{
   "Andere Accounts": "Other accounts",
   "Andere Schule": "Other school",
   "Android": "Android",
-  "Android schaut dann etwa alle {0} Minuten selbst nach – auch wenn die App geschlossen ist. Es wird nichts an einen fremden Server gesendet.": "Android then checks by itself about every {0} minutes – even when the app is closed. Nothing is sent to a third-party server.",
+  "Android schaut dann etwa alle {0} Minuten selbst nach – auch wenn die App geschlossen ist. Es wird nichts an einen fremden Server gesendet.":
+      "Android then checks by itself about every {0} minutes – even when the app is closed. Nothing is sent to a third-party server.",
   "Anfrage zum Zurücksetzen senden": "Send reset request",
   "Angemeldet bleiben": "Stay logged in",
   "Anhang": "Attachment",
@@ -151,18 +164,24 @@ const en = <String, String>{
   "Archiviert": "Archived",
   "Art": "Type",
   "Arzttermin": "Doctor's appointment",
-  "Auch die Sprache im Register umstellen": "Also change the language in the register",
-  "Auch mit {0} lauter Zehnern nicht erreichbar.": "Not reachable even with {0} perfect grades.",
+  "Auch die Sprache im Register umstellen":
+      "Also change the language in the register",
+  "Auch mit {0} lauter Zehnern nicht erreichbar.":
+      "Not reachable even with {0} perfect grades.",
   "Auf GitHub öffnen": "Open on GitHub",
-  "Auf der Absenzenseite zeigen, wie viele Stunden bis zur Grenze von {0} % noch bleiben": "Show on the absences page how many lessons are left until the {0} % limit",
+  "Auf der Absenzenseite zeigen, wie viele Stunden bis zur Grenze von {0} % noch bleiben":
+      "Show on the absences page how many lessons are left until the {0} % limit",
   "Auf die restlichen Wochen verteilt": "Spread over the remaining weeks",
-  "Auf diesem Gerät ist kein Fingerabdruck, Gesicht oder Windows Hello eingerichtet.": "No fingerprint, face or Windows Hello is set up on this device.",
-  "Auf diesem Gerät können keine Dateien kopiert werden.": "Files cannot be copied on this device.",
+  "Auf diesem Gerät ist kein Fingerabdruck, Gesicht oder Windows Hello eingerichtet.":
+      "No fingerprint, face or Windows Hello is set up on this device.",
+  "Auf diesem Gerät können keine Dateien kopiert werden.":
+      "Files cannot be copied on this device.",
   "Aug": "AUG",
   "August": "August",
   "Aus dem Stundenplan ermittelt": "Taken from the timetable",
   "Aus dem Stundenplan gezählt": "Counted from the timetable",
-  "Aus der Prozentangabe des Registers zurückgerechnet – genauer, sobald der Kalender geladen ist": "Worked back from the register's percentage – more accurate once the calendar is loaded",
+  "Aus der Prozentangabe des Registers zurückgerechnet – genauer, sobald der Kalender geladen ist":
+      "Worked back from the register's percentage – more accurate once the calendar is loaded",
   "Ausführliche Liste": "Detailed list",
   "Ausgeblendet": "Hidden",
   "Ausklappen": "Expand",
@@ -177,38 +196,47 @@ const en = <String, String>{
   "Beginn": "Start",
   "Begründung": "Reason",
   "Begründung eingeben": "Enter a reason",
-  "Bei einer GitHub-Adresse wird das neueste Release gelesen und die passende Datei (.exe unter Windows, .apk unter Android) heruntergeladen. Jede andere Adresse wird als latest.json gelesen.": "For a GitHub address the newest release is read and the matching file (.exe on Windows, .apk on Android) is downloaded. Any other address is read as latest.json.",
+  "Bei einer GitHub-Adresse wird das neueste Release gelesen und die passende Datei (.exe unter Windows, .apk unter Android) heruntergeladen. Jede andere Adresse wird als latest.json gelesen.":
+      "For a GitHub address the newest release is read and the matching file (.exe on Windows, .apk on Android) is downloaded. Any other address is read as latest.json.",
   "Beide": "Both",
   "Beide Semester": "Both semesters",
   "Beim Löschen von Erinnerungen fragen": "Ask before deleting reminders",
   "Beim Speichern ist ein Fehler aufgetreten": "An error occurred while saving",
-  "Beim Start prüfen, ob eine neuere Version bereitsteht": "Check on startup whether a newer version is available",
-  "Beim Öffnen und nach einer Minute im Hintergrund – nur auf diesem Gerät": "When opening and after a minute in the background – on this device only",
+  "Beim Start prüfen, ob eine neuere Version bereitsteht":
+      "Check on startup whether a newer version is available",
+  "Beim Öffnen und nach einer Minute im Hintergrund – nur auf diesem Gerät":
+      "When opening and after a minute in the background – on this device only",
   "Benachrichtigungen": "Notifications",
   "Benachrichtigungen anzeigen": "Show notifications",
   "Benachrichtigungen und Verlauf": "Notifications and history",
   "Benutzername": "Username",
   "Beobachtung": "Observation",
   "Beobachtungen": "Observations",
-  "Berechne den Durchschnitt von beliebigen Noten": "Work out the average of any grades",
+  "Berechne den Durchschnitt von beliebigen Noten":
+      "Work out the average of any grades",
   "Beschreibung": "Description",
   "Beste": "Best",
   "Beste Fächer": "Best subjects",
   "Beste Note": "Best grade",
   "Bestehende Datei verwenden": "Use existing file",
   "Bestes Fach": "Best subject",
-  "Bestes Fach, Fehlstunden, Tests und Notenverlauf – auch als Bild zum Teilen": "Best subject, missed lessons, tests and grade history – also as an image to share",
+  "Bestes Fach, Fehlstunden, Tests und Notenverlauf – auch als Bild zum Teilen":
+      "Best subject, missed lessons, tests and grade history – also as an image to share",
   "Bestätigen": "Confirm",
   "Bestätigung": "Confirmation",
   "Betreff": "Subject",
   "Bis": "Until",
   "Bis Stunde": "Until lesson",
-  "Bis zu den nächsten Ferien und bis zum Schulende": "Until the next holidays and the end of the school year",
-  "Bis zum Ende des Schuljahres, gerechnet auf alle {0} Stunden": "Until the end of the school year, counted on all {0} lessons",
+  "Bis zu den nächsten Ferien und bis zum Schulende":
+      "Until the next holidays and the end of the school year",
+  "Bis zum Ende des Schuljahres, gerechnet auf alle {0} Stunden":
+      "Until the end of the school year, counted on all {0} lessons",
   "Bisher versäumt": "Missed so far",
   "Bitte gib etwas ein": "Please enter something",
-  "Bitte lade die Absenzen neu und versuche es noch einmal": "Please reload the absences and try again",
-  "Bitte versuche, die App neu zu installieren.": "Please try reinstalling the app.",
+  "Bitte lade die Absenzen neu und versuche es noch einmal":
+      "Please reload the absences and try again",
+  "Bitte versuche, die App neu zu installieren.":
+      "Please try reinstalling the app.",
   "Bypass": "Bypass",
   "CSV (Excel)": "CSV (Excel)",
   "Countdown bis": "Count down to",
@@ -216,16 +244,23 @@ const en = <String, String>{
   "DEZ": "DEC",
   "Danach": "Then",
   "Danach ": "Then ",
-  "Dann kommen auch die Texte des Registers (Benachrichtigungen, Fächer) in dieser Sprache, soweit die Schule sie übersetzt hat": "Then the register's own texts (notifications, subjects) come in this language too, as far as the school has translated them",
+  "Dann kommen auch die Texte des Registers (Benachrichtigungen, Fächer) in dieser Sprache, soweit die Schule sie übersetzt hat":
+      "Then the register's own texts (notifications, subjects) come in this language too, as far as the school has translated them",
   "Das Bild konnte nicht erstellt werden.": "The image could not be created.",
-  "Das Fenster zum Speichern konnte nicht geöffnet werden.": "The save dialog could not be opened.",
-  "Das Register kennt die Ferien nicht – hier eintragen": "The register does not know the holidays – enter them here",
-  "Das Register war nicht erreichbar. Bist du mit einem WLAN verbunden, das erst eine Anmeldung im Browser verlangt?": "The register could not be reached. Are you on a Wi-Fi that requires signing in through the browser first?",
+  "Das Fenster zum Speichern konnte nicht geöffnet werden.":
+      "The save dialog could not be opened.",
+  "Das Register kennt die Ferien nicht – hier eintragen":
+      "The register does not know the holidays – enter them here",
+  "Das Register war nicht erreichbar. Bist du mit einem WLAN verbunden, das erst eine Anmeldung im Browser verlangt?":
+      "The register could not be reached. Are you on a Wi-Fi that requires signing in through the browser first?",
   "Das Schuljahr ist um!": "The school year is over!",
-  "Das Update wird installiert. Fragt Android nach, bitte bestätigen – ab Android 12 ist das nur beim ersten Mal nötig, danach installieren sich Updates ohne Nachfrage.\n\nDie App schließt sich dabei; eine Benachrichtigung öffnet sie wieder.": "The update is being installed. If Android asks, please confirm – from Android 12 on this is only needed the first time, after that updates install without asking.\n\nThe app closes meanwhile; a notification opens it again.",
+  "Das Update wird installiert. Fragt Android nach, bitte bestätigen – ab Android 12 ist das nur beim ersten Mal nötig, danach installieren sich Updates ohne Nachfrage.\n\nDie App schließt sich dabei; eine Benachrichtigung öffnet sie wieder.":
+      "The update is being installed. If Android asks, please confirm – from Android 12 on this is only needed the first time, after that updates install without asking.\n\nThe app closes meanwhile; a notification opens it again.",
   "Das Zeugnis des letzten Semesters": "The report card of the last semester",
-  "Das Ziel ist auch mit den schlechtesten Noten noch sicher.": "The goal is safe even with the worst grades.",
-  "Das neue Passwort muss:\n- mindestens 10 Zeichen lang sein\n- mindestens einen Großbuchstaben enthalten\n- mindestens einen Kleinbuchstaben enthalten\n- mindestens eine Zahl enthalten\n- mindestens ein Sonderzeichen enthalten\n- nicht mit dem alten Passwort übereinstimmen": "The new password must:\n- be at least 10 characters long\n- contain at least one upper-case letter\n- contain at least one lower-case letter\n- contain at least one digit\n- contain at least one special character\n- differ from the old password",
+  "Das Ziel ist auch mit den schlechtesten Noten noch sicher.":
+      "The goal is safe even with the worst grades.",
+  "Das neue Passwort muss:\n- mindestens 10 Zeichen lang sein\n- mindestens einen Großbuchstaben enthalten\n- mindestens einen Kleinbuchstaben enthalten\n- mindestens eine Zahl enthalten\n- mindestens ein Sonderzeichen enthalten\n- nicht mit dem alten Passwort übereinstimmen":
+      "The new password must:\n- be at least 10 characters long\n- contain at least one upper-case letter\n- contain at least one lower-case letter\n- contain at least one digit\n- contain at least one special character\n- differ from the old password",
   "Das sind": "That is",
   "Das ursprüngliche Projekt": "The original project",
   "Datei anhängen": "Attach file",
@@ -234,85 +269,135 @@ const en = <String, String>{
   "Daten exportieren": "Export data",
   "Daten lokal speichern": "Save data locally",
   "Datum": "Date",
-  "Dein Entwurf von zuletzt ist wieder da.": "Your draft from last time is back.",
-  "Dein Register stellt das Zeugnis nicht mehr unter der Adresse bereit, die diese App kennt. Bitte rufe es vorerst über die Website auf.": "Your register no longer provides the report card at the address this app knows. For now, please open it on the website.",
+  "Dein Entwurf von zuletzt ist wieder da.":
+      "Your draft from last time is back.",
+  "Dein Register stellt das Zeugnis nicht mehr unter der Adresse bereit, die diese App kennt. Bitte rufe es vorerst über die Website auf.":
+      "Your register no longer provides the report card at the address this app knows. For now, please open it on the website.",
   "Dein Rückblick wartet": "Your review is waiting",
-  "Deine Lehrer haben noch keine Lernmaterialien hochgeladen.": "Your teachers have not uploaded any course materials yet.",
-  "Deine Zugangsdaten werden lokal gespeichert": "Your login details are stored locally",
+  "Deine Lehrer haben noch keine Lernmaterialien hochgeladen.":
+      "Your teachers have not uploaded any course materials yet.",
+  "Deine Zugangsdaten werden lokal gespeichert":
+      "Your login details are stored locally",
   "Demnächst": "Coming up",
-  "Der Autostart konnte nicht geändert werden": "Autostart could not be changed",
+  "Der Autostart konnte nicht geändert werden":
+      "Autostart could not be changed",
   "Der Browser konnte nicht geöffnet werden": "The browser could not be opened",
   "Der Download ist fehlgeschlagen.": "The download failed.",
   "Der Export ist fehlgeschlagen.": "The export failed.",
-  "Der Kalender ist noch nicht geladen — geschätzt aus dem Prozentsatz des Registers": "The calendar is not loaded yet — estimated from the register's percentage",
+  "Der Kalender ist noch nicht geladen — geschätzt aus dem Prozentsatz des Registers":
+      "The calendar is not loaded yet — estimated from the register's percentage",
   "Der Link konnte nicht geöffnet werden.": "The link could not be opened.",
   "Der Quellcode dieser Version": "The source code of this version",
   "Der Schnitt ist stabil.": "The average is stable.",
-  "Der Zugriff auf die Datei wurde verweigert.": "Access to the file was denied.",
-  "Der jetzige Schnitt jedes Fachs, auf eine ganze Note gerundet. „Knapp“ heißt: höchstens 0,1 von der Grenze entfernt – {0}. Die Lehrer entscheiden am Ende selbst.": "The current average of each subject, rounded to a whole grade. “Close” means: at most 0.1 from the line – {0}. In the end the teachers decide.",
+  "Der Zugriff auf die Datei wurde verweigert.":
+      "Access to the file was denied.",
+  "Der jetzige Schnitt jedes Fachs, auf eine ganze Note gerundet. „Knapp“ heißt: höchstens 0,1 von der Grenze entfernt – {0}. Die Lehrer entscheiden am Ende selbst.":
+      "The current average of each subject, rounded to a whole grade. “Close” means: at most 0.1 from the line – {0}. In the end the teachers decide.",
   "Detailansicht": "Detail view",
   "Dez": "DEC",
   "Dezember": "December",
   "Di": "Tu",
   "Diagnose-Protokoll öffnen": "Open diagnostics log",
-  "Die Absenz konnte nicht eingetragen werden": "The absence could not be entered",
-  "Die Absenz konnte nicht eingetragen werden: {0}": "The absence could not be entered: {0}",
+  "Die Absenz konnte nicht eingetragen werden":
+      "The absence could not be entered",
+  "Die Absenz konnte nicht eingetragen werden: {0}":
+      "The absence could not be entered: {0}",
   "Die Absenz konnte nicht entfernt werden": "The absence could not be removed",
-  "Die Absenz konnte nicht entfernt werden: {0}": "The absence could not be removed: {0}",
-  "Die Antwort der Quelle war nicht lesbar.": "The source's answer could not be read.",
+  "Die Absenz konnte nicht entfernt werden: {0}":
+      "The absence could not be removed: {0}",
+  "Die Antwort der Quelle war nicht lesbar.":
+      "The source's answer could not be read.",
   "Die Antwort konnte nicht gesendet werden.": "The reply could not be sent.",
-  "Die App ist kostenlos und bleibt es. Wenn sie dir hilft, kannst du mir einen Kaffee spendieren – jeder Betrag hilft.": "The app is free and stays free. If it helps you, you can buy me a coffee – every amount helps.",
-  "Die Datei \"{0}\" ist bereits im Downloads-Ordner vorhanden.\n\nWenn die Datei erneut heruntergeladen wird, wird die bestehende Datei ersetzt.": "The file \"{0}\" already exists in the Downloads folder.\n\nIf the file is downloaded again, the existing file will be replaced.",
+  "Die App ist kostenlos und bleibt es. Wenn sie dir hilft, kannst du mir einen Kaffee spendieren – jeder Betrag hilft.":
+      "The app is free and stays free. If it helps you, you can buy me a coffee – every amount helps.",
+  "Die Datei \"{0}\" ist bereits im Downloads-Ordner vorhanden.\n\nWenn die Datei erneut heruntergeladen wird, wird die bestehende Datei ersetzt.":
+      "The file \"{0}\" already exists in the Downloads folder.\n\nIf the file is downloaded again, the existing file will be replaced.",
   "Die Datei konnte nicht geladen werden.": "The file could not be loaded.",
   "Die Datei konnte nicht gespeichert werden.": "The file could not be saved.",
-  "Die Datei konnte nicht geöffnet werden (Fehlercode {0}).": "The file could not be opened (error code {0}).",
+  "Die Datei konnte nicht geöffnet werden (Fehlercode {0}).":
+      "The file could not be opened (error code {0}).",
   "Die Datei konnte nicht geöffnet werden.": "The file could not be opened.",
   "Die Datei konnte nicht kopiert werden.": "The file could not be copied.",
-  "Die Datei konnte nicht weitergegeben werden.": "The file could not be shared.",
-  "Die Datei wurde nicht gefunden. Bitte lade sie erneut herunter.": "The file was not found. Please download it again.",
-  "Die Empfänger konnten nicht geladen werden": "The recipients could not be loaded",
-  "Die Entschuldigung konnte nicht gespeichert werden": "The justification could not be saved",
-  "Die Entschuldigung konnte nicht gespeichert werden: {0}": "The justification could not be saved: {0}",
+  "Die Datei konnte nicht weitergegeben werden.":
+      "The file could not be shared.",
+  "Die Datei wurde nicht gefunden. Bitte lade sie erneut herunter.":
+      "The file was not found. Please download it again.",
+  "Die Empfänger konnten nicht geladen werden":
+      "The recipients could not be loaded",
+  "Die Entschuldigung konnte nicht gespeichert werden":
+      "The justification could not be saved",
+  "Die Entschuldigung konnte nicht gespeichert werden: {0}":
+      "The justification could not be saved: {0}",
   "Die Entsperrung hat nicht geklappt.": "Unlocking did not work.",
-  "Die Entsperrung ist auf diesem Gerät nicht verfügbar.": "Unlocking is not available on this device.",
-  "Die Erinnerung konnte nicht geändert werden": "The reminder could not be changed",
+  "Die Entsperrung ist auf diesem Gerät nicht verfügbar.":
+      "Unlocking is not available on this device.",
+  "Die Erinnerung konnte nicht geändert werden":
+      "The reminder could not be changed",
   "Die Grenze von {0} % ist überschritten": "The {0} % limit has been exceeded",
-  "Die Installation wurde an Android übergeben.\n\nKommt keine Abfrage, erlaubt das Gerät Installationen aus dieser App noch nicht: Einstellungen → Apps → Spezieller App-Zugriff → Unbekannte Apps installieren → Digitales Register → erlauben.": "The installation was handed to Android.\n\nIf no prompt appears, the device does not allow installations from this app yet: Settings → Apps → Special app access → Install unknown apps → Digitales Register → allow.",
-  "Die Karten über den Hausaufgaben – an- und ausschalten, einstellen und sortieren": "The cards above the homework – switch them on and off, adjust and sort them",
-  "Die Mitteilung geht an {0} {1} und kann nicht zurückgenommen werden.": "The message goes to {0} {1} and cannot be taken back.",
-  "Die Mitteilung konnte nicht archiviert werden.": "The message could not be archived.",
-  "Die Mitteilung konnte nicht gesendet werden": "The message could not be sent",
-  "Die Mitteilung konnte nicht wiederhergestellt werden.": "The message could not be restored.",
+  "Die Installation wurde an Android übergeben.\n\nKommt keine Abfrage, erlaubt das Gerät Installationen aus dieser App noch nicht: Einstellungen → Apps → Spezieller App-Zugriff → Unbekannte Apps installieren → Digitales Register → erlauben.":
+      "The installation was handed to Android.\n\nIf no prompt appears, the device does not allow installations from this app yet: Settings → Apps → Special app access → Install unknown apps → Digitales Register → allow.",
+  "Die Karten über den Hausaufgaben – an- und ausschalten, einstellen und sortieren":
+      "The cards above the homework – switch them on and off, adjust and sort them",
+  "Die Mitteilung geht an {0} {1} und kann nicht zurückgenommen werden.":
+      "The message goes to {0} {1} and cannot be taken back.",
+  "Die Mitteilung konnte nicht archiviert werden.":
+      "The message could not be archived.",
+  "Die Mitteilung konnte nicht gesendet werden":
+      "The message could not be sent",
+  "Die Mitteilung konnte nicht wiederhergestellt werden.":
+      "The message could not be restored.",
   "Die Mitteilung wurde abgelehnt ({0})": "The message was rejected ({0})",
   "Die Passwörter stimmen noch nicht überein": "The passwords do not match yet",
   "Die Quelle antwortet mit Fehler {0}.": "The source answers with error {0}.",
-  "Die Quelle für Releases antwortet nicht.": "The release source does not answer.",
-  "Die Quelle für Releases ist nicht erreichbar.": "The release source cannot be reached.",
-  "Die Sitzung wurde von einer anderen Anmeldung beendet.": "The session was ended by another login.",
-  "Die Sprache im Register konnte nicht geändert werden.": "The language in the register could not be changed.",
-  "Die Widgets konnten nicht eingerichtet werden.": "The widgets could not be set up.",
-  "Die Widgets konnten nicht eingerichtet werden{0}": "The widgets could not be set up{0}",
-  "Die aktuelle Stunde klein über allen Fenstern (Strg+Umschalt+M)": "The current lesson, small, above all windows (Ctrl+Shift+M)",
-  "Die heruntergeladene Datei ist beschädigt und wurde verworfen.": "The downloaded file is damaged and was discarded.",
-  "Die im Voraus eingetragene Absenz wird gelöscht.": "The absence entered in advance will be deleted.",
-  "Die installierte Version lässt sich nicht bestimmen.": "The installed version cannot be determined.",
-  "Die neuen Passwörter stimmen nicht überein": "The new passwords do not match",
-  "Die üblichen Südtiroler Termine – trotzdem nachprüfen": "The usual South Tyrol dates – check them anyway",
+  "Die Quelle für Releases antwortet nicht.":
+      "The release source does not answer.",
+  "Die Quelle für Releases ist nicht erreichbar.":
+      "The release source cannot be reached.",
+  "Die Sitzung wurde von einer anderen Anmeldung beendet.":
+      "The session was ended by another login.",
+  "Die Sprache im Register konnte nicht geändert werden.":
+      "The language in the register could not be changed.",
+  "Die Widgets konnten nicht eingerichtet werden.":
+      "The widgets could not be set up.",
+  "Die Widgets konnten nicht eingerichtet werden{0}":
+      "The widgets could not be set up{0}",
+  "Die aktuelle Stunde klein über allen Fenstern (Strg+Umschalt+M)":
+      "The current lesson, small, above all windows (Ctrl+Shift+M)",
+  "Die heruntergeladene Datei ist beschädigt und wurde verworfen.":
+      "The downloaded file is damaged and was discarded.",
+  "Die im Voraus eingetragene Absenz wird gelöscht.":
+      "The absence entered in advance will be deleted.",
+  "Die installierte Version lässt sich nicht bestimmen.":
+      "The installed version cannot be determined.",
+  "Die neuen Passwörter stimmen nicht überein":
+      "The new passwords do not match",
+  "Die üblichen Südtiroler Termine – trotzdem nachprüfen":
+      "The usual South Tyrol dates – check them anyway",
   "Dienstag": "Tuesday",
-  "Diese App ist ausschließlich für Schüler*innen und Eltern geeignet.": "This app is meant for students and parents only.",
-  "Diese Einträge zählen für dich nicht: keine rote Markierung im Kalender, nicht in „Demnächst“, nicht in den Widgets.": "These entries do not count for you: no red mark in the calendar, not in “Coming up”, not in the widgets.",
-  "Diese Installation enthält keine Widgets.": "This installation contains no widgets.",
-  "Diese Mitteilung erwartet eine Antwort. Bitte über die Website beantworten.": "This message expects a reply. Please answer it on the website.",
+  "Diese App ist ausschließlich für Schüler*innen und Eltern geeignet.":
+      "This app is meant for students and parents only.",
+  "Diese Einträge zählen für dich nicht: keine rote Markierung im Kalender, nicht in „Demnächst“, nicht in den Widgets.":
+      "These entries do not count for you: no red mark in the calendar, not in “Coming up”, not in the widgets.",
+  "Diese Installation enthält keine Widgets.":
+      "This installation contains no widgets.",
+  "Diese Mitteilung erwartet eine Antwort. Bitte über die Website beantworten.":
+      "This message expects a reply. Please answer it on the website.",
   "Diese Mitteilung erwartet eine Antwort:": "This message expects a reply:",
-  "Diese Mitteilung muss noch unterschrieben werden. Bitte über die Website erledigen.": "This message still has to be signed. Please do so on the website.",
-  "Diese Seite öffnet sich nach dem Anmelden": "This page opens after logging in",
-  "Diese Stunde hat schon begonnen. In der Vergangenheit lässt sich nichts planen.": "This lesson has already begun. Nothing can be planned in the past.",
-  "Diese Version ist ein eigenständiger Fork, gepflegt von {0} — ohne Verbindung zum ursprünglichen Projekt und nicht von dessen Autoren unterstützt.": "This version is an independent fork, maintained by {0} — not connected to the original project and not supported by its authors.",
+  "Diese Mitteilung muss noch unterschrieben werden. Bitte über die Website erledigen.":
+      "This message still has to be signed. Please do so on the website.",
+  "Diese Seite öffnet sich nach dem Anmelden":
+      "This page opens after logging in",
+  "Diese Stunde hat schon begonnen. In der Vergangenheit lässt sich nichts planen.":
+      "This lesson has already begun. Nothing can be planned in the past.",
+  "Diese Version ist ein eigenständiger Fork, gepflegt von {0} — ohne Verbindung zum ursprünglichen Projekt und nicht von dessen Autoren unterstützt.":
+      "This version is an independent fork, maintained by {0} — not connected to the original project and not supported by its authors.",
   "Diese Woche ({0})": "This week ({0})",
   "Diese Woche {0}/{1} erledigt{2}": "This week {0}/{1} done{2}",
-  "Dieser Benutzertyp wird nicht unterstützt.": "This type of user is not supported.",
+  "Dieser Benutzertyp wird nicht unterstützt.":
+      "This type of user is not supported.",
   "Dieser Link konnte nicht geöffnet werden": "This link could not be opened",
-  "Dieses Gerät kann nicht biometrisch entsperren.": "This device cannot unlock biometrically.",
+  "Dieses Gerät kann nicht biometrisch entsperren.":
+      "This device cannot unlock biometrically.",
   "Digitales Register": "Digitales Register",
   "Digitales Register entsperren": "Unlock Digitales Register",
   "Digitales Register ist gesperrt": "Digitales Register is locked",
@@ -322,9 +407,12 @@ const en = <String, String>{
   "Doppelte Einträge ignorieren": "Ignore duplicate entries",
   "Du bist {0} Stunden über der Grenze": "You are {0} lessons over the limit",
   "Du brauchst mindestens ": "You need at least ",
-  "Du hast bereits die neueste Version.": "You already have the latest version.",
-  "Du hast noch keine Mitteilungen geschrieben": "You have not written any messages yet",
-  "Du hast {0} % der Stunden versäumt (Grenze: {1} %).": "You have missed {0} % of the lessons (limit: {1} %).",
+  "Du hast bereits die neueste Version.":
+      "You already have the latest version.",
+  "Du hast noch keine Mitteilungen geschrieben":
+      "You have not written any messages yet",
+  "Du hast {0} % der Stunden versäumt (Grenze: {1} %).":
+      "You have missed {0} % of the lessons (limit: {1} %).",
   "Du kannst noch {0} Stunden fehlen": "You can still miss {0} lessons",
   "Du musst dein Passwort ändern:": "You have to change your password:",
   "Dunkel": "Dark",
@@ -333,21 +421,32 @@ const en = <String, String>{
   "EE d.M.yyyy 'um' HH:mm": "EE d/M/yyyy 'at' HH:mm",
   "Eigene Erinnerungen": "Own reminders",
   "Eigene Notiz dazu": "Add an own note to it",
-  "Eigener Fork – viele Funktionen von Version 10 (Glas-Design, Lernmaterialien, Archiv, Antworten, Export, Erinnerungen, App-Sperre) stammen daher": "Own fork – many features of version 10 (glass design, course materials, archive, replies, export, reminders, app lock) come from there",
+  "Eigener Fork – viele Funktionen von Version 10 (Glas-Design, Lernmaterialien, Archiv, Antworten, Export, Erinnerungen, App-Sperre) stammen daher":
+      "Own fork – many features of version 10 (glass design, course materials, archive, replies, export, reminders, app lock) come from there",
   "Eigener Grund": "Own reason",
-  "Ein Client für das Digitale Register.": "A client for the Digitales Register.",
+  "Ein Client für das Digitale Register.":
+      "A client for the Digitales Register.",
   "Ein Fach (unten wählen)": "One subject (choose below)",
-  "Ein Fehler ist aufgetreten.\n{0}\n\n --  Fehlerprotokoll: --\n\n{1}": "An error occurred.\n{0}\n\n --  Error log: --\n\n{1}",
+  "Ein Fehler ist aufgetreten.\n{0}\n\n --  Fehlerprotokoll: --\n\n{1}":
+      "An error occurred.\n{0}\n\n --  Error log: --\n\n{1}",
   "Ein PDF mit einer Tabelle pro Bereich.": "A PDF with one table per area.",
-  "Ein Semester – die Noten gelten für das ganze Jahr": "One semester – the grades count for the whole year",
-  "Ein inoffizieller Client für das Digitale Register. Er spricht nur mit dem Register deiner Schule – es gibt keinen Server dazwischen.": "An unofficial client for the Digitales Register. It only talks to your school's register – there is no server in between.",
+  "Ein Semester – die Noten gelten für das ganze Jahr":
+      "One semester – the grades count for the whole year",
+  "Ein inoffizieller Client für das Digitale Register. Er spricht nur mit dem Register deiner Schule – es gibt keinen Server dazwischen.":
+      "An unofficial client for the Digitales Register. It only talks to your school's register – there is no server in between.",
   "Einblenden": "Show",
-  "Eine Absenz wartet auf eine Entschuldigung": "An absence is waiting to be justified",
-  "Eine Absenz wartet noch auf eine Entschuldigung.": "An absence is still waiting to be justified.",
-  "Eine CSV-Datei pro Bereich, zusammen in einer ZIP-Datei.": "One CSV file per area, together in a ZIP file.",
-  "Eine CSV-Datei, mit Strichpunkten getrennt.": "One CSV file, separated by semicolons.",
-  "Eine Prüfung, die nicht im Register steht: rot markiert und zählt wie eine echte.": "A test that is not in the register: marked red and counts like a real one.",
-  "Eingerichtet. Hinzufügen im Widgets-Board (Win+W) oder unter Einstellungen → Personalisierung → Sperrbildschirm. Jedes Widget lässt sich über „Widget anpassen“ einstellen.": "Set up. Add them in the widgets board (Win+W) or under Settings → Personalisation → Lock screen. Each widget can be adjusted through “Customise widget”.",
+  "Eine Absenz wartet auf eine Entschuldigung":
+      "An absence is waiting to be justified",
+  "Eine Absenz wartet noch auf eine Entschuldigung.":
+      "An absence is still waiting to be justified.",
+  "Eine CSV-Datei pro Bereich, zusammen in einer ZIP-Datei.":
+      "One CSV file per area, together in a ZIP file.",
+  "Eine CSV-Datei, mit Strichpunkten getrennt.":
+      "One CSV file, separated by semicolons.",
+  "Eine Prüfung, die nicht im Register steht: rot markiert und zählt wie eine echte.":
+      "A test that is not in the register: marked red and counts like a real one.",
+  "Eingerichtet. Hinzufügen im Widgets-Board (Win+W) oder unter Einstellungen → Personalisierung → Sperrbildschirm. Jedes Widget lässt sich über „Widget anpassen“ einstellen.":
+      "Set up. Add them in the widgets board (Win+W) or under Settings → Personalisation → Lock screen. Each widget can be adjusted through “Customise widget”.",
   "Einklappen": "Collapse",
   "Einrichten": "Set up",
   "Einstellungen": "Settings",
@@ -388,11 +487,13 @@ const en = <String, String>{
   "Erneut versuchen": "Try again",
   "Erster Tag": "First day",
   "Erweitert": "Advanced",
-  "Es fehlt die Windows App Runtime 1.8 von Microsoft.": "Microsoft's Windows App Runtime 1.8 is missing.",
+  "Es fehlt die Windows App Runtime 1.8 von Microsoft.":
+      "Microsoft's Windows App Runtime 1.8 is missing.",
   "Es geht abwärts ({0} pro Monat).": "It is going down ({0} per month).",
   "Es geht aufwärts (+{0} pro Monat).": "It is going up (+{0} per month).",
   "Es ist keine Quelle für Releases eingetragen.": "No release source is set.",
-  "Exportiert wird, was die App geladen hat. Für einen vollständigen Stundenplan lädt die App das Schuljahr nach dem Anmelden (Einstellungen → Ganzen Kalender laden).": "What the app has loaded is exported. For a complete timetable the app loads the school year after logging in (Settings → Load the whole calendar).",
+  "Exportiert wird, was die App geladen hat. Für einen vollständigen Stundenplan lädt die App das Schuljahr nach dem Anmelden (Einstellungen → Ganzen Kalender laden).":
+      "What the app has loaded is exported. For a complete timetable the app loads the school year after logging in (Settings → Load the whole calendar).",
   "FEB": "FEB",
   "Fach": "Subject",
   "Fach hinzufügen": "Add subject",
@@ -405,36 +506,45 @@ const en = <String, String>{
   "Februar": "February",
   "Feedback?": "Feedback?",
   "Fehler beim Anzeigen": "Error while showing",
-  "Fehler beim Laden der gespeicherten Daten": "Error while loading the saved data",
+  "Fehler beim Laden der gespeicherten Daten":
+      "Error while loading the saved data",
   "Fehler melden": "Report a bug",
   "Fehler!": "Error!",
-  "Fehler: Bitte versuche, die App neu zu installieren.": "Error: please try reinstalling the app.",
+  "Fehler: Bitte versuche, die App neu zu installieren.":
+      "Error: please try reinstalling the app.",
   "Ferien": "Holidays",
   "Ferien hinzufügen": "Add holidays",
   "Ferien ändern": "Change holidays",
   "Ferien!": "Holidays!",
   "Ferien, dazu das Schulende": "Holidays, plus the end of school",
   "Fertig": "Done",
-  "Fertig! Füge die Widgets im Widgets-Board (Win+W) oder unter Einstellungen → Personalisierung → Sperrbildschirm hinzu.": "Done! Add the widgets in the widgets board (Win+W) or under Settings → Personalisation → Lock screen.",
+  "Fertig! Füge die Widgets im Widgets-Board (Win+W) oder unter Einstellungen → Personalisierung → Sperrbildschirm hinzu.":
+      "Done! Add the widgets in the widgets board (Win+W) or under Settings → Personalisation → Lock screen.",
   "Fr": "Fr",
   "Frei": "Free",
   "Freitag": "Friday",
   "Früher gegangen": "Left early",
   "Fächer": "Subjects",
-  "Fächer aus dem Notendurchschnitt ausschließen": "Exclude subjects from the grade average",
+  "Fächer aus dem Notendurchschnitt ausschließen":
+      "Exclude subjects from the grade average",
   "Fächerfarben": "Subject colours",
   "Fächerkürzel": "Subject abbreviations",
-  "Für diesen Dateityp ist kein Programm installiert.": "No program is installed for this file type.",
-  "Für diesen Dateityp ist keine App installiert.": "No app is installed for this file type.",
-  "Für dieses Betriebssystem wird kein Download angeboten.": "No download is offered for this operating system.",
-  "Für mich ausblenden – zählt dann nirgends mehr": "Hide for me – then it counts nowhere",
+  "Für diesen Dateityp ist kein Programm installiert.":
+      "No program is installed for this file type.",
+  "Für diesen Dateityp ist keine App installiert.":
+      "No app is installed for this file type.",
+  "Für dieses Betriebssystem wird kein Download angeboten.":
+      "No download is offered for this operating system.",
+  "Für mich ausblenden – zählt dann nirgends mehr":
+      "Hide for me – then it counts nowhere",
   "GNU General Public License v3": "GNU General Public License v3",
   "Ganzen Kalender beim Start laden": "Load the whole calendar on start",
   "Gefehlt": "Missed",
   "Gelesen": "Read",
   "Gelöschte Einträge": "Deleted entries",
   "Gelöschte Noten anzeigen": "Show deleted grades",
-  "Gemessen in Wochen des jeweiligen Faches: eine versäumte Italienischstunde bei einer Wochenstunde wiegt so schwer wie zehn versäumte BWL-Stunden bei zehn Wochenstunden.{0}": "Measured in weeks of each subject: a missed Italian lesson with one lesson a week weighs as much as ten missed business lessons with ten a week.{0}",
+  "Gemessen in Wochen des jeweiligen Faches: eine versäumte Italienischstunde bei einer Wochenstunde wiegt so schwer wie zehn versäumte BWL-Stunden bei zehn Wochenstunden.{0}":
+      "Measured in weeks of each subject: a missed Italian lesson with one lesson a week weighs as much as ten missed business lessons with ten a week.{0}",
   "Genau {0} der ersten Stunde": "Exactly {0} of the first lesson",
   "Geplante Abwesenheiten": "Planned absences",
   "Gerade kein Unterricht": "No lesson right now",
@@ -456,7 +566,8 @@ const en = <String, String>{
   "Grund (für das Register)": "Reason (for the register)",
   "HA": "HW",
   "Haben die ursprüngliche App geschrieben": "Wrote the original app",
-  "Hast du dich schon für die Mensa angemeldet?": "Have you signed up for the canteen yet?",
+  "Hast du dich schon für die Mensa angemeldet?":
+      "Have you signed up for the canteen yet?",
   "Hausaufgabe": "Homework",
   "Hausaufgabe in {0}": "Homework in {0}",
   "Hausaufgaben": "Homework",
@@ -471,7 +582,8 @@ const en = <String, String>{
   "Hinzufügen": "add",
   "Hochladen abgelehnt": "Upload refused",
   "Hochladen fehlgeschlagen": "Upload failed",
-  "Holt beim Anmelden das ganze Schuljahr im Hintergrund – nötig für Suche, Statistik und die Fächer bei den Absenzen": "Fetches the whole school year in the background when logging in – needed for search, statistics and the subjects of the absences",
+  "Holt beim Anmelden das ganze Schuljahr im Hintergrund – nötig für Suche, Statistik und die Fächer bei den Absenzen":
+      "Fetches the whole school year in the background when logging in – needed for search, statistics and the subjects of the absences",
   "Höchstens {0} Einträge": "At most {0} entries",
   "Im Auftrag der Schule": "On behalf of the school",
   "Im Auftrag der Schule (entschuldigt)": "On behalf of the school (justified)",
@@ -479,11 +591,15 @@ const en = <String, String>{
   "Im Hintergrund weiter prüfen": "Keep checking in the background",
   "Im Register eingetragen": "Entered in the register",
   "Im Voraus eingetragene Absenzen": "Absences entered in advance",
-  "Imitiere das Aussehen einer iOS-App (ein bisschen)": "Imitate the look of an iOS app (a little)",
+  "Imitiere das Aussehen einer iOS-App (ein bisschen)":
+      "Imitate the look of an iOS app (a little)",
   "Importieren": "Import",
-  "In den Einstellungen unter „Schuljahr“ eintragen.": "Enter them in the settings under “School year”.",
-  "In den nächsten {0} Tagen ist keine Prüfung eingetragen.": "No test is entered for the next {0} days.",
-  "In den nächsten {0} Tagen ist nichts eingetragen.": "Nothing is entered for the next {0} days.",
+  "In den Einstellungen unter „Schuljahr“ eintragen.":
+      "Enter them in the settings under “School year”.",
+  "In den nächsten {0} Tagen ist keine Prüfung eingetragen.":
+      "No test is entered for the next {0} days.",
+  "In den nächsten {0} Tagen ist nichts eingetragen.":
+      "Nothing is entered for the next {0} days.",
   "In der App anmelden": "Log in in the app",
   "In die Zwischenablage kopieren": "Copy to clipboard",
   "In die Zwischenablage kopiert": "Copied to the clipboard",
@@ -494,7 +610,8 @@ const en = <String, String>{
   "JUN": "JUN",
   "Je kleiner, desto gleichmäßiger": "The smaller, the more even",
   "Jede Minute": "Every minute",
-  "Jede Note nach ihrem Gewicht, egal aus welchem Fach": "Every grade by its weight, whatever the subject",
+  "Jede Note nach ihrem Gewicht, egal aus welchem Fach":
+      "Every grade by its weight, whatever the subject",
   "Jede Stunde": "Every hour",
   "Jede {0}-Stunde": "Every {0} lesson",
   "Jede {0}-Stunde am {1}": "Every {0} lesson on {1}",
@@ -523,16 +640,19 @@ const en = <String, String>{
   "Keine Empfänger gefunden.": "No recipients found.",
   "Keine Erinnerungen": "No reminders",
   "Keine Ferien eingetragen": "No holidays entered",
-  "Keine Ferien eingetragen – in den Einstellungen nachtragen.": "No holidays entered – add them in the settings.",
+  "Keine Ferien eingetragen – in den Einstellungen nachtragen.":
+      "No holidays entered – add them in the settings.",
   "Keine Internetverbindung": "No internet connection",
   "Keine Noten in diesem Zeitraum": "No grades in this period",
   "Keine Prüfung eingetragen": "No test entered",
   "Keine Prüfung in Sicht": "No test in sight",
-  "Keine Prüfungen in Sicht. Öffne den Kalender, damit die App auch weiter entfernte Wochen kennt.": "No tests in sight. Open the calendar so the app also knows weeks further away.",
+  "Keine Prüfungen in Sicht. Öffne den Kalender, damit die App auch weiter entfernte Wochen kennt.":
+      "No tests in sight. Open the calendar so the app also knows weeks further away.",
   "Keine Schule": "No school",
   "Keine Verbindung": "No connection",
   "Keine Verbindung mit \"{0}\" möglich": "Cannot connect to \"{0}\"",
-  "Keine Verbindung mit \"{0}\" möglich. Bitte überprüfe deine Internetverbindung.\nWenn du \"Andere Schule\" ausgewählt hast, musst du eine gültige Adresse eingeben.": "Cannot connect to \"{0}\". Please check your internet connection.\nIf you chose \"Other school\", you have to enter a valid address.",
+  "Keine Verbindung mit \"{0}\" möglich. Bitte überprüfe deine Internetverbindung.\nWenn du \"Andere Schule\" ausgewählt hast, musst du eine gültige Adresse eingeben.":
+      "Cannot connect to \"{0}\". Please check your internet connection.\nIf you chose \"Other school\", you have to enter a valid address.",
   "Keine eingetragen": "None entered",
   "Keine empfangenen Mitteilungen": "No received messages",
   "Keine neuen Benachrichtigungen": "No new notifications",
@@ -540,14 +660,17 @@ const en = <String, String>{
   "Keine ungelesenen Mitteilungen": "No unread messages",
   "Keine ungelesenen Mitteilungen.": "No unread messages.",
   "Keine {0}": "No {0}",
-  "Klappt es nicht? Du kannst dich abmelden – die Sperre ist dann aus, und du meldest dich mit deinem Passwort neu an.": "Not working? You can log out – the lock is then off, and you log in again with your password.",
+  "Klappt es nicht? Du kannst dich abmelden – die Sperre ist dann aus, und du meldest dich mit deinem Passwort neu an.":
+      "Not working? You can log out – the lock is then off, and you log in again with your password.",
   "Krank melden / vorentschuldigen": "Report sick / announce absence",
   "Krankheit": "Illness",
-  "Kurze Intervalle verbrauchen mehr Akku und Datenvolumen.": "Short intervals use more battery and data.",
+  "Kurze Intervalle verbrauchen mehr Akku und Datenvolumen.":
+      "Short intervals use more battery and data.",
   "Kürzel": "Abbreviation",
   "Kürzel bearbeiten": "Edit abbreviations",
   "Kürzel {0}": "Abbreviation {0}",
-  "Laurin bedankt sich für deine Unterstützung!": "Laurin thanks you for your support!",
+  "Laurin bedankt sich für deine Unterstützung!":
+      "Laurin thanks you for your support!",
   "Leeren": "Clear",
   "Legende": "Legend",
   "Lehrer": "Teacher",
@@ -561,7 +684,8 @@ const en = <String, String>{
   "Linux": "Linux",
   "Lizenz": "Licence",
   "Login": "Login",
-  "Lädt Anhänge automatisch herunter, damit sie offline verfügbar sind": "Downloads attachments automatically so they are available offline",
+  "Lädt Anhänge automatisch herunter, damit sie offline verfügbar sind":
+      "Downloads attachments automatically so they are available offline",
   "Lädt zusätzlich die Kalenderwoche": "Also loads the calendar week",
   "Läuft gerade": "In progress",
   "Löschen": "Delete",
@@ -571,27 +695,33 @@ const en = <String, String>{
   "Mehr": "More",
   "Mehr …": "More …",
   "Melde dich in der App an.": "Log in in the app.",
-  "Melden, sobald es etwas Neues im Register gibt": "Tell me as soon as there is something new in the register",
+  "Melden, sobald es etwas Neues im Register gibt":
+      "Tell me as soon as there is something new in the register",
   "Mensa": "Canteen",
   "Mensa-Erinnerung": "Canteen reminder",
   "Merkheft": "Homework diary",
   "Mi": "We",
   "Michael Debertol": "Michael Debertol",
   "Min": "min",
-  "Mindestens zwei Zeichen eingeben.\n\nGesucht wird in allem, was die App schon geladen hat: Mitteilungen, Einträge, Noten, Fächer, Stundenplan und Absenzen. Was du in dieser Sitzung noch nicht geöffnet hast, ist noch nicht dabei.": "Enter at least two characters.\n\nThe search covers everything the app has loaded already: messages, entries, grades, subjects, timetable and absences. What you have not opened in this session is not included yet.",
+  "Mindestens zwei Zeichen eingeben.\n\nGesucht wird in allem, was die App schon geladen hat: Mitteilungen, Einträge, Noten, Fächer, Stundenplan und Absenzen. Was du in dieser Sitzung noch nicht geöffnet hast, ist noch nicht dabei.":
+      "Enter at least two characters.\n\nThe search covers everything the app has loaded already: messages, entries, grades, subjects, timetable and absences. What you have not opened in this session is not included yet.",
   "Mini-Fenster": "Mini window",
   "Minute": "minute",
   "Minuten": "minutes",
-  "Mit Fingerabdruck, Gesicht oder Windows Hello": "With fingerprint, face or Windows Hello",
+  "Mit Fingerabdruck, Gesicht oder Windows Hello":
+      "With fingerprint, face or Windows Hello",
   "Mit Grafik": "With graphic",
   "Mit Kalenderblatt": "With calendar sheet",
   "Mit Vor- und Nachnamen bestätigen": "Confirm with first and last name",
-  "Mit {0} brauchst du im Schnitt mindestens ": "With {0} you need on average at least ",
-  "Mit {0} nicht erreichbar: nötig wäre im Schnitt {1}.": "Not reachable with {0}: you would need an average of {1}.",
+  "Mit {0} brauchst du im Schnitt mindestens ":
+      "With {0} you need on average at least ",
+  "Mit {0} nicht erreichbar: nötig wäre im Schnitt {1}.":
+      "Not reachable with {0}: you would need an average of {1}.",
   "Mit „Stimme nicht zu“ beantwortet.": "Answered with “I do not agree”.",
   "Mit „Stimme zu“ beantwortet.": "Answered with “I agree”.",
   "Mitteilung senden?": "Send message?",
-  "Mitteilung, auf die du antwortest, unten anfügen": "Attach the message you are replying to below",
+  "Mitteilung, auf die du antwortest, unten anfügen":
+      "Attach the message you are replying to below",
   "Mitteilungen": "Messages",
   "Mitteilungen einmal in der App öffnen": "Open the messages once in the app",
   "Mitteilungen schreiben": "Write messages",
@@ -622,10 +752,12 @@ const en = <String, String>{
   "Neu im Digitalen Register": "New in the Digitales Register",
   "Neu laden": "Reload",
   "Neue Einträge": "New entries",
-  "Neue Einträge, Nachrichten und Noten im Digitalen Register": "New entries, messages and grades in the Digitales Register",
+  "Neue Einträge, Nachrichten und Noten im Digitalen Register":
+      "New entries, messages and grades in the Digitales Register",
   "Neue Email-Adresse": "New email address",
   "Neue Mitteilung": "New message",
-  "Neue Mitteilungen direkt aus der App senden": "Send new messages straight from the app",
+  "Neue Mitteilungen direkt aus der App senden":
+      "Send new messages straight from the app",
   "Neue Note erstellen": "Create new grade",
   "Neue Notiz": "New note",
   "Neue oder geänderte Einträge markieren": "Mark new or changed entries",
@@ -650,8 +782,10 @@ const en = <String, String>{
   "Noch fehlbar": "Still allowed",
   "Noch keine Absenzen": "No absences yet",
   "Noch keine Absenzen geladen.": "No absences loaded yet.",
-  "Noch keine Absenzen, die sich einem Fach zuordnen lassen": "No absences yet that can be assigned to a subject",
-  "Noch keine Benachrichtigungen. Ab jetzt bleibt hier jede stehen, auch wenn sie gelesen ist.": "No notifications yet. From now on every one stays here, even once it is read.",
+  "Noch keine Absenzen, die sich einem Fach zuordnen lassen":
+      "No absences yet that can be assigned to a subject",
+  "Noch keine Benachrichtigungen. Ab jetzt bleibt hier jede stehen, auch wenn sie gelesen ist.":
+      "No notifications yet. From now on every one stays here, even once it is read.",
   "Noch keine Mitteilungen": "No messages yet",
   "Noch keine Noten": "No grades yet",
   "Noch keine Noten für eine Berechnung.": "No grades yet for a calculation.",
@@ -661,7 +795,8 @@ const en = <String, String>{
   "Noch möglich": "Still possible",
   "Noch nicht entschuldigt": "Not justified yet",
   "Noch nichts geladen.": "Nothing loaded yet.",
-  "Noch nichts geplant. Tippe auf „Planen“ oder im Kalender auf einen Tag.": "Nothing planned yet. Tap “Plan” or a day in the calendar.",
+  "Noch nichts geplant. Tippe auf „Planen“ oder im Kalender auf einen Tag.":
+      "Nothing planned yet. Tap “Plan” or a day in the calendar.",
   "Noch {0} Stunden bis zur Grenze": "{0} lessons left until the limit",
   "Normales Fenster": "Normal window",
   "Note": "Grade",
@@ -673,7 +808,8 @@ const en = <String, String>{
   "Noten in einem Diagramm darstellen": "Show grades in a chart",
   "Noten nach Art sortieren": "Sort grades by type",
   "Noten pro Monat": "Grades per month",
-  "Noten und Absenzen nach Stunde, Tag, Fach und Monat": "Grades and absences by lesson, day, subject and month",
+  "Noten und Absenzen nach Stunde, Tag, Fach und Monat":
+      "Grades and absences by lesson, day, subject and month",
   "Notenauswertung": "Grade analysis",
   "Notendiagramm": "Grade chart",
   "Notendurchschnitt": "Grade average",
@@ -696,8 +832,10 @@ const en = <String, String>{
   "Nur am {0}, {1}. Stunde": "Only on {0}, lesson {1}",
   "Nur an diesem Tag": "Only on this day",
   "Nur diese Stunde": "Only this lesson",
-  "Nur diese Tabelle zählt. Die Zeiten, die das Register selbst mitliefert, werden nicht verwendet.": "Only this table counts. The times the register itself provides are not used.",
-  "Nur eine kleine Notiz auf der Hausaufgaben-Seite – zählt sonst nirgends.": "Just a small note on the homework page – counts nowhere else.",
+  "Nur diese Tabelle zählt. Die Zeiten, die das Register selbst mitliefert, werden nicht verwendet.":
+      "Only this table counts. The times the register itself provides are not used.",
+  "Nur eine kleine Notiz auf der Hausaufgaben-Seite – zählt sonst nirgends.":
+      "Just a small note on the homework page – counts nowhere else.",
   "Nur im Kalender markieren": "Only mark in the calendar",
   "Nur im Kalender zu sehen": "Only visible in the calendar",
   "Nur vorgemerkt": "Only noted",
@@ -711,10 +849,13 @@ const en = <String, String>{
   "OK": "OK",
   "OKT": "OCT",
   "Oder": "Or",
-  "Oder einen Fehler melden – als GitHub-Issue": "Or report a bug – as a GitHub issue",
-  "Offline-Modus aktiv. Zuletzt synchronisiert {0}.": "Offline mode active. Last synced {0}.",
+  "Oder einen Fehler melden – als GitHub-Issue":
+      "Or report a bug – as a GitHub issue",
+  "Offline-Modus aktiv. Zuletzt synchronisiert {0}.":
+      "Offline mode active. Last synced {0}.",
   "Offline-Modus aktiv. {0}.": "Offline mode active. {0}.",
-  "Ohne Administratorrechte geht es nicht – Windows muss dem Zertifikat einmal vertrauen.": "It does not work without administrator rights – Windows has to trust the certificate once.",
+  "Ohne Administratorrechte geht es nicht – Windows muss dem Zertifikat einmal vertrauen.":
+      "It does not work without administrator rights – Windows has to trust the certificate once.",
   "Ohne die erklärende zweite Zeile": "Without the explaining second line",
   "Ok": "OK",
   "Okt": "OCT",
@@ -765,7 +906,8 @@ const en = <String, String>{
   "Schmal": "Narrow",
   "Schnitt": "Average",
   "Schnitt aller Noten": "Average of all grades",
-  "Schnitt der Fächerschnitte, wie in der Notenübersicht": "Average of the subject averages, as in the grade overview",
+  "Schnitt der Fächerschnitte, wie in der Notenübersicht":
+      "Average of the subject averages, as in the grade overview",
   "Schnitt {0}": "Average {0}",
   "Schnitt {0} → {1}": "Average {0} → {1}",
   "Schreiben": "Write",
@@ -779,7 +921,8 @@ const en = <String, String>{
   "Schulsamstag": "School Saturday",
   "Schulschluss ": "School ends ",
   "Schulschluss anzeigen": "Show end of school",
-  "Schulschluss beim Stunden-Countdown": "End of school in the lesson countdown",
+  "Schulschluss beim Stunden-Countdown":
+      "End of school in the lesson countdown",
   "Schulschluss in {0}": "School ends in {0}",
   "Schulschluss!": "School's out!",
   "Schultag": "school day",
@@ -788,12 +931,14 @@ const en = <String, String>{
   "Schulwochen übrig": "School weeks left",
   "Schwächste Fächer": "Weakest subjects",
   "Schwächstes Fach": "Weakest subject",
-  "See the GNU General Public License for more details.": "See the GNU General Public License for more details.",
+  "See the GNU General Public License for more details.":
+      "See the GNU General Public License for more details.",
   "Sehen, wann etwas eingetragen wurde": "See when something was entered",
   "Sekunde": "second",
   "Sekunden": "seconds",
   "Selbst eingestellt": "Set by hand",
-  "Selbst eingestellt – laut Stundenplan {0}": "Set by hand – the timetable says {0}",
+  "Selbst eingestellt – laut Stundenplan {0}":
+      "Set by hand – the timetable says {0}",
   "Selbsterklärung": "Self-declaration",
   "Selbsterklärung (optional)": "Self-declaration (optional)",
   "Semester": "Semester",
@@ -814,7 +959,8 @@ const en = <String, String>{
   "Staatsfeiertag": "National holiday",
   "Stand ": "As of ",
   "Standard": "Default",
-  "Startet mit Windows und benachrichtigt dich auch, wenn die App geschlossen ist": "Starts with Windows and notifies you even when the app is closed",
+  "Startet mit Windows und benachrichtigt dich auch, wenn die App geschlossen ist":
+      "Starts with Windows and notifies you even when the app is closed",
   "Startseite": "Start page",
   "Statistik": "Statistics",
   "Status": "Status",
@@ -830,7 +976,8 @@ const en = <String, String>{
   "Stunden bis zur Grenze": "Lessons until the limit",
   "Stunden bis zur {0}-%-Grenze": "lessons until the {0} % limit",
   "Stunden bisher / im Jahr": "Lessons so far / in the year",
-  "Stunden im Kalender mit diesen Farben färben": "Colour the lessons in the calendar with these colours",
+  "Stunden im Kalender mit diesen Farben färben":
+      "Colour the lessons in the calendar with these colours",
   "Stunden im Schuljahr": "Lessons in the school year",
   "Stunden noch nicht eingetragen": "Lessons not entered yet",
   "Stunden pro Woche: {0}": "Lessons per week: {0}",
@@ -860,20 +1007,24 @@ const en = <String, String>{
   "Tests": "Tests",
   "Tests immer rot umrahmen": "Always frame tests in red",
   "Text": "Text",
-  "This is free software, and you are welcome to redistribute it under certain conditions.\nThis program comes with ABSOLUTELY NO WARRANTY.": "This is free software, and you are welcome to redistribute it under certain conditions.\nThis program comes with ABSOLUTELY NO WARRANTY.",
+  "This is free software, and you are welcome to redistribute it under certain conditions.\nThis program comes with ABSOLUTELY NO WARRANTY.":
+      "This is free software, and you are welcome to redistribute it under certain conditions.\nThis program comes with ABSOLUTELY NO WARRANTY.",
   "Tippe auf das Diagramm, um Details zu sehen": "Tap the chart to see details",
-  "Tippe mindestens zwei Zeichen, um zu suchen.": "Type at least two characters to search.",
+  "Tippe mindestens zwei Zeichen, um zu suchen.":
+      "Type at least two characters to search.",
   "Titel": "Title",
   "Trend ": "Trend ",
   "Trend / Monat": "Trend / month",
   "Trend pro Monat": "Trend per month",
   "Trend {0} pro Monat": "Trend {0} per month",
-  "Trend, Streuung und „Was brauche ich noch?“ bei den Noten": "Trend, spread and “What do I still need?” for the grades",
+  "Trend, Streuung und „Was brauche ich noch?“ bei den Noten":
+      "Trend, spread and “What do I still need?” for the grades",
   "Tut uns leid!": "Sorry!",
   "Uhrzeit": "Time",
   "Uhrzeit am Vorabend": "Time on the evening before",
   "Uhrzeit der Abendübersicht": "Time of the evening summary",
-  "Um zu beginnen, importiere entweder bestehende Noten aus einem oder mehreren Fächern\noder füge eine erste Note hinzu.": "To start, either import existing grades from one or more subjects\nor add a first grade.",
+  "Um zu beginnen, importiere entweder bestehende Noten aus einem oder mehreren Fächern\noder füge eine erste Note hinzu.":
+      "To start, either import existing grades from one or more subjects\nor add a first grade.",
   "Unbekannt": "Unknown",
   "Ungelesen": "Unread",
   "Ungelesene Mitteilung": "Unread message",
@@ -882,7 +1033,8 @@ const en = <String, String>{
   "Ungültiger Wert": "Invalid value",
   "Unknown Error:\n{0}": "Unknown error:\n{0}",
   "Unknown error": "Unknown error",
-  "Unterlagen der Lehrer zu ihren Kursen": "The teachers' documents for their courses",
+  "Unterlagen der Lehrer zu ihren Kursen":
+      "The teachers' documents for their courses",
   "Unterschrift": "Signature",
   "Unterstütze die App": "Support the app",
   "Updates": "Updates",
@@ -901,7 +1053,8 @@ const en = <String, String>{
   "Verspätungen": "Late arrivals",
   "Versäumte Stunden": "Missed lessons",
   "Verwerfen": "Discard",
-  "Viele Funktionen von Version 10 stammen aus dem Fork von ": "Many features of version 10 come from the fork by ",
+  "Viele Funktionen von Version 10 stammen aus dem Fork von ":
+      "Many features of version 10 come from the fork by ",
   "Von": "From",
   "Von Stunde": "From lesson",
   "Von der ": "From the ",
@@ -910,24 +1063,32 @@ const en = <String, String>{
   "Vor {0}": "Before {0}",
   "Vor- und Nachname": "First and last name",
   "Voreinstellung wiederherstellen": "Restore defaults",
-  "Vorentschuldigen und Entschuldigungen aus der App senden": "Announce absences in advance and send justifications from the app",
+  "Vorentschuldigen und Entschuldigungen aus der App senden":
+      "Announce absences in advance and send justifications from the app",
   "Vorentschuldigt": "Announced in advance",
-  "Vorentschuldigte und vergangene Absenzen farbig hervorheben": "Highlight announced and past absences in colour",
+  "Vorentschuldigte und vergangene Absenzen farbig hervorheben":
+      "Highlight announced and past absences in colour",
   "Vorentschuldigung entfernen?": "Remove the advance notice?",
   "Vorentschuldigung entfernt": "Advance notice removed",
-  "Vorgemerkte Tage stehen nur in der App, nicht im Register. Im Kalender sind die Stunden grau durchgestrichen. Mit „Automatisch eintragen“ meldet die App die Abwesenheit selbst im Register, sobald die erste Stunde begonnen hat – {0}.": "Noted days are only in the app, not in the register. In the calendar the lessons are struck through in grey. With “Enter automatically” the app reports the absence in the register itself as soon as the first lesson has begun – {0}.",
-  "Vorgemerkte Tage und wann sie eingetragen werden": "Noted days and when they will be entered",
+  "Vorgemerkte Tage liegen als unsichtbare Notiz im Register, so kennen sie auch deine anderen Geräte. Im Kalender sind die Stunden grau durchgestrichen. Mit „Automatisch eintragen“ meldet die App die Abwesenheit selbst im Register, sobald die erste Stunde begonnen hat – {0}.":
+      "",
+  "Vorgemerkte Tage und wann sie eingetragen werden":
+      "Noted days and when they will be entered",
   "Vorschau: {0} Tage": "Preview: {0} days",
   "Vorschlag oder Fehler melden": "Make a suggestion or report a bug",
-  "Wann die Stunden beginnen und enden – die Abstände zeigen die Pausen": "When the lessons start and end – the gaps show the breaks",
+  "Wann die Stunden beginnen und enden – die Abstände zeigen die Pausen":
+      "When the lessons start and end – the gaps show the breaks",
   "Wann eintragen": "When to enter",
   "Warnen ab {0} % versäumten Stunden": "Warn from {0} % missed lessons",
   "Warnschwelle": "Warning threshold",
   "Was brauche ich noch?": "What do I still need?",
   "Was du dir selbst eingetragen hast": "What you entered yourself",
-  "Was hast du gemacht, was ist passiert, was hättest du erwartet?": "What did you do, what happened, what would you have expected?",
-  "Was nicht jeder braucht. Seiten davon findest du unter „Mehr …“.": "What not everybody needs. Its pages are under “More …”.",
-  "Was soll die App können, und wofür brauchst du es?": "What should the app be able to do, and what do you need it for?",
+  "Was hast du gemacht, was ist passiert, was hättest du erwartet?":
+      "What did you do, what happened, what would you have expected?",
+  "Was nicht jeder braucht. Seiten davon findest du unter „Mehr …“.":
+      "What not everybody needs. Its pages are under “More …”.",
+  "Was soll die App können, und wofür brauchst du es?":
+      "What should the app be able to do, and what do you need it for?",
   "Was zeigen": "What to show",
   "Weihnachtsferien": "Christmas holidays",
   "Weiter": "Next",
@@ -937,7 +1098,8 @@ const en = <String, String>{
   "Widget anpassen": "Customise widget",
   "Widgets": "Widgets",
   "Wie beim Melden einer Abwesenheit": "As when reporting an absence",
-  "Wie eine Hausaufgabe: zum Abhaken, zählt bei „Demnächst“ und im Wochenfortschritt.": "Like homework: to tick off, counts in “Coming up” and in the week's progress.",
+  "Wie eine Hausaufgabe: zum Abhaken, zählt bei „Demnächst“ und im Wochenfortschritt.":
+      "Like homework: to tick off, counts in “Coming up” and in the week's progress.",
   "Wie oft soll geprüft werden?": "How often should it check?",
   "Wie viel noch geht": "How much is still possible",
   "Wiederhergestellt": "Restored",
@@ -946,8 +1108,10 @@ const en = <String, String>{
   "Windows-Widgets": "Windows widgets",
   "Winterferien": "Winter holidays",
   "Wird am {0} eingetragen": "Will be entered on {0}",
-  "Wird angezeigt, wenn für ein Fach kein Kürzel vorhanden ist": "Shown when a subject has no abbreviation",
-  "Wird aus dem Stundenplan ermittelt, sobald der Kalender geladen ist": "Worked out from the timetable once the calendar is loaded",
+  "Wird angezeigt, wenn für ein Fach kein Kürzel vorhanden ist":
+      "Shown when a subject has no abbreviation",
+  "Wird aus dem Stundenplan ermittelt, sobald der Kalender geladen ist":
+      "Worked out from the timetable once the calendar is loaded",
   "Wird automatisch eingetragen": "Will be entered automatically",
   "Wird heruntergeladen …": "Downloading …",
   "Wird hochgeladen …": "Uploading …",
@@ -966,7 +1130,8 @@ const en = <String, String>{
   "Zufällig bis": "Random up to",
   "Zukunft": "Future",
   "Zuletzt synchronisiert {0}": "Last synced {0}",
-  "Zuletzt synchronisiert {0} (1. Semester) / {1} (2. Semester)": "Last synced {0} (1st semester) / {1} (2nd semester)",
+  "Zuletzt synchronisiert {0} (1. Semester) / {1} (2. Semester)":
+      "Last synced {0} (1st semester) / {1} (2nd semester)",
   "Zuletzt synchronisiert {0}.": "Last synced {0}.",
   "Zum Quellcode": "To the source code",
   "Zum Schulende": "To the end of school",
@@ -982,15 +1147,19 @@ const en = <String, String>{
   "aktuell": "current",
   "alle": "all",
   "auch wenn die App geschlossen ist": "even when the app is closed",
-  "aus dem Stundenplan gezählt, nicht geschätzt": "counted from the timetable, not estimated",
+  "aus dem Stundenplan gezählt, nicht geschätzt":
+      "counted from the timetable, not estimated",
   "bearbeiten": "edit",
   "bei rund {0} Stunden am Tag": "at about {0} lessons a day",
   "bis ": "until ",
-  "bis zum Schulende – Grenze {0} % des Schuljahres": "until the end of school – limit {0} % of the school year",
+  "bis zum Schulende – Grenze {0} % des Schuljahres":
+      "until the end of school – limit {0} % of the school year",
   "bis zur Grenze von ": "until the limit of ",
   "bis zur Grenze von {0} %": "up to the {0} % limit",
   "bis {0}": "until {0}",
-  "dafür muss die App offen sein oder der Hintergrunddienst laufen (Einstellungen → Benachrichtigungen)": "for this the app has to be open or the background service running (Settings → Notifications)",
+  "dafür muss die App offen sein oder der Hintergrunddienst laufen (Einstellungen → Benachrichtigungen)":
+      "for this the app has to be open or the background service running (Settings → Notifications)",
+  "dazu {0} Stunden geplant": "plus {0} lessons planned",
   "einer Note": "one grade",
   "entschuldigt": "justified",
   "geht's los": "here we go",
@@ -1023,8 +1192,10 @@ const en = <String, String>{
   "schulisch": "on behalf of the school",
   "so wenige wie nötig": "as few as needed",
   "um ": "at ",
-  "von allen {0} Stunden des Schuljahres": "of all {0} lessons of the school year",
-  "von den {0} Stunden, die bisher stattgefunden haben": "of the {0} lessons that have taken place so far",
+  "von allen {0} Stunden des Schuljahres":
+      "of all {0} lessons of the school year",
+  "von den {0} Stunden, die bisher stattgefunden haben":
+      "of the {0} lessons that have taken place so far",
   "von {0} Stunden bis heute": "of {0} lessons up to today",
   "vor {0} {1}": "{0} {1} ago",
   "z. B. Kalender lädt nicht": "e.g. the calendar does not load",
@@ -1036,11 +1207,13 @@ const en = <String, String>{
   "zB. Turnsachen mitnehmen": "e.g. bring PE kit",
   "zB. prüft jeden Dienstag mündlich": "e.g. tests orally every Tuesday",
   "zu Stundenbeginn": "at the start of the lesson",
-  "{0} % der Stunden gefehlt": "{0} % of the lessons missed",
   "{0} & Simon Wachtler": "{0} & Simon Wachtler",
   "{0} (GitHub-Releases)": "{0} (GitHub releases)",
-  "{0} Absenzen warten auf eine Entschuldigung": "{0} absences are waiting to be justified",
-  "{0} Absenzen warten noch auf eine Entschuldigung.": "{0} absences are still waiting to be justified.",
+  "{0} ({1} % mit geplanten)": "{0} ({1} % with planned)",
+  "{0} Absenzen warten auf eine Entschuldigung":
+      "{0} absences are waiting to be justified",
+  "{0} Absenzen warten noch auf eine Entschuldigung.":
+      "{0} absences are still waiting to be justified.",
   "{0} Einträge": "{0} entries",
   "{0} Erinnerungen": "{0} reminders",
   "{0} Fächer": "{0} subjects",
@@ -1051,14 +1224,17 @@ const en = <String, String>{
   "{0} Prüfungen in den nächsten Monaten": "{0} tests in the coming months",
   "{0} Prüfungen in dieser Woche": "{0} tests this week",
   "{0} Schulstunden": "{0} school lessons",
-  "{0} Schultage laut Schulkalender": "{0} school days according to the school calendar",
-  "{0} Schultage laut Schulkalender, Stunden aus dem Stundenplan": "{0} school days according to the school calendar, lessons from the timetable",
+  "{0} Schultage laut Schulkalender":
+      "{0} school days according to the school calendar",
+  "{0} Schultage laut Schulkalender, Stunden aus dem Stundenplan":
+      "{0} school days according to the school calendar, lessons from the timetable",
   "{0} Schulwochen bis zum {1}": "{0} school weeks until {1}",
   "{0} Std. versäumt": "{0} h missed",
   "{0} Stunden": "{0} lessons",
   "{0} Stunden betroffen": "{0} lessons affected",
   "{0} Stunden pro Woche": "{0} lessons per week",
-  "{0} Stunden pro Woche (aus dem Stundenplan)": "{0} lessons per week (from the timetable)",
+  "{0} Stunden pro Woche (aus dem Stundenplan)":
+      "{0} lessons per week (from the timetable)",
   "{0} Stunden pro Woche (eingestellt)": "{0} lessons per week (set)",
   "{0} T.": "{0} d",
   "{0} Tage": "{0} days",
@@ -1070,7 +1246,9 @@ const en = <String, String>{
   "{0} als „{1}“ eingetragen": "{0} entered as “{1}”",
   "{0} als „{1}“ entschuldigt": "{0} justified as “{1}”",
   "{0} ausgeblendet": "{0} hidden",
-  "{0} der ersten Stunde, plus zufällig bis zu {1} min": "{0} of the first lesson, plus randomly up to {1} min",
+  "{0} der Stunden gefehlt": "{0} of the lessons missed",
+  "{0} der ersten Stunde, plus zufällig bis zu {1} min":
+      "{0} of the first lesson, plus randomly up to {1} min",
   "{0} eingetragen.": "{0} entered.",
   "{0} ganze Schultage": "{0} whole school days",
   "{0} ganze Schulwochen": "{0} whole school weeks",
@@ -1085,7 +1263,8 @@ const en = <String, String>{
   "{0} offen": "{0} open",
   "{0} von rund {1} Stunden versäumt": "{0} of about {1} lessons missed",
   "{0} von {1} ausgewählt": "{0} of {1} selected",
-  "{0} von {1} eingeschaltet – in den Einstellungen": "{0} of {1} switched on – in the settings",
+  "{0} von {1} eingeschaltet – in den Einstellungen":
+      "{0} of {1} switched on – in the settings",
   "{0} weitere Tage": "{0} more days",
   "{0} wiederhergestellt.": "{0} restored.",
   "{0} · Heute": "{0} · Today",
@@ -1101,14 +1280,17 @@ const en = <String, String>{
   "{0}.–{1}. Stunde": "Lessons {0}–{1}",
   "{0}: ausnahmsweise Schule{1}": "{0}: school as an exception{1}",
   "{0}: {1} Prüfungen": "{0}: {1} tests",
-  "Öffne die App einmal, dann erscheinen hier deine Daten.": "Open the app once, then your data shows up here.",
+  "Öffne die App einmal, dann erscheinen hier deine Daten.":
+      "Open the app once, then your data shows up here.",
   "Öffnen": "Open",
-  "Öffnet GitHub im Browser, mit allem schon ausgefüllt. Dort nur noch mit deinem GitHub-Konto auf „Create“ tippen. App-Version und Gerät werden angehängt, sonst nichts.": "Opens GitHub in the browser with everything filled in. There you only tap “Create” with your GitHub account. The app version and device are attached, nothing else.",
+  "Öffnet GitHub im Browser, mit allem schon ausgefüllt. Dort nur noch mit deinem GitHub-Konto auf „Create“ tippen. App-Version und Gerät werden angehängt, sonst nichts.":
+      "Opens GitHub in the browser with everything filled in. There you only tap “Create” with your GitHub account. The app version and device are attached, nothing else.",
   "Über der Grenze": "Over the limit",
   "Über die App": "About the app",
   "Über diese App": "About this app",
   "über der Grenze von {0} %": "over the {0} % limit",
-  "„Schulschluss in 2:15:00“ neben dem Countdown oben – im Tooltip steht er immer": "“School ends in 2:15:00” next to the countdown at the top – it is always in the tooltip",
+  "„Schulschluss in 2:15:00“ neben dem Countdown oben – im Tooltip steht er immer":
+      "“School ends in 2:15:00” next to the countdown at the top – it is always in the tooltip",
   "⌘+Enter speichert": "⌘+Enter saves",
   "⌘+Klick öffnet den Link": "⌘+click opens the link",
 };

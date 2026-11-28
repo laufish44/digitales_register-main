@@ -30,6 +30,7 @@ import 'package:dr/background/credentials.dart';
 import 'package:dr/i18n.dart';
 import 'package:dr/notifications/notification_service.dart';
 import 'package:dr/notifications/register_api.dart';
+import 'package:dr/planned_absence_sync.dart';
 import 'package:dr/planned_absences.dart';
 import 'package:flutter/widgets.dart';
 import 'package:intl/intl.dart';
@@ -57,6 +58,18 @@ Future<void> announceEntered(List<PlannedAbsence> entered) async {
 
 /// Logs in with the stored credentials and sends what is due. For the
 /// background, where the app's own connection does not exist.
+/// For the background checks, logged in already: take over the plans made
+/// on other devices, put the next one on the alarm clock, send what is due.
+Future<void> syncAndRunPlannedAbsences(RegisterApi api) async {
+  RegisterPost post =
+      (path, args) => api.post(path, Map<String, dynamic>.from(args));
+  if (await PlannedAbsenceSync.isDue(every: const Duration(minutes: 10))) {
+    await PlannedAbsenceSync.run(post);
+  }
+  await runDuePlannedAbsences(api);
+  await schedulePlannedAbsenceWakeups();
+}
+
 Future<List<PlannedAbsence>> runDuePlannedAbsences(
     [RegisterApi? loggedIn]) async {
   final pending = (await PlannedAbsenceStore.load()).where((a) => a.isDue);
@@ -155,6 +168,11 @@ void startPlannedAbsenceTimer(
   Future<void> tick() async {
     if (ready != null && !ready()) return;
     try {
+      // Plans from the other devices, and this one's to them.
+      if (await PlannedAbsenceSync.isDue()) {
+        await PlannedAbsenceSync.run(send);
+        await schedulePlannedAbsenceWakeups();
+      }
       final due = (await PlannedAbsenceStore.load()).where((a) => a.isDue);
       if (due.isEmpty) return;
       final entered = await PlannedAbsenceStore.runDue(send);

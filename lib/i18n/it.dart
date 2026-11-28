@@ -20,11 +20,16 @@
 // ignore_for_file: lines_longer_than_80_chars
 
 const it = <String, String>{
-  "\n\nApp Version: {0}\nOS: {1}\nServer: {2}": "\n\nVersione dell'app: {0}\nSistema: {1}\nServer: {2}",
-  "\nBeim Einlesen der Daten ist ein Fehler aufgetreten.\nBitte benachrichtige uns, damit wir diesen Fehler beheben können.\nBitte beachte, dass das Fehlerprotokoll möglicherweise private Daten enthält.": "\nSi è verificato un errore durante la lettura dei dati.\nAvvisaci, così possiamo correggerlo.\nTieni presente che il registro degli errori può contenere dati privati.",
-  "\nDieser Fehler kann auftreten, wenn zwei Geräte gleichzeitig auf dasselbe Konto zugreifen.\nIn diesem Fall kannst du versuchen, die App zu schließen und erneut zu öffnen.\n\nFalls dies nicht zutrifft, bitte benachrichtige uns, damit wir diesen Fehler beheben können.": "\nQuesto errore può verificarsi se due dispositivi usano lo stesso account contemporaneamente.\nIn tal caso prova a chiudere e riaprire l'app.\n\nSe non è così, avvisaci, così possiamo correggerlo.",
-  "\nEine Funktion wird eventuell noch nicht unterstützt.\nBitte benachrichtige uns, damit wir diesen Fehler beheben können:": "\nUna funzione potrebbe non essere ancora supportata.\nAvvisaci, così possiamo correggerla:",
-  "\n{0} – noch nicht im Register eingetragen": "\n{0} – non ancora inserito nel registro",
+  "\n\nApp Version: {0}\nOS: {1}\nServer: {2}":
+      "\n\nVersione dell'app: {0}\nSistema: {1}\nServer: {2}",
+  "\nBeim Einlesen der Daten ist ein Fehler aufgetreten.\nBitte benachrichtige uns, damit wir diesen Fehler beheben können.\nBitte beachte, dass das Fehlerprotokoll möglicherweise private Daten enthält.":
+      "\nSi è verificato un errore durante la lettura dei dati.\nAvvisaci, così possiamo correggerlo.\nTieni presente che il registro degli errori può contenere dati privati.",
+  "\nDieser Fehler kann auftreten, wenn zwei Geräte gleichzeitig auf dasselbe Konto zugreifen.\nIn diesem Fall kannst du versuchen, die App zu schließen und erneut zu öffnen.\n\nFalls dies nicht zutrifft, bitte benachrichtige uns, damit wir diesen Fehler beheben können.":
+      "\nQuesto errore può verificarsi se due dispositivi usano lo stesso account contemporaneamente.\nIn tal caso prova a chiudere e riaprire l'app.\n\nSe non è così, avvisaci, così possiamo correggerlo.",
+  "\nEine Funktion wird eventuell noch nicht unterstützt.\nBitte benachrichtige uns, damit wir diesen Fehler beheben können:":
+      "\nUna funzione potrebbe non essere ancora supportata.\nAvvisaci, così possiamo correggerla:",
+  "\n{0} – noch nicht im Register eingetragen":
+      "\n{0} – non ancora inserito nel registro",
   " (Stunde bis ": " (ora fino alle ",
   " (in ": " (tra ",
   " Min": " min",
@@ -37,12 +42,14 @@ const it = <String, String>{
   " pro Monat": " al mese",
   " um ": " alle ",
   " weitere": " altre",
-  " {0} Stunden lassen sich keinem Fach zuordnen.": " {0} ore non si possono assegnare a una materia.",
+  " {0} Stunden lassen sich keinem Fach zuordnen.":
+      " {0} ore non si possono assegnare a una materia.",
   " · wie {0}": " · come {0}",
   " – ausnahmsweise Schule": " – eccezionalmente scuola",
   " – danke!": " – grazie!",
   " – öffne die App": " – apri l'app",
-  "* Du hast dieses Fach aus dem Notendurchschnitt ausgeschlossen": "* Hai escluso questa materia dalla media",
+  "* Du hast dieses Fach aus dem Notendurchschnitt ausgeschlossen":
+      "* Hai escluso questa materia dalla media",
   ", 1.–{0}. Stunde": ", ore 1–{0}",
   ", zum Beispiel ": ", per esempio ",
   "1 Eintrag": "1 voce",
@@ -65,7 +72,8 @@ const it = <String, String>{
   "Ab {0} · {1}. Stunde": "Dalle {0} · {1}ª ora",
   "Abbrechen": "Annulla",
   "Abendübersicht": "Riepilogo serale",
-  "Abgehakte Einträge von Montag bis Sonntag": "Voci spuntate da lunedì a domenica",
+  "Abgehakte Einträge von Montag bis Sonntag":
+      "Voci spuntate da lunedì a domenica",
   "Abmelden": "Esci",
   "Absenz entschuldigen": "Giustifica assenza",
   "Absenz ohne Grund": "Assenza senza motivo",
@@ -76,7 +84,8 @@ const it = <String, String>{
   "Absenz-Budget": "Budget assenze",
   "Absenzen": "Assenze",
   "Absenzen einmal in der App öffnen": "Apri una volta le assenze nell'app",
-  "Absenzen einmal öffnen, dann stehen sie auch hier.": "Apri una volta le assenze, poi compaiono anche qui.",
+  "Absenzen einmal öffnen, dann stehen sie auch hier.":
+      "Apri una volta le assenze, poi compaiono anche qui.",
   "Absenzen eintragen": "Inserire assenze",
   "Absenzen im Auftrag der Schule": "Assenze per conto della scuola",
   "Absenzen im Kalender markieren": "Segna le assenze nel calendario",
@@ -95,7 +104,8 @@ const it = <String, String>{
   "Account wechseln": "Cambia account",
   "Adresse": "Indirizzo",
   "Aktualisieren": "Aggiorna",
-  "Aktuelle Stunde, Prüfungen, Tagesübersicht, Ferien-Countdown, Noten und Absenzen im Widgets-Board und auf dem Sperrbildschirm. Beim Einrichten fragt Windows einmal nach Administratorrechten.": "Ora attuale, verifiche, panoramica del giorno, conto alla rovescia per le vacanze, voti e assenze nella bacheca widget e nella schermata di blocco. Durante la configurazione Windows chiede una volta i diritti di amministratore.",
+  "Aktuelle Stunde, Prüfungen, Tagesübersicht, Ferien-Countdown, Noten und Absenzen im Widgets-Board und auf dem Sperrbildschirm. Beim Einrichten fragt Windows einmal nach Administratorrechten.":
+      "Ora attuale, verifiche, panoramica del giorno, conto alla rovescia per le vacanze, voti e assenze nella bacheca widget e nella schermata di blocco. Durante la configurazione Windows chiede una volta i diritti di amministratore.",
   "Aktuelle Woche": "Settimana attuale",
   "Aktuelles Passwort": "Password attuale",
   "Alle": "tutte",
@@ -103,7 +113,8 @@ const it = <String, String>{
   "Alle Einträge zeigen": "Mostra tutte le voci",
   "Alle Fächer": "Tutte le materie",
   "Alle gelesen": "Tutte lette",
-  "Alle kommenden Tests auf einer Zeitleiste": "Tutte le prossime verifiche su una linea temporale",
+  "Alle kommenden Tests auf einer Zeitleiste":
+      "Tutte le prossime verifiche su una linea temporale",
   "Alle {0} Minuten": "Ogni {0} minuti",
   "Alle {0} Sekunden": "Ogni {0} secondi",
   "Allerheiligen": "Ognissanti",
@@ -113,7 +124,8 @@ const it = <String, String>{
   "Als Bild teilen": "Condividi come immagine",
   "Als CSV oder PDF speichern": "Salva come CSV o PDF",
   "Altes Passwort": "Vecchia password",
-  "Am Vorabend: wie viele Stunden, welche Hausaufgaben und Tests": "La sera prima: quante ore, quali compiti e verifiche",
+  "Am Vorabend: wie viele Stunden, welche Hausaufgaben und Tests":
+      "La sera prima: quante ore, quali compiti e verifiche",
   "Am häufigsten am {0}": "Più spesso di {0}",
   "Am häufigsten fehlst du in der {0}": "Sei assente più spesso nella {0}",
   "Am {0} zwischen {1} und {2}": "Il {0} tra le {1} e le {2}",
@@ -122,7 +134,8 @@ const it = <String, String>{
   "Andere Accounts": "Altri account",
   "Andere Schule": "Altra scuola",
   "Android": "Android",
-  "Android schaut dann etwa alle {0} Minuten selbst nach – auch wenn die App geschlossen ist. Es wird nichts an einen fremden Server gesendet.": "Android controlla allora da solo circa ogni {0} minuti, anche quando l'app è chiusa. Nulla viene inviato a server di terzi.",
+  "Android schaut dann etwa alle {0} Minuten selbst nach – auch wenn die App geschlossen ist. Es wird nichts an einen fremden Server gesendet.":
+      "Android controlla allora da solo circa ogni {0} minuti, anche quando l'app è chiusa. Nulla viene inviato a server di terzi.",
   "Anfrage zum Zurücksetzen senden": "Invia richiesta di reimpostazione",
   "Angemeldet bleiben": "Resta connesso",
   "Anhang": "Allegato",
@@ -151,18 +164,24 @@ const it = <String, String>{
   "Archiviert": "Archiviate",
   "Art": "Tipo",
   "Arzttermin": "Visita medica",
-  "Auch die Sprache im Register umstellen": "Cambia la lingua anche nel registro",
-  "Auch mit {0} lauter Zehnern nicht erreichbar.": "Non raggiungibile nemmeno con {0} dieci.",
+  "Auch die Sprache im Register umstellen":
+      "Cambia la lingua anche nel registro",
+  "Auch mit {0} lauter Zehnern nicht erreichbar.":
+      "Non raggiungibile nemmeno con {0} dieci.",
   "Auf GitHub öffnen": "Apri su GitHub",
-  "Auf der Absenzenseite zeigen, wie viele Stunden bis zur Grenze von {0} % noch bleiben": "Mostra nella pagina delle assenze quante ore restano fino al limite del {0} %",
+  "Auf der Absenzenseite zeigen, wie viele Stunden bis zur Grenze von {0} % noch bleiben":
+      "Mostra nella pagina delle assenze quante ore restano fino al limite del {0} %",
   "Auf die restlichen Wochen verteilt": "Distribuite sulle settimane rimanenti",
-  "Auf diesem Gerät ist kein Fingerabdruck, Gesicht oder Windows Hello eingerichtet.": "Su questo dispositivo non è configurata né l'impronta, né il volto, né Windows Hello.",
-  "Auf diesem Gerät können keine Dateien kopiert werden.": "Su questo dispositivo non si possono copiare file.",
+  "Auf diesem Gerät ist kein Fingerabdruck, Gesicht oder Windows Hello eingerichtet.":
+      "Su questo dispositivo non è configurata né l'impronta, né il volto, né Windows Hello.",
+  "Auf diesem Gerät können keine Dateien kopiert werden.":
+      "Su questo dispositivo non si possono copiare file.",
   "Aug": "AGO",
   "August": "agosto",
   "Aus dem Stundenplan ermittelt": "Ricavato dall'orario",
   "Aus dem Stundenplan gezählt": "Contato dall'orario",
-  "Aus der Prozentangabe des Registers zurückgerechnet – genauer, sobald der Kalender geladen ist": "Ricavato dalla percentuale del registro – più preciso una volta caricato il calendario",
+  "Aus der Prozentangabe des Registers zurückgerechnet – genauer, sobald der Kalender geladen ist":
+      "Ricavato dalla percentuale del registro – più preciso una volta caricato il calendario",
   "Ausführliche Liste": "Elenco dettagliato",
   "Ausgeblendet": "Nascoste",
   "Ausklappen": "Espandi",
@@ -177,37 +196,47 @@ const it = <String, String>{
   "Beginn": "Inizio",
   "Begründung": "Motivazione",
   "Begründung eingeben": "Inserisci una motivazione",
-  "Bei einer GitHub-Adresse wird das neueste Release gelesen und die passende Datei (.exe unter Windows, .apk unter Android) heruntergeladen. Jede andere Adresse wird als latest.json gelesen.": "Per un indirizzo GitHub viene letta l'ultima release e scaricato il file adatto (.exe su Windows, .apk su Android). Qualsiasi altro indirizzo viene letto come latest.json.",
+  "Bei einer GitHub-Adresse wird das neueste Release gelesen und die passende Datei (.exe unter Windows, .apk unter Android) heruntergeladen. Jede andere Adresse wird als latest.json gelesen.":
+      "Per un indirizzo GitHub viene letta l'ultima release e scaricato il file adatto (.exe su Windows, .apk su Android). Qualsiasi altro indirizzo viene letto come latest.json.",
   "Beide": "Entrambi",
   "Beide Semester": "Entrambi i quadrimestri",
-  "Beim Löschen von Erinnerungen fragen": "Chiedi prima di eliminare i promemoria",
-  "Beim Speichern ist ein Fehler aufgetreten": "Si è verificato un errore durante il salvataggio",
-  "Beim Start prüfen, ob eine neuere Version bereitsteht": "All'avvio controlla se è disponibile una versione più recente",
-  "Beim Öffnen und nach einer Minute im Hintergrund – nur auf diesem Gerät": "All'apertura e dopo un minuto in background – solo su questo dispositivo",
+  "Beim Löschen von Erinnerungen fragen":
+      "Chiedi prima di eliminare i promemoria",
+  "Beim Speichern ist ein Fehler aufgetreten":
+      "Si è verificato un errore durante il salvataggio",
+  "Beim Start prüfen, ob eine neuere Version bereitsteht":
+      "All'avvio controlla se è disponibile una versione più recente",
+  "Beim Öffnen und nach einer Minute im Hintergrund – nur auf diesem Gerät":
+      "All'apertura e dopo un minuto in background – solo su questo dispositivo",
   "Benachrichtigungen": "Notifiche",
   "Benachrichtigungen anzeigen": "Mostra notifiche",
   "Benachrichtigungen und Verlauf": "Notifiche e cronologia",
   "Benutzername": "Nome utente",
   "Beobachtung": "Osservazione",
   "Beobachtungen": "Osservazioni",
-  "Berechne den Durchschnitt von beliebigen Noten": "Calcola la media di voti a piacere",
+  "Berechne den Durchschnitt von beliebigen Noten":
+      "Calcola la media di voti a piacere",
   "Beschreibung": "Descrizione",
   "Beste": "Migliore",
   "Beste Fächer": "Materie migliori",
   "Beste Note": "Voto migliore",
   "Bestehende Datei verwenden": "Usa il file esistente",
   "Bestes Fach": "Materia migliore",
-  "Bestes Fach, Fehlstunden, Tests und Notenverlauf – auch als Bild zum Teilen": "Materia migliore, ore perse, verifiche e andamento dei voti – anche come immagine da condividere",
+  "Bestes Fach, Fehlstunden, Tests und Notenverlauf – auch als Bild zum Teilen":
+      "Materia migliore, ore perse, verifiche e andamento dei voti – anche come immagine da condividere",
   "Bestätigen": "Conferma",
   "Bestätigung": "Conferma",
   "Betreff": "Oggetto",
   "Bis": "Fino a",
   "Bis Stunde": "Fino all'ora",
-  "Bis zu den nächsten Ferien und bis zum Schulende": "Fino alle prossime vacanze e alla fine dell'anno scolastico",
-  "Bis zum Ende des Schuljahres, gerechnet auf alle {0} Stunden": "Fino alla fine dell'anno scolastico, calcolato su tutte le {0} ore",
+  "Bis zu den nächsten Ferien und bis zum Schulende":
+      "Fino alle prossime vacanze e alla fine dell'anno scolastico",
+  "Bis zum Ende des Schuljahres, gerechnet auf alle {0} Stunden":
+      "Fino alla fine dell'anno scolastico, calcolato su tutte le {0} ore",
   "Bisher versäumt": "Perse finora",
   "Bitte gib etwas ein": "Inserisci qualcosa",
-  "Bitte lade die Absenzen neu und versuche es noch einmal": "Ricarica le assenze e riprova",
+  "Bitte lade die Absenzen neu und versuche es noch einmal":
+      "Ricarica le assenze e riprova",
   "Bitte versuche, die App neu zu installieren.": "Prova a reinstallare l'app.",
   "Bypass": "Bypass",
   "CSV (Excel)": "CSV (Excel)",
@@ -216,16 +245,24 @@ const it = <String, String>{
   "DEZ": "DIC",
   "Danach": "Poi",
   "Danach ": "Poi ",
-  "Dann kommen auch die Texte des Registers (Benachrichtigungen, Fächer) in dieser Sprache, soweit die Schule sie übersetzt hat": "Così anche i testi del registro (notifiche, materie) arrivano in questa lingua, per quanto la scuola li abbia tradotti",
-  "Das Bild konnte nicht erstellt werden.": "Non è stato possibile creare l'immagine.",
-  "Das Fenster zum Speichern konnte nicht geöffnet werden.": "Non è stato possibile aprire la finestra di salvataggio.",
-  "Das Register kennt die Ferien nicht – hier eintragen": "Il registro non conosce le vacanze – inseriscile qui",
-  "Das Register war nicht erreichbar. Bist du mit einem WLAN verbunden, das erst eine Anmeldung im Browser verlangt?": "Il registro non è raggiungibile. Sei connesso a un Wi-Fi che richiede prima un accesso nel browser?",
+  "Dann kommen auch die Texte des Registers (Benachrichtigungen, Fächer) in dieser Sprache, soweit die Schule sie übersetzt hat":
+      "Così anche i testi del registro (notifiche, materie) arrivano in questa lingua, per quanto la scuola li abbia tradotti",
+  "Das Bild konnte nicht erstellt werden.":
+      "Non è stato possibile creare l'immagine.",
+  "Das Fenster zum Speichern konnte nicht geöffnet werden.":
+      "Non è stato possibile aprire la finestra di salvataggio.",
+  "Das Register kennt die Ferien nicht – hier eintragen":
+      "Il registro non conosce le vacanze – inseriscile qui",
+  "Das Register war nicht erreichbar. Bist du mit einem WLAN verbunden, das erst eine Anmeldung im Browser verlangt?":
+      "Il registro non è raggiungibile. Sei connesso a un Wi-Fi che richiede prima un accesso nel browser?",
   "Das Schuljahr ist um!": "L'anno scolastico è finito!",
-  "Das Update wird installiert. Fragt Android nach, bitte bestätigen – ab Android 12 ist das nur beim ersten Mal nötig, danach installieren sich Updates ohne Nachfrage.\n\nDie App schließt sich dabei; eine Benachrichtigung öffnet sie wieder.": "L'aggiornamento è in fase di installazione. Se Android lo chiede, conferma – da Android 12 serve solo la prima volta, poi gli aggiornamenti si installano senza chiedere.\n\nNel frattempo l'app si chiude; una notifica la riapre.",
+  "Das Update wird installiert. Fragt Android nach, bitte bestätigen – ab Android 12 ist das nur beim ersten Mal nötig, danach installieren sich Updates ohne Nachfrage.\n\nDie App schließt sich dabei; eine Benachrichtigung öffnet sie wieder.":
+      "L'aggiornamento è in fase di installazione. Se Android lo chiede, conferma – da Android 12 serve solo la prima volta, poi gli aggiornamenti si installano senza chiedere.\n\nNel frattempo l'app si chiude; una notifica la riapre.",
   "Das Zeugnis des letzten Semesters": "La pagella dell'ultimo quadrimestre",
-  "Das Ziel ist auch mit den schlechtesten Noten noch sicher.": "L'obiettivo è sicuro anche con i voti peggiori.",
-  "Das neue Passwort muss:\n- mindestens 10 Zeichen lang sein\n- mindestens einen Großbuchstaben enthalten\n- mindestens einen Kleinbuchstaben enthalten\n- mindestens eine Zahl enthalten\n- mindestens ein Sonderzeichen enthalten\n- nicht mit dem alten Passwort übereinstimmen": "La nuova password deve:\n- essere lunga almeno 10 caratteri\n- contenere almeno una lettera maiuscola\n- contenere almeno una lettera minuscola\n- contenere almeno un numero\n- contenere almeno un carattere speciale\n- essere diversa dalla vecchia password",
+  "Das Ziel ist auch mit den schlechtesten Noten noch sicher.":
+      "L'obiettivo è sicuro anche con i voti peggiori.",
+  "Das neue Passwort muss:\n- mindestens 10 Zeichen lang sein\n- mindestens einen Großbuchstaben enthalten\n- mindestens einen Kleinbuchstaben enthalten\n- mindestens eine Zahl enthalten\n- mindestens ein Sonderzeichen enthalten\n- nicht mit dem alten Passwort übereinstimmen":
+      "La nuova password deve:\n- essere lunga almeno 10 caratteri\n- contenere almeno una lettera maiuscola\n- contenere almeno una lettera minuscola\n- contenere almeno un numero\n- contenere almeno un carattere speciale\n- essere diversa dalla vecchia password",
   "Das sind": "Sono",
   "Das ursprüngliche Projekt": "Il progetto originale",
   "Datei anhängen": "Allega file",
@@ -234,85 +271,148 @@ const it = <String, String>{
   "Daten exportieren": "Esporta dati",
   "Daten lokal speichern": "Salva i dati in locale",
   "Datum": "Data",
-  "Dein Entwurf von zuletzt ist wieder da.": "La tua bozza dell'ultima volta è di nuovo qui.",
-  "Dein Register stellt das Zeugnis nicht mehr unter der Adresse bereit, die diese App kennt. Bitte rufe es vorerst über die Website auf.": "Il tuo registro non fornisce più la pagella all'indirizzo che questa app conosce. Per ora aprila dal sito web.",
+  "Dein Entwurf von zuletzt ist wieder da.":
+      "La tua bozza dell'ultima volta è di nuovo qui.",
+  "Dein Register stellt das Zeugnis nicht mehr unter der Adresse bereit, die diese App kennt. Bitte rufe es vorerst über die Website auf.":
+      "Il tuo registro non fornisce più la pagella all'indirizzo che questa app conosce. Per ora aprila dal sito web.",
   "Dein Rückblick wartet": "Il tuo riepilogo ti aspetta",
-  "Deine Lehrer haben noch keine Lernmaterialien hochgeladen.": "I tuoi docenti non hanno ancora caricato materiali didattici.",
-  "Deine Zugangsdaten werden lokal gespeichert": "I tuoi dati di accesso vengono salvati in locale",
+  "Deine Lehrer haben noch keine Lernmaterialien hochgeladen.":
+      "I tuoi docenti non hanno ancora caricato materiali didattici.",
+  "Deine Zugangsdaten werden lokal gespeichert":
+      "I tuoi dati di accesso vengono salvati in locale",
   "Demnächst": "Prossimamente",
-  "Der Autostart konnte nicht geändert werden": "Non è stato possibile modificare l'avvio automatico",
-  "Der Browser konnte nicht geöffnet werden": "Non è stato possibile aprire il browser",
+  "Der Autostart konnte nicht geändert werden":
+      "Non è stato possibile modificare l'avvio automatico",
+  "Der Browser konnte nicht geöffnet werden":
+      "Non è stato possibile aprire il browser",
   "Der Download ist fehlgeschlagen.": "Il download non è riuscito.",
   "Der Export ist fehlgeschlagen.": "L'esportazione non è riuscita.",
-  "Der Kalender ist noch nicht geladen — geschätzt aus dem Prozentsatz des Registers": "Il calendario non è ancora caricato — stima dalla percentuale del registro",
-  "Der Link konnte nicht geöffnet werden.": "Non è stato possibile aprire il link.",
+  "Der Kalender ist noch nicht geladen — geschätzt aus dem Prozentsatz des Registers":
+      "Il calendario non è ancora caricato — stima dalla percentuale del registro",
+  "Der Link konnte nicht geöffnet werden.":
+      "Non è stato possibile aprire il link.",
   "Der Quellcode dieser Version": "Il codice sorgente di questa versione",
   "Der Schnitt ist stabil.": "La media è stabile.",
-  "Der Zugriff auf die Datei wurde verweigert.": "L'accesso al file è stato negato.",
-  "Der jetzige Schnitt jedes Fachs, auf eine ganze Note gerundet. „Knapp“ heißt: höchstens 0,1 von der Grenze entfernt – {0}. Die Lehrer entscheiden am Ende selbst.": "La media attuale di ogni materia, arrotondata a un voto intero. «Di poco» significa: al massimo 0,1 dal limite – {0}. Alla fine decidono i docenti.",
+  "Der Zugriff auf die Datei wurde verweigert.":
+      "L'accesso al file è stato negato.",
+  "Der jetzige Schnitt jedes Fachs, auf eine ganze Note gerundet. „Knapp“ heißt: höchstens 0,1 von der Grenze entfernt – {0}. Die Lehrer entscheiden am Ende selbst.":
+      "La media attuale di ogni materia, arrotondata a un voto intero. «Di poco» significa: al massimo 0,1 dal limite – {0}. Alla fine decidono i docenti.",
   "Detailansicht": "Dettagli",
   "Dez": "DIC",
   "Dezember": "dicembre",
   "Di": "Ma",
   "Diagnose-Protokoll öffnen": "Apri il registro di diagnostica",
-  "Die Absenz konnte nicht eingetragen werden": "Non è stato possibile inserire l'assenza",
-  "Die Absenz konnte nicht eingetragen werden: {0}": "Non è stato possibile inserire l'assenza: {0}",
-  "Die Absenz konnte nicht entfernt werden": "Non è stato possibile rimuovere l'assenza",
-  "Die Absenz konnte nicht entfernt werden: {0}": "Non è stato possibile rimuovere l'assenza: {0}",
-  "Die Antwort der Quelle war nicht lesbar.": "La risposta della fonte non era leggibile.",
-  "Die Antwort konnte nicht gesendet werden.": "Non è stato possibile inviare la risposta.",
-  "Die App ist kostenlos und bleibt es. Wenn sie dir hilft, kannst du mir einen Kaffee spendieren – jeder Betrag hilft.": "L'app è gratuita e lo resta. Se ti è utile, puoi offrirmi un caffè – ogni importo aiuta.",
-  "Die Datei \"{0}\" ist bereits im Downloads-Ordner vorhanden.\n\nWenn die Datei erneut heruntergeladen wird, wird die bestehende Datei ersetzt.": "Il file \"{0}\" esiste già nella cartella Download.\n\nSe il file viene scaricato di nuovo, quello esistente verrà sostituito.",
-  "Die Datei konnte nicht geladen werden.": "Non è stato possibile caricare il file.",
-  "Die Datei konnte nicht gespeichert werden.": "Non è stato possibile salvare il file.",
-  "Die Datei konnte nicht geöffnet werden (Fehlercode {0}).": "Non è stato possibile aprire il file (codice di errore {0}).",
-  "Die Datei konnte nicht geöffnet werden.": "Non è stato possibile aprire il file.",
-  "Die Datei konnte nicht kopiert werden.": "Non è stato possibile copiare il file.",
-  "Die Datei konnte nicht weitergegeben werden.": "Non è stato possibile condividere il file.",
-  "Die Datei wurde nicht gefunden. Bitte lade sie erneut herunter.": "Il file non è stato trovato. Scaricalo di nuovo.",
-  "Die Empfänger konnten nicht geladen werden": "Non è stato possibile caricare i destinatari",
-  "Die Entschuldigung konnte nicht gespeichert werden": "Non è stato possibile salvare la giustificazione",
-  "Die Entschuldigung konnte nicht gespeichert werden: {0}": "Non è stato possibile salvare la giustificazione: {0}",
+  "Die Absenz konnte nicht eingetragen werden":
+      "Non è stato possibile inserire l'assenza",
+  "Die Absenz konnte nicht eingetragen werden: {0}":
+      "Non è stato possibile inserire l'assenza: {0}",
+  "Die Absenz konnte nicht entfernt werden":
+      "Non è stato possibile rimuovere l'assenza",
+  "Die Absenz konnte nicht entfernt werden: {0}":
+      "Non è stato possibile rimuovere l'assenza: {0}",
+  "Die Antwort der Quelle war nicht lesbar.":
+      "La risposta della fonte non era leggibile.",
+  "Die Antwort konnte nicht gesendet werden.":
+      "Non è stato possibile inviare la risposta.",
+  "Die App ist kostenlos und bleibt es. Wenn sie dir hilft, kannst du mir einen Kaffee spendieren – jeder Betrag hilft.":
+      "L'app è gratuita e lo resta. Se ti è utile, puoi offrirmi un caffè – ogni importo aiuta.",
+  "Die Datei \"{0}\" ist bereits im Downloads-Ordner vorhanden.\n\nWenn die Datei erneut heruntergeladen wird, wird die bestehende Datei ersetzt.":
+      "Il file \"{0}\" esiste già nella cartella Download.\n\nSe il file viene scaricato di nuovo, quello esistente verrà sostituito.",
+  "Die Datei konnte nicht geladen werden.":
+      "Non è stato possibile caricare il file.",
+  "Die Datei konnte nicht gespeichert werden.":
+      "Non è stato possibile salvare il file.",
+  "Die Datei konnte nicht geöffnet werden (Fehlercode {0}).":
+      "Non è stato possibile aprire il file (codice di errore {0}).",
+  "Die Datei konnte nicht geöffnet werden.":
+      "Non è stato possibile aprire il file.",
+  "Die Datei konnte nicht kopiert werden.":
+      "Non è stato possibile copiare il file.",
+  "Die Datei konnte nicht weitergegeben werden.":
+      "Non è stato possibile condividere il file.",
+  "Die Datei wurde nicht gefunden. Bitte lade sie erneut herunter.":
+      "Il file non è stato trovato. Scaricalo di nuovo.",
+  "Die Empfänger konnten nicht geladen werden":
+      "Non è stato possibile caricare i destinatari",
+  "Die Entschuldigung konnte nicht gespeichert werden":
+      "Non è stato possibile salvare la giustificazione",
+  "Die Entschuldigung konnte nicht gespeichert werden: {0}":
+      "Non è stato possibile salvare la giustificazione: {0}",
   "Die Entsperrung hat nicht geklappt.": "Lo sblocco non è riuscito.",
-  "Die Entsperrung ist auf diesem Gerät nicht verfügbar.": "Lo sblocco non è disponibile su questo dispositivo.",
-  "Die Erinnerung konnte nicht geändert werden": "Non è stato possibile modificare il promemoria",
-  "Die Grenze von {0} % ist überschritten": "Il limite del {0} % è stato superato",
-  "Die Installation wurde an Android übergeben.\n\nKommt keine Abfrage, erlaubt das Gerät Installationen aus dieser App noch nicht: Einstellungen → Apps → Spezieller App-Zugriff → Unbekannte Apps installieren → Digitales Register → erlauben.": "L'installazione è stata passata ad Android.\n\nSe non compare alcuna richiesta, il dispositivo non consente ancora installazioni da questa app: Impostazioni → App → Accesso speciale alle app → Installa app sconosciute → Digitales Register → consenti.",
-  "Die Karten über den Hausaufgaben – an- und ausschalten, einstellen und sortieren": "Le schede sopra i compiti – attivale e disattivale, configurale e ordinale",
-  "Die Mitteilung geht an {0} {1} und kann nicht zurückgenommen werden.": "La comunicazione va a {0} {1} e non può essere ritirata.",
-  "Die Mitteilung konnte nicht archiviert werden.": "Non è stato possibile archiviare la comunicazione.",
-  "Die Mitteilung konnte nicht gesendet werden": "Non è stato possibile inviare la comunicazione",
-  "Die Mitteilung konnte nicht wiederhergestellt werden.": "Non è stato possibile ripristinare la comunicazione.",
-  "Die Mitteilung wurde abgelehnt ({0})": "La comunicazione è stata rifiutata ({0})",
-  "Die Passwörter stimmen noch nicht überein": "Le password non coincidono ancora",
+  "Die Entsperrung ist auf diesem Gerät nicht verfügbar.":
+      "Lo sblocco non è disponibile su questo dispositivo.",
+  "Die Erinnerung konnte nicht geändert werden":
+      "Non è stato possibile modificare il promemoria",
+  "Die Grenze von {0} % ist überschritten":
+      "Il limite del {0} % è stato superato",
+  "Die Installation wurde an Android übergeben.\n\nKommt keine Abfrage, erlaubt das Gerät Installationen aus dieser App noch nicht: Einstellungen → Apps → Spezieller App-Zugriff → Unbekannte Apps installieren → Digitales Register → erlauben.":
+      "L'installazione è stata passata ad Android.\n\nSe non compare alcuna richiesta, il dispositivo non consente ancora installazioni da questa app: Impostazioni → App → Accesso speciale alle app → Installa app sconosciute → Digitales Register → consenti.",
+  "Die Karten über den Hausaufgaben – an- und ausschalten, einstellen und sortieren":
+      "Le schede sopra i compiti – attivale e disattivale, configurale e ordinale",
+  "Die Mitteilung geht an {0} {1} und kann nicht zurückgenommen werden.":
+      "La comunicazione va a {0} {1} e non può essere ritirata.",
+  "Die Mitteilung konnte nicht archiviert werden.":
+      "Non è stato possibile archiviare la comunicazione.",
+  "Die Mitteilung konnte nicht gesendet werden":
+      "Non è stato possibile inviare la comunicazione",
+  "Die Mitteilung konnte nicht wiederhergestellt werden.":
+      "Non è stato possibile ripristinare la comunicazione.",
+  "Die Mitteilung wurde abgelehnt ({0})":
+      "La comunicazione è stata rifiutata ({0})",
+  "Die Passwörter stimmen noch nicht überein":
+      "Le password non coincidono ancora",
   "Die Quelle antwortet mit Fehler {0}.": "La fonte risponde con l'errore {0}.",
-  "Die Quelle für Releases antwortet nicht.": "La fonte delle release non risponde.",
-  "Die Quelle für Releases ist nicht erreichbar.": "La fonte delle release non è raggiungibile.",
-  "Die Sitzung wurde von einer anderen Anmeldung beendet.": "La sessione è stata chiusa da un altro accesso.",
-  "Die Sprache im Register konnte nicht geändert werden.": "Non è stato possibile cambiare la lingua nel registro.",
-  "Die Widgets konnten nicht eingerichtet werden.": "Non è stato possibile configurare i widget.",
-  "Die Widgets konnten nicht eingerichtet werden{0}": "Non è stato possibile configurare i widget{0}",
-  "Die aktuelle Stunde klein über allen Fenstern (Strg+Umschalt+M)": "L'ora attuale, in piccolo, sopra tutte le finestre (Ctrl+Maiusc+M)",
-  "Die heruntergeladene Datei ist beschädigt und wurde verworfen.": "Il file scaricato è danneggiato ed è stato scartato.",
-  "Die im Voraus eingetragene Absenz wird gelöscht.": "L'assenza inserita in anticipo verrà eliminata.",
-  "Die installierte Version lässt sich nicht bestimmen.": "Non è possibile determinare la versione installata.",
-  "Die neuen Passwörter stimmen nicht überein": "Le nuove password non coincidono",
-  "Die üblichen Südtiroler Termine – trotzdem nachprüfen": "Le date abituali dell'Alto Adige – controllale comunque",
+  "Die Quelle für Releases antwortet nicht.":
+      "La fonte delle release non risponde.",
+  "Die Quelle für Releases ist nicht erreichbar.":
+      "La fonte delle release non è raggiungibile.",
+  "Die Sitzung wurde von einer anderen Anmeldung beendet.":
+      "La sessione è stata chiusa da un altro accesso.",
+  "Die Sprache im Register konnte nicht geändert werden.":
+      "Non è stato possibile cambiare la lingua nel registro.",
+  "Die Widgets konnten nicht eingerichtet werden.":
+      "Non è stato possibile configurare i widget.",
+  "Die Widgets konnten nicht eingerichtet werden{0}":
+      "Non è stato possibile configurare i widget{0}",
+  "Die aktuelle Stunde klein über allen Fenstern (Strg+Umschalt+M)":
+      "L'ora attuale, in piccolo, sopra tutte le finestre (Ctrl+Maiusc+M)",
+  "Die heruntergeladene Datei ist beschädigt und wurde verworfen.":
+      "Il file scaricato è danneggiato ed è stato scartato.",
+  "Die im Voraus eingetragene Absenz wird gelöscht.":
+      "L'assenza inserita in anticipo verrà eliminata.",
+  "Die installierte Version lässt sich nicht bestimmen.":
+      "Non è possibile determinare la versione installata.",
+  "Die neuen Passwörter stimmen nicht überein":
+      "Le nuove password non coincidono",
+  "Die üblichen Südtiroler Termine – trotzdem nachprüfen":
+      "Le date abituali dell'Alto Adige – controllale comunque",
   "Dienstag": "martedì",
-  "Diese App ist ausschließlich für Schüler*innen und Eltern geeignet.": "Questa app è pensata solo per studenti e genitori.",
-  "Diese Einträge zählen für dich nicht: keine rote Markierung im Kalender, nicht in „Demnächst“, nicht in den Widgets.": "Queste voci non contano per te: nessun segno rosso nel calendario, non in «Prossimamente», non nei widget.",
-  "Diese Installation enthält keine Widgets.": "Questa installazione non contiene widget.",
-  "Diese Mitteilung erwartet eine Antwort. Bitte über die Website beantworten.": "Questa comunicazione richiede una risposta. Rispondi tramite il sito web.",
-  "Diese Mitteilung erwartet eine Antwort:": "Questa comunicazione richiede una risposta:",
-  "Diese Mitteilung muss noch unterschrieben werden. Bitte über die Website erledigen.": "Questa comunicazione deve ancora essere firmata. Fallo tramite il sito web.",
-  "Diese Seite öffnet sich nach dem Anmelden": "Questa pagina si apre dopo l'accesso",
-  "Diese Stunde hat schon begonnen. In der Vergangenheit lässt sich nichts planen.": "Quest'ora è già iniziata. Nel passato non si può pianificare nulla.",
-  "Diese Version ist ein eigenständiger Fork, gepflegt von {0} — ohne Verbindung zum ursprünglichen Projekt und nicht von dessen Autoren unterstützt.": "Questa versione è un fork indipendente, curato da {0} — senza legami con il progetto originale e non supportato dai suoi autori.",
+  "Diese App ist ausschließlich für Schüler*innen und Eltern geeignet.":
+      "Questa app è pensata solo per studenti e genitori.",
+  "Diese Einträge zählen für dich nicht: keine rote Markierung im Kalender, nicht in „Demnächst“, nicht in den Widgets.":
+      "Queste voci non contano per te: nessun segno rosso nel calendario, non in «Prossimamente», non nei widget.",
+  "Diese Installation enthält keine Widgets.":
+      "Questa installazione non contiene widget.",
+  "Diese Mitteilung erwartet eine Antwort. Bitte über die Website beantworten.":
+      "Questa comunicazione richiede una risposta. Rispondi tramite il sito web.",
+  "Diese Mitteilung erwartet eine Antwort:":
+      "Questa comunicazione richiede una risposta:",
+  "Diese Mitteilung muss noch unterschrieben werden. Bitte über die Website erledigen.":
+      "Questa comunicazione deve ancora essere firmata. Fallo tramite il sito web.",
+  "Diese Seite öffnet sich nach dem Anmelden":
+      "Questa pagina si apre dopo l'accesso",
+  "Diese Stunde hat schon begonnen. In der Vergangenheit lässt sich nichts planen.":
+      "Quest'ora è già iniziata. Nel passato non si può pianificare nulla.",
+  "Diese Version ist ein eigenständiger Fork, gepflegt von {0} — ohne Verbindung zum ursprünglichen Projekt und nicht von dessen Autoren unterstützt.":
+      "Questa versione è un fork indipendente, curato da {0} — senza legami con il progetto originale e non supportato dai suoi autori.",
   "Diese Woche ({0})": "Questa settimana ({0})",
   "Diese Woche {0}/{1} erledigt{2}": "Questa settimana {0}/{1} fatti{2}",
-  "Dieser Benutzertyp wird nicht unterstützt.": "Questo tipo di utente non è supportato.",
-  "Dieser Link konnte nicht geöffnet werden": "Non è stato possibile aprire questo link",
-  "Dieses Gerät kann nicht biometrisch entsperren.": "Questo dispositivo non può sbloccare con la biometria.",
+  "Dieser Benutzertyp wird nicht unterstützt.":
+      "Questo tipo di utente non è supportato.",
+  "Dieser Link konnte nicht geöffnet werden":
+      "Non è stato possibile aprire questo link",
+  "Dieses Gerät kann nicht biometrisch entsperren.":
+      "Questo dispositivo non può sbloccare con la biometria.",
   "Digitales Register": "Digitales Register",
   "Digitales Register entsperren": "Sblocca Digitales Register",
   "Digitales Register ist gesperrt": "Digitales Register è bloccato",
@@ -323,8 +423,10 @@ const it = <String, String>{
   "Du bist {0} Stunden über der Grenze": "Sei {0} ore oltre il limite",
   "Du brauchst mindestens ": "Ti serve almeno ",
   "Du hast bereits die neueste Version.": "Hai già la versione più recente.",
-  "Du hast noch keine Mitteilungen geschrieben": "Non hai ancora scritto comunicazioni",
-  "Du hast {0} % der Stunden versäumt (Grenze: {1} %).": "Hai perso il {0} % delle ore (limite: {1} %).",
+  "Du hast noch keine Mitteilungen geschrieben":
+      "Non hai ancora scritto comunicazioni",
+  "Du hast {0} % der Stunden versäumt (Grenze: {1} %).":
+      "Hai perso il {0} % delle ore (limite: {1} %).",
   "Du kannst noch {0} Stunden fehlen": "Puoi ancora mancare {0} ore",
   "Du musst dein Passwort ändern:": "Devi cambiare la tua password:",
   "Dunkel": "Scuro",
@@ -333,21 +435,33 @@ const it = <String, String>{
   "EE d.M.yyyy 'um' HH:mm": "EE d.M.yyyy 'alle' HH:mm",
   "Eigene Erinnerungen": "Promemoria personali",
   "Eigene Notiz dazu": "Aggiungi una nota personale",
-  "Eigener Fork – viele Funktionen von Version 10 (Glas-Design, Lernmaterialien, Archiv, Antworten, Export, Erinnerungen, App-Sperre) stammen daher": "Fork proprio – molte funzioni della versione 10 (design vetro, materiali didattici, archivio, risposte, esportazione, promemoria, blocco app) vengono da lì",
+  "Eigener Fork – viele Funktionen von Version 10 (Glas-Design, Lernmaterialien, Archiv, Antworten, Export, Erinnerungen, App-Sperre) stammen daher":
+      "Fork proprio – molte funzioni della versione 10 (design vetro, materiali didattici, archivio, risposte, esportazione, promemoria, blocco app) vengono da lì",
   "Eigener Grund": "Motivo personale",
-  "Ein Client für das Digitale Register.": "Un client per il Digitales Register.",
+  "Ein Client für das Digitale Register.":
+      "Un client per il Digitales Register.",
   "Ein Fach (unten wählen)": "Una materia (scegli sotto)",
-  "Ein Fehler ist aufgetreten.\n{0}\n\n --  Fehlerprotokoll: --\n\n{1}": "Si è verificato un errore.\n{0}\n\n --  Registro degli errori: --\n\n{1}",
-  "Ein PDF mit einer Tabelle pro Bereich.": "Un PDF con una tabella per ambito.",
-  "Ein Semester – die Noten gelten für das ganze Jahr": "Un quadrimestre – i voti valgono per tutto l'anno",
-  "Ein inoffizieller Client für das Digitale Register. Er spricht nur mit dem Register deiner Schule – es gibt keinen Server dazwischen.": "Un client non ufficiale per il Digitales Register. Comunica solo con il registro della tua scuola – non c'è alcun server in mezzo.",
+  "Ein Fehler ist aufgetreten.\n{0}\n\n --  Fehlerprotokoll: --\n\n{1}":
+      "Si è verificato un errore.\n{0}\n\n --  Registro degli errori: --\n\n{1}",
+  "Ein PDF mit einer Tabelle pro Bereich.":
+      "Un PDF con una tabella per ambito.",
+  "Ein Semester – die Noten gelten für das ganze Jahr":
+      "Un quadrimestre – i voti valgono per tutto l'anno",
+  "Ein inoffizieller Client für das Digitale Register. Er spricht nur mit dem Register deiner Schule – es gibt keinen Server dazwischen.":
+      "Un client non ufficiale per il Digitales Register. Comunica solo con il registro della tua scuola – non c'è alcun server in mezzo.",
   "Einblenden": "Mostra",
-  "Eine Absenz wartet auf eine Entschuldigung": "Un'assenza aspetta di essere giustificata",
-  "Eine Absenz wartet noch auf eine Entschuldigung.": "Un'assenza aspetta ancora di essere giustificata.",
-  "Eine CSV-Datei pro Bereich, zusammen in einer ZIP-Datei.": "Un file CSV per ambito, insieme in un file ZIP.",
-  "Eine CSV-Datei, mit Strichpunkten getrennt.": "Un file CSV, separato da punti e virgola.",
-  "Eine Prüfung, die nicht im Register steht: rot markiert und zählt wie eine echte.": "Una verifica che non è nel registro: segnata in rosso e conta come una vera.",
-  "Eingerichtet. Hinzufügen im Widgets-Board (Win+W) oder unter Einstellungen → Personalisierung → Sperrbildschirm. Jedes Widget lässt sich über „Widget anpassen“ einstellen.": "Configurato. Aggiungili nella bacheca widget (Win+W) o in Impostazioni → Personalizzazione → Schermata di blocco. Ogni widget si regola tramite «Personalizza widget».",
+  "Eine Absenz wartet auf eine Entschuldigung":
+      "Un'assenza aspetta di essere giustificata",
+  "Eine Absenz wartet noch auf eine Entschuldigung.":
+      "Un'assenza aspetta ancora di essere giustificata.",
+  "Eine CSV-Datei pro Bereich, zusammen in einer ZIP-Datei.":
+      "Un file CSV per ambito, insieme in un file ZIP.",
+  "Eine CSV-Datei, mit Strichpunkten getrennt.":
+      "Un file CSV, separato da punti e virgola.",
+  "Eine Prüfung, die nicht im Register steht: rot markiert und zählt wie eine echte.":
+      "Una verifica che non è nel registro: segnata in rosso e conta come una vera.",
+  "Eingerichtet. Hinzufügen im Widgets-Board (Win+W) oder unter Einstellungen → Personalisierung → Sperrbildschirm. Jedes Widget lässt sich über „Widget anpassen“ einstellen.":
+      "Configurato. Aggiungili nella bacheca widget (Win+W) o in Impostazioni → Personalizzazione → Schermata di blocco. Ogni widget si regola tramite «Personalizza widget».",
   "Einklappen": "Comprimi",
   "Einrichten": "Configura",
   "Einstellungen": "Impostazioni",
@@ -388,11 +502,14 @@ const it = <String, String>{
   "Erneut versuchen": "Riprova",
   "Erster Tag": "Primo giorno",
   "Erweitert": "Avanzate",
-  "Es fehlt die Windows App Runtime 1.8 von Microsoft.": "Manca Windows App Runtime 1.8 di Microsoft.",
+  "Es fehlt die Windows App Runtime 1.8 von Microsoft.":
+      "Manca Windows App Runtime 1.8 di Microsoft.",
   "Es geht abwärts ({0} pro Monat).": "Sta scendendo ({0} al mese).",
   "Es geht aufwärts (+{0} pro Monat).": "Sta salendo (+{0} al mese).",
-  "Es ist keine Quelle für Releases eingetragen.": "Non è impostata alcuna fonte per le release.",
-  "Exportiert wird, was die App geladen hat. Für einen vollständigen Stundenplan lädt die App das Schuljahr nach dem Anmelden (Einstellungen → Ganzen Kalender laden).": "Viene esportato ciò che l'app ha caricato. Per un orario completo l'app carica l'anno scolastico dopo l'accesso (Impostazioni → Carica tutto il calendario).",
+  "Es ist keine Quelle für Releases eingetragen.":
+      "Non è impostata alcuna fonte per le release.",
+  "Exportiert wird, was die App geladen hat. Für einen vollständigen Stundenplan lädt die App das Schuljahr nach dem Anmelden (Einstellungen → Ganzen Kalender laden).":
+      "Viene esportato ciò che l'app ha caricato. Per un orario completo l'app carica l'anno scolastico dopo l'accesso (Impostazioni → Carica tutto il calendario).",
   "FEB": "FEB",
   "Fach": "Materia",
   "Fach hinzufügen": "Aggiungi materia",
@@ -405,36 +522,45 @@ const it = <String, String>{
   "Februar": "febbraio",
   "Feedback?": "Feedback?",
   "Fehler beim Anzeigen": "Errore di visualizzazione",
-  "Fehler beim Laden der gespeicherten Daten": "Errore durante il caricamento dei dati salvati",
+  "Fehler beim Laden der gespeicherten Daten":
+      "Errore durante il caricamento dei dati salvati",
   "Fehler melden": "Segnala un errore",
   "Fehler!": "Errore!",
-  "Fehler: Bitte versuche, die App neu zu installieren.": "Errore: prova a reinstallare l'app.",
+  "Fehler: Bitte versuche, die App neu zu installieren.":
+      "Errore: prova a reinstallare l'app.",
   "Ferien": "Vacanze",
   "Ferien hinzufügen": "Aggiungi vacanze",
   "Ferien ändern": "Modifica vacanze",
   "Ferien!": "Vacanze!",
   "Ferien, dazu das Schulende": "Vacanze, più la fine della scuola",
   "Fertig": "Fatto",
-  "Fertig! Füge die Widgets im Widgets-Board (Win+W) oder unter Einstellungen → Personalisierung → Sperrbildschirm hinzu.": "Fatto! Aggiungi i widget nella bacheca widget (Win+W) o in Impostazioni → Personalizzazione → Schermata di blocco.",
+  "Fertig! Füge die Widgets im Widgets-Board (Win+W) oder unter Einstellungen → Personalisierung → Sperrbildschirm hinzu.":
+      "Fatto! Aggiungi i widget nella bacheca widget (Win+W) o in Impostazioni → Personalizzazione → Schermata di blocco.",
   "Fr": "Ve",
   "Frei": "Libero",
   "Freitag": "venerdì",
   "Früher gegangen": "Uscite anticipate",
   "Fächer": "Materie",
-  "Fächer aus dem Notendurchschnitt ausschließen": "Escludi materie dalla media",
+  "Fächer aus dem Notendurchschnitt ausschließen":
+      "Escludi materie dalla media",
   "Fächerfarben": "Colori delle materie",
   "Fächerkürzel": "Abbreviazioni delle materie",
-  "Für diesen Dateityp ist kein Programm installiert.": "Per questo tipo di file non è installato alcun programma.",
-  "Für diesen Dateityp ist keine App installiert.": "Per questo tipo di file non è installata alcuna app.",
-  "Für dieses Betriebssystem wird kein Download angeboten.": "Per questo sistema operativo non è disponibile alcun download.",
-  "Für mich ausblenden – zählt dann nirgends mehr": "Nascondi per me – poi non conta più da nessuna parte",
+  "Für diesen Dateityp ist kein Programm installiert.":
+      "Per questo tipo di file non è installato alcun programma.",
+  "Für diesen Dateityp ist keine App installiert.":
+      "Per questo tipo di file non è installata alcuna app.",
+  "Für dieses Betriebssystem wird kein Download angeboten.":
+      "Per questo sistema operativo non è disponibile alcun download.",
+  "Für mich ausblenden – zählt dann nirgends mehr":
+      "Nascondi per me – poi non conta più da nessuna parte",
   "GNU General Public License v3": "GNU General Public License v3",
   "Ganzen Kalender beim Start laden": "Carica tutto il calendario all'avvio",
   "Gefehlt": "Assenze",
   "Gelesen": "Letta",
   "Gelöschte Einträge": "Voci eliminate",
   "Gelöschte Noten anzeigen": "Mostra i voti eliminati",
-  "Gemessen in Wochen des jeweiligen Faches: eine versäumte Italienischstunde bei einer Wochenstunde wiegt so schwer wie zehn versäumte BWL-Stunden bei zehn Wochenstunden.{0}": "Misurato in settimane di ogni materia: un'ora persa di italiano con un'ora a settimana pesa quanto dieci ore perse di economia aziendale con dieci ore a settimana.{0}",
+  "Gemessen in Wochen des jeweiligen Faches: eine versäumte Italienischstunde bei einer Wochenstunde wiegt so schwer wie zehn versäumte BWL-Stunden bei zehn Wochenstunden.{0}":
+      "Misurato in settimane di ogni materia: un'ora persa di italiano con un'ora a settimana pesa quanto dieci ore perse di economia aziendale con dieci ore a settimana.{0}",
   "Genau {0} der ersten Stunde": "Esattamente {0} della prima ora",
   "Geplante Abwesenheiten": "Assenze pianificate",
   "Gerade kein Unterricht": "Nessuna lezione in questo momento",
@@ -456,34 +582,43 @@ const it = <String, String>{
   "Grund (für das Register)": "Motivo (per il registro)",
   "HA": "CP",
   "Haben die ursprüngliche App geschrieben": "Hanno scritto l'app originale",
-  "Hast du dich schon für die Mensa angemeldet?": "Ti sei già iscritto alla mensa?",
+  "Hast du dich schon für die Mensa angemeldet?":
+      "Ti sei già iscritto alla mensa?",
   "Hausaufgabe": "Compito",
   "Hausaufgabe in {0}": "Compito in {0}",
   "Hausaufgaben": "Compiti",
   "Hausaufgaben & Erinnerungen": "Compiti e promemoria",
-  "Hausaufgaben mit diesen Farben umrahmen": "Incornicia i compiti con questi colori",
+  "Hausaufgaben mit diesen Farben umrahmen":
+      "Incornicia i compiti con questi colori",
   "Hell": "Chiaro",
   "Herzliches Dankeschön!": "Grazie di cuore!",
   "Heute": "oggi",
   "Heute, nach Schulschluss morgen": "Oggi, dopo la scuola domani",
   "Hier geht's zur Website": "Vai al sito web",
-  "Hinweis zum Bearbeiten von Kürzeln": "Nota sulla modifica delle abbreviazioni",
+  "Hinweis zum Bearbeiten von Kürzeln":
+      "Nota sulla modifica delle abbreviazioni",
   "Hinzufügen": "aggiungi",
   "Hochladen abgelehnt": "Caricamento rifiutato",
   "Hochladen fehlgeschlagen": "Caricamento non riuscito",
-  "Holt beim Anmelden das ganze Schuljahr im Hintergrund – nötig für Suche, Statistik und die Fächer bei den Absenzen": "Al login carica tutto l'anno scolastico in background – serve per la ricerca, le statistiche e le materie delle assenze",
+  "Holt beim Anmelden das ganze Schuljahr im Hintergrund – nötig für Suche, Statistik und die Fächer bei den Absenzen":
+      "Al login carica tutto l'anno scolastico in background – serve per la ricerca, le statistiche e le materie delle assenze",
   "Höchstens {0} Einträge": "Al massimo {0} voci",
   "Im Auftrag der Schule": "Per conto della scuola",
-  "Im Auftrag der Schule (entschuldigt)": "Per conto della scuola (giustificata)",
+  "Im Auftrag der Schule (entschuldigt)":
+      "Per conto della scuola (giustificata)",
   "Im Demo-Modus nicht verfügbar": "Non disponibile in modalità demo",
   "Im Hintergrund weiter prüfen": "Continua a controllare in background",
   "Im Register eingetragen": "Inserita nel registro",
   "Im Voraus eingetragene Absenzen": "Assenze inserite in anticipo",
-  "Imitiere das Aussehen einer iOS-App (ein bisschen)": "Imita l'aspetto di un'app iOS (un po')",
+  "Imitiere das Aussehen einer iOS-App (ein bisschen)":
+      "Imita l'aspetto di un'app iOS (un po')",
   "Importieren": "Importa",
-  "In den Einstellungen unter „Schuljahr“ eintragen.": "Inseriscile nelle impostazioni alla voce «Anno scolastico».",
-  "In den nächsten {0} Tagen ist keine Prüfung eingetragen.": "Nei prossimi {0} giorni non è inserita alcuna verifica.",
-  "In den nächsten {0} Tagen ist nichts eingetragen.": "Nei prossimi {0} giorni non è inserito nulla.",
+  "In den Einstellungen unter „Schuljahr“ eintragen.":
+      "Inseriscile nelle impostazioni alla voce «Anno scolastico».",
+  "In den nächsten {0} Tagen ist keine Prüfung eingetragen.":
+      "Nei prossimi {0} giorni non è inserita alcuna verifica.",
+  "In den nächsten {0} Tagen ist nichts eingetragen.":
+      "Nei prossimi {0} giorni non è inserito nulla.",
   "In der App anmelden": "Accedi nell'app",
   "In die Zwischenablage kopieren": "Copia negli appunti",
   "In die Zwischenablage kopiert": "Copiato negli appunti",
@@ -494,7 +629,8 @@ const it = <String, String>{
   "JUN": "GIU",
   "Je kleiner, desto gleichmäßiger": "Più è piccolo, più è uniforme",
   "Jede Minute": "Ogni minuto",
-  "Jede Note nach ihrem Gewicht, egal aus welchem Fach": "Ogni voto secondo il suo peso, indipendentemente dalla materia",
+  "Jede Note nach ihrem Gewicht, egal aus welchem Fach":
+      "Ogni voto secondo il suo peso, indipendentemente dalla materia",
   "Jede Stunde": "Ogni ora",
   "Jede {0}-Stunde": "Ogni ora di {0}",
   "Jede {0}-Stunde am {1}": "Ogni ora di {0} di {1}",
@@ -523,16 +659,19 @@ const it = <String, String>{
   "Keine Empfänger gefunden.": "Nessun destinatario trovato.",
   "Keine Erinnerungen": "Nessun promemoria",
   "Keine Ferien eingetragen": "Nessuna vacanza inserita",
-  "Keine Ferien eingetragen – in den Einstellungen nachtragen.": "Nessuna vacanza inserita – aggiungile nelle impostazioni.",
+  "Keine Ferien eingetragen – in den Einstellungen nachtragen.":
+      "Nessuna vacanza inserita – aggiungile nelle impostazioni.",
   "Keine Internetverbindung": "Nessuna connessione a Internet",
   "Keine Noten in diesem Zeitraum": "Nessun voto in questo periodo",
   "Keine Prüfung eingetragen": "Nessuna verifica inserita",
   "Keine Prüfung in Sicht": "Nessuna verifica in vista",
-  "Keine Prüfungen in Sicht. Öffne den Kalender, damit die App auch weiter entfernte Wochen kennt.": "Nessuna verifica in vista. Apri il calendario, così l'app conosce anche le settimane più lontane.",
+  "Keine Prüfungen in Sicht. Öffne den Kalender, damit die App auch weiter entfernte Wochen kennt.":
+      "Nessuna verifica in vista. Apri il calendario, così l'app conosce anche le settimane più lontane.",
   "Keine Schule": "Niente scuola",
   "Keine Verbindung": "Nessuna connessione",
   "Keine Verbindung mit \"{0}\" möglich": "Impossibile connettersi a \"{0}\"",
-  "Keine Verbindung mit \"{0}\" möglich. Bitte überprüfe deine Internetverbindung.\nWenn du \"Andere Schule\" ausgewählt hast, musst du eine gültige Adresse eingeben.": "Impossibile connettersi a \"{0}\". Controlla la connessione a Internet.\nSe hai scelto \"Altra scuola\", devi inserire un indirizzo valido.",
+  "Keine Verbindung mit \"{0}\" möglich. Bitte überprüfe deine Internetverbindung.\nWenn du \"Andere Schule\" ausgewählt hast, musst du eine gültige Adresse eingeben.":
+      "Impossibile connettersi a \"{0}\". Controlla la connessione a Internet.\nSe hai scelto \"Altra scuola\", devi inserire un indirizzo valido.",
   "Keine eingetragen": "Nessuna inserita",
   "Keine empfangenen Mitteilungen": "Nessuna comunicazione ricevuta",
   "Keine neuen Benachrichtigungen": "Nessuna nuova notifica",
@@ -540,14 +679,17 @@ const it = <String, String>{
   "Keine ungelesenen Mitteilungen": "Nessuna comunicazione non letta",
   "Keine ungelesenen Mitteilungen.": "Nessuna comunicazione non letta.",
   "Keine {0}": "Nessun {0}",
-  "Klappt es nicht? Du kannst dich abmelden – die Sperre ist dann aus, und du meldest dich mit deinem Passwort neu an.": "Non funziona? Puoi uscire – il blocco viene disattivato e accedi di nuovo con la tua password.",
+  "Klappt es nicht? Du kannst dich abmelden – die Sperre ist dann aus, und du meldest dich mit deinem Passwort neu an.":
+      "Non funziona? Puoi uscire – il blocco viene disattivato e accedi di nuovo con la tua password.",
   "Krank melden / vorentschuldigen": "Segnala malattia / preannuncia assenza",
   "Krankheit": "Malattia",
-  "Kurze Intervalle verbrauchen mehr Akku und Datenvolumen.": "Intervalli brevi consumano più batteria e dati.",
+  "Kurze Intervalle verbrauchen mehr Akku und Datenvolumen.":
+      "Intervalli brevi consumano più batteria e dati.",
   "Kürzel": "Abbreviazione",
   "Kürzel bearbeiten": "Modifica abbreviazioni",
   "Kürzel {0}": "Abbreviazione {0}",
-  "Laurin bedankt sich für deine Unterstützung!": "Laurin ti ringrazia per il tuo sostegno!",
+  "Laurin bedankt sich für deine Unterstützung!":
+      "Laurin ti ringrazia per il tuo sostegno!",
   "Leeren": "Svuota",
   "Legende": "Legenda",
   "Lehrer": "Docente",
@@ -561,8 +703,10 @@ const it = <String, String>{
   "Linux": "Linux",
   "Lizenz": "Licenza",
   "Login": "Accedi",
-  "Lädt Anhänge automatisch herunter, damit sie offline verfügbar sind": "Scarica automaticamente gli allegati per averli offline",
-  "Lädt zusätzlich die Kalenderwoche": "Carica anche la settimana del calendario",
+  "Lädt Anhänge automatisch herunter, damit sie offline verfügbar sind":
+      "Scarica automaticamente gli allegati per averli offline",
+  "Lädt zusätzlich die Kalenderwoche":
+      "Carica anche la settimana del calendario",
   "Läuft gerade": "In corso",
   "Löschen": "Elimina",
   "MAI": "MAG",
@@ -571,29 +715,36 @@ const it = <String, String>{
   "Mehr": "Altro",
   "Mehr …": "Altro …",
   "Melde dich in der App an.": "Accedi nell'app.",
-  "Melden, sobald es etwas Neues im Register gibt": "Avvisami appena c'è qualcosa di nuovo nel registro",
+  "Melden, sobald es etwas Neues im Register gibt":
+      "Avvisami appena c'è qualcosa di nuovo nel registro",
   "Mensa": "Mensa",
   "Mensa-Erinnerung": "Promemoria mensa",
   "Merkheft": "Diario",
   "Mi": "Me",
   "Michael Debertol": "Michael Debertol",
   "Min": "min",
-  "Mindestens zwei Zeichen eingeben.\n\nGesucht wird in allem, was die App schon geladen hat: Mitteilungen, Einträge, Noten, Fächer, Stundenplan und Absenzen. Was du in dieser Sitzung noch nicht geöffnet hast, ist noch nicht dabei.": "Inserisci almeno due caratteri.\n\nLa ricerca copre tutto ciò che l'app ha già caricato: comunicazioni, voci, voti, materie, orario e assenze. Ciò che non hai ancora aperto in questa sessione non è incluso.",
+  "Mindestens zwei Zeichen eingeben.\n\nGesucht wird in allem, was die App schon geladen hat: Mitteilungen, Einträge, Noten, Fächer, Stundenplan und Absenzen. Was du in dieser Sitzung noch nicht geöffnet hast, ist noch nicht dabei.":
+      "Inserisci almeno due caratteri.\n\nLa ricerca copre tutto ciò che l'app ha già caricato: comunicazioni, voci, voti, materie, orario e assenze. Ciò che non hai ancora aperto in questa sessione non è incluso.",
   "Mini-Fenster": "Mini finestra",
   "Minute": "minuto",
   "Minuten": "minuti",
-  "Mit Fingerabdruck, Gesicht oder Windows Hello": "Con impronta, volto o Windows Hello",
+  "Mit Fingerabdruck, Gesicht oder Windows Hello":
+      "Con impronta, volto o Windows Hello",
   "Mit Grafik": "Con grafica",
   "Mit Kalenderblatt": "Con foglio di calendario",
   "Mit Vor- und Nachnamen bestätigen": "Conferma con nome e cognome",
-  "Mit {0} brauchst du im Schnitt mindestens ": "Con {0} ti serve in media almeno ",
-  "Mit {0} nicht erreichbar: nötig wäre im Schnitt {1}.": "Non raggiungibile con {0}: servirebbe in media {1}.",
+  "Mit {0} brauchst du im Schnitt mindestens ":
+      "Con {0} ti serve in media almeno ",
+  "Mit {0} nicht erreichbar: nötig wäre im Schnitt {1}.":
+      "Non raggiungibile con {0}: servirebbe in media {1}.",
   "Mit „Stimme nicht zu“ beantwortet.": "Risposto con «Non sono d'accordo».",
   "Mit „Stimme zu“ beantwortet.": "Risposto con «Sono d'accordo».",
   "Mitteilung senden?": "Inviare la comunicazione?",
-  "Mitteilung, auf die du antwortest, unten anfügen": "Allega sotto la comunicazione a cui rispondi",
+  "Mitteilung, auf die du antwortest, unten anfügen":
+      "Allega sotto la comunicazione a cui rispondi",
   "Mitteilungen": "Comunicazioni",
-  "Mitteilungen einmal in der App öffnen": "Apri una volta le comunicazioni nell'app",
+  "Mitteilungen einmal in der App öffnen":
+      "Apri una volta le comunicazioni nell'app",
   "Mitteilungen schreiben": "Scrivere comunicazioni",
   "Mittwoch": "mercoledì",
   "Mo": "Lu",
@@ -622,10 +773,12 @@ const it = <String, String>{
   "Neu im Digitalen Register": "Novità nel Digitales Register",
   "Neu laden": "Ricarica",
   "Neue Einträge": "Nuove voci",
-  "Neue Einträge, Nachrichten und Noten im Digitalen Register": "Nuove voci, comunicazioni e voti nel Digitales Register",
+  "Neue Einträge, Nachrichten und Noten im Digitalen Register":
+      "Nuove voci, comunicazioni e voti nel Digitales Register",
   "Neue Email-Adresse": "Nuovo indirizzo e-mail",
   "Neue Mitteilung": "Nuova comunicazione",
-  "Neue Mitteilungen direkt aus der App senden": "Invia nuove comunicazioni direttamente dall'app",
+  "Neue Mitteilungen direkt aus der App senden":
+      "Invia nuove comunicazioni direttamente dall'app",
   "Neue Note erstellen": "Crea un nuovo voto",
   "Neue Notiz": "Nuova nota",
   "Neue oder geänderte Einträge markieren": "Segna le voci nuove o modificate",
@@ -650,8 +803,10 @@ const it = <String, String>{
   "Noch fehlbar": "Ancora possibili",
   "Noch keine Absenzen": "Ancora nessuna assenza",
   "Noch keine Absenzen geladen.": "Nessuna assenza ancora caricata.",
-  "Noch keine Absenzen, die sich einem Fach zuordnen lassen": "Ancora nessuna assenza da assegnare a una materia",
-  "Noch keine Benachrichtigungen. Ab jetzt bleibt hier jede stehen, auch wenn sie gelesen ist.": "Ancora nessuna notifica. D'ora in poi ognuna resta qui, anche dopo averla letta.",
+  "Noch keine Absenzen, die sich einem Fach zuordnen lassen":
+      "Ancora nessuna assenza da assegnare a una materia",
+  "Noch keine Benachrichtigungen. Ab jetzt bleibt hier jede stehen, auch wenn sie gelesen ist.":
+      "Ancora nessuna notifica. D'ora in poi ognuna resta qui, anche dopo averla letta.",
   "Noch keine Mitteilungen": "Ancora nessuna comunicazione",
   "Noch keine Noten": "Ancora nessun voto",
   "Noch keine Noten für eine Berechnung.": "Ancora nessun voto per un calcolo.",
@@ -661,7 +816,8 @@ const it = <String, String>{
   "Noch möglich": "Ancora possibili",
   "Noch nicht entschuldigt": "Non ancora giustificata",
   "Noch nichts geladen.": "Ancora nulla caricato.",
-  "Noch nichts geplant. Tippe auf „Planen“ oder im Kalender auf einen Tag.": "Ancora nulla di pianificato. Tocca «Pianifica» o un giorno nel calendario.",
+  "Noch nichts geplant. Tippe auf „Planen“ oder im Kalender auf einen Tag.":
+      "Ancora nulla di pianificato. Tocca «Pianifica» o un giorno nel calendario.",
   "Noch {0} Stunden bis zur Grenze": "Ancora {0} ore fino al limite",
   "Normales Fenster": "Finestra normale",
   "Note": "Voto",
@@ -673,7 +829,8 @@ const it = <String, String>{
   "Noten in einem Diagramm darstellen": "Mostra i voti in un grafico",
   "Noten nach Art sortieren": "Ordina i voti per tipo",
   "Noten pro Monat": "Voti al mese",
-  "Noten und Absenzen nach Stunde, Tag, Fach und Monat": "Voti e assenze per ora, giorno, materia e mese",
+  "Noten und Absenzen nach Stunde, Tag, Fach und Monat":
+      "Voti e assenze per ora, giorno, materia e mese",
   "Notenauswertung": "Analisi dei voti",
   "Notendiagramm": "Grafico dei voti",
   "Notendurchschnitt": "Media dei voti",
@@ -696,12 +853,15 @@ const it = <String, String>{
   "Nur am {0}, {1}. Stunde": "Solo il {0}, {1}ª ora",
   "Nur an diesem Tag": "Solo in questo giorno",
   "Nur diese Stunde": "Solo quest'ora",
-  "Nur diese Tabelle zählt. Die Zeiten, die das Register selbst mitliefert, werden nicht verwendet.": "Conta solo questa tabella. Gli orari forniti dal registro non vengono usati.",
-  "Nur eine kleine Notiz auf der Hausaufgaben-Seite – zählt sonst nirgends.": "Solo una piccola nota nella pagina dei compiti – non conta da nessun'altra parte.",
+  "Nur diese Tabelle zählt. Die Zeiten, die das Register selbst mitliefert, werden nicht verwendet.":
+      "Conta solo questa tabella. Gli orari forniti dal registro non vengono usati.",
+  "Nur eine kleine Notiz auf der Hausaufgaben-Seite – zählt sonst nirgends.":
+      "Solo una piccola nota nella pagina dei compiti – non conta da nessun'altra parte.",
   "Nur im Kalender markieren": "Segna solo nel calendario",
   "Nur im Kalender zu sehen": "Visibile solo nel calendario",
   "Nur vorgemerkt": "Solo annotata",
-  "Nur vorgemerkt – wird nicht eingetragen": "Solo annotata – non verrà inserita",
+  "Nur vorgemerkt – wird nicht eingetragen":
+      "Solo annotata – non verrà inserita",
   "Nächste Ferien": "Prossime vacanze",
   "Nächste Prüfung": "Prossima verifica",
   "Nächste Stunde": "Prossima ora",
@@ -711,10 +871,13 @@ const it = <String, String>{
   "OK": "OK",
   "OKT": "OTT",
   "Oder": "Oppure",
-  "Oder einen Fehler melden – als GitHub-Issue": "Oppure segnala un errore – come issue su GitHub",
-  "Offline-Modus aktiv. Zuletzt synchronisiert {0}.": "Modalità offline attiva. Ultima sincronizzazione {0}.",
+  "Oder einen Fehler melden – als GitHub-Issue":
+      "Oppure segnala un errore – come issue su GitHub",
+  "Offline-Modus aktiv. Zuletzt synchronisiert {0}.":
+      "Modalità offline attiva. Ultima sincronizzazione {0}.",
   "Offline-Modus aktiv. {0}.": "Modalità offline attiva. {0}.",
-  "Ohne Administratorrechte geht es nicht – Windows muss dem Zertifikat einmal vertrauen.": "Senza diritti di amministratore non funziona – Windows deve fidarsi del certificato una volta.",
+  "Ohne Administratorrechte geht es nicht – Windows muss dem Zertifikat einmal vertrauen.":
+      "Senza diritti di amministratore non funziona – Windows deve fidarsi del certificato una volta.",
   "Ohne die erklärende zweite Zeile": "Senza la seconda riga esplicativa",
   "Ok": "OK",
   "Okt": "OTT",
@@ -765,7 +928,8 @@ const it = <String, String>{
   "Schmal": "Stretto",
   "Schnitt": "Media",
   "Schnitt aller Noten": "Media di tutti i voti",
-  "Schnitt der Fächerschnitte, wie in der Notenübersicht": "Media delle medie delle materie, come nella panoramica dei voti",
+  "Schnitt der Fächerschnitte, wie in der Notenübersicht":
+      "Media delle medie delle materie, come nella panoramica dei voti",
   "Schnitt {0}": "Media {0}",
   "Schnitt {0} → {1}": "Media {0} → {1}",
   "Schreiben": "Scrivi",
@@ -779,7 +943,8 @@ const it = <String, String>{
   "Schulsamstag": "Sabato di scuola",
   "Schulschluss ": "Fine delle lezioni ",
   "Schulschluss anzeigen": "Mostra la fine delle lezioni",
-  "Schulschluss beim Stunden-Countdown": "Fine della scuola nel conto alla rovescia delle ore",
+  "Schulschluss beim Stunden-Countdown":
+      "Fine della scuola nel conto alla rovescia delle ore",
   "Schulschluss in {0}": "Fine della scuola tra {0}",
   "Schulschluss!": "Fine delle lezioni!",
   "Schultag": "giorno di scuola",
@@ -788,12 +953,15 @@ const it = <String, String>{
   "Schulwochen übrig": "Settimane di scuola rimaste",
   "Schwächste Fächer": "Materie più deboli",
   "Schwächstes Fach": "Materia più debole",
-  "See the GNU General Public License for more details.": "See the GNU General Public License for more details.",
-  "Sehen, wann etwas eingetragen wurde": "Vedi quando qualcosa è stato inserito",
+  "See the GNU General Public License for more details.":
+      "See the GNU General Public License for more details.",
+  "Sehen, wann etwas eingetragen wurde":
+      "Vedi quando qualcosa è stato inserito",
   "Sekunde": "secondo",
   "Sekunden": "secondi",
   "Selbst eingestellt": "Impostato a mano",
-  "Selbst eingestellt – laut Stundenplan {0}": "Impostato a mano – secondo l'orario {0}",
+  "Selbst eingestellt – laut Stundenplan {0}":
+      "Impostato a mano – secondo l'orario {0}",
   "Selbsterklärung": "Autodichiarazione",
   "Selbsterklärung (optional)": "Autodichiarazione (facoltativa)",
   "Semester": "Quadrimestre",
@@ -814,7 +982,8 @@ const it = <String, String>{
   "Staatsfeiertag": "Festa nazionale",
   "Stand ": "Aggiornato al ",
   "Standard": "Predefinito",
-  "Startet mit Windows und benachrichtigt dich auch, wenn die App geschlossen ist": "Si avvia con Windows e ti avvisa anche quando l'app è chiusa",
+  "Startet mit Windows und benachrichtigt dich auch, wenn die App geschlossen ist":
+      "Si avvia con Windows e ti avvisa anche quando l'app è chiusa",
   "Startseite": "Pagina iniziale",
   "Statistik": "Statistiche",
   "Status": "Stato",
@@ -830,7 +999,8 @@ const it = <String, String>{
   "Stunden bis zur Grenze": "Ore fino al limite",
   "Stunden bis zur {0}-%-Grenze": "ore fino al limite del {0} %",
   "Stunden bisher / im Jahr": "Ore finora / nell'anno",
-  "Stunden im Kalender mit diesen Farben färben": "Colora le ore nel calendario con questi colori",
+  "Stunden im Kalender mit diesen Farben färben":
+      "Colora le ore nel calendario con questi colori",
   "Stunden im Schuljahr": "Ore nell'anno scolastico",
   "Stunden noch nicht eingetragen": "Ore non ancora inserite",
   "Stunden pro Woche: {0}": "Ore a settimana: {0}",
@@ -860,20 +1030,25 @@ const it = <String, String>{
   "Tests": "Verifiche",
   "Tests immer rot umrahmen": "Incornicia sempre le verifiche in rosso",
   "Text": "Testo",
-  "This is free software, and you are welcome to redistribute it under certain conditions.\nThis program comes with ABSOLUTELY NO WARRANTY.": "This is free software, and you are welcome to redistribute it under certain conditions.\nThis program comes with ABSOLUTELY NO WARRANTY.",
-  "Tippe auf das Diagramm, um Details zu sehen": "Tocca il grafico per vedere i dettagli",
-  "Tippe mindestens zwei Zeichen, um zu suchen.": "Digita almeno due caratteri per cercare.",
+  "This is free software, and you are welcome to redistribute it under certain conditions.\nThis program comes with ABSOLUTELY NO WARRANTY.":
+      "This is free software, and you are welcome to redistribute it under certain conditions.\nThis program comes with ABSOLUTELY NO WARRANTY.",
+  "Tippe auf das Diagramm, um Details zu sehen":
+      "Tocca il grafico per vedere i dettagli",
+  "Tippe mindestens zwei Zeichen, um zu suchen.":
+      "Digita almeno due caratteri per cercare.",
   "Titel": "Titolo",
   "Trend ": "Tendenza ",
   "Trend / Monat": "Tendenza / mese",
   "Trend pro Monat": "Tendenza al mese",
   "Trend {0} pro Monat": "Tendenza {0} al mese",
-  "Trend, Streuung und „Was brauche ich noch?“ bei den Noten": "Tendenza, dispersione e «Di cosa ho ancora bisogno?» per i voti",
+  "Trend, Streuung und „Was brauche ich noch?“ bei den Noten":
+      "Tendenza, dispersione e «Di cosa ho ancora bisogno?» per i voti",
   "Tut uns leid!": "Ci dispiace!",
   "Uhrzeit": "Ora",
   "Uhrzeit am Vorabend": "Ora della sera prima",
   "Uhrzeit der Abendübersicht": "Ora del riepilogo serale",
-  "Um zu beginnen, importiere entweder bestehende Noten aus einem oder mehreren Fächern\noder füge eine erste Note hinzu.": "Per iniziare, importa i voti esistenti di una o più materie\noppure aggiungi un primo voto.",
+  "Um zu beginnen, importiere entweder bestehende Noten aus einem oder mehreren Fächern\noder füge eine erste Note hinzu.":
+      "Per iniziare, importa i voti esistenti di una o più materie\noppure aggiungi un primo voto.",
   "Unbekannt": "Sconosciuto",
   "Ungelesen": "Non lette",
   "Ungelesene Mitteilung": "Comunicazione non letta",
@@ -882,11 +1057,13 @@ const it = <String, String>{
   "Ungültiger Wert": "Valore non valido",
   "Unknown Error:\n{0}": "Errore sconosciuto:\n{0}",
   "Unknown error": "Errore sconosciuto",
-  "Unterlagen der Lehrer zu ihren Kursen": "I documenti dei docenti per i loro corsi",
+  "Unterlagen der Lehrer zu ihren Kursen":
+      "I documenti dei docenti per i loro corsi",
   "Unterschrift": "Firma",
   "Unterstütze die App": "Sostieni l'app",
   "Updates": "Aggiornamenti",
-  "Ursprüngliche Mitteilung unten anfügen": "Allega sotto la comunicazione originale",
+  "Ursprüngliche Mitteilung unten anfügen":
+      "Allega sotto la comunicazione originale",
   "Verbesserung vorschlagen": "Suggerisci un miglioramento",
   "Verbesserungsvorschlag": "Proposta di miglioramento",
   "Vergangenheit": "Passato",
@@ -901,7 +1078,8 @@ const it = <String, String>{
   "Verspätungen": "Ritardi",
   "Versäumte Stunden": "Ore perse",
   "Verwerfen": "Scarta",
-  "Viele Funktionen von Version 10 stammen aus dem Fork von ": "Molte funzioni della versione 10 vengono dal fork di ",
+  "Viele Funktionen von Version 10 stammen aus dem Fork von ":
+      "Molte funzioni della versione 10 vengono dal fork di ",
   "Von": "Da",
   "Von Stunde": "Dall'ora",
   "Von der ": "Dalla ",
@@ -910,24 +1088,32 @@ const it = <String, String>{
   "Vor {0}": "Prima di {0}",
   "Vor- und Nachname": "Nome e cognome",
   "Voreinstellung wiederherstellen": "Ripristina le impostazioni predefinite",
-  "Vorentschuldigen und Entschuldigungen aus der App senden": "Preannuncia assenze e invia giustificazioni dall'app",
+  "Vorentschuldigen und Entschuldigungen aus der App senden":
+      "Preannuncia assenze e invia giustificazioni dall'app",
   "Vorentschuldigt": "Preannunciata",
-  "Vorentschuldigte und vergangene Absenzen farbig hervorheben": "Evidenzia a colori le assenze preannunciate e passate",
+  "Vorentschuldigte und vergangene Absenzen farbig hervorheben":
+      "Evidenzia a colori le assenze preannunciate e passate",
   "Vorentschuldigung entfernen?": "Rimuovere il preavviso?",
   "Vorentschuldigung entfernt": "Preavviso rimosso",
-  "Vorgemerkte Tage stehen nur in der App, nicht im Register. Im Kalender sind die Stunden grau durchgestrichen. Mit „Automatisch eintragen“ meldet die App die Abwesenheit selbst im Register, sobald die erste Stunde begonnen hat – {0}.": "I giorni annotati stanno solo nell'app, non nel registro. Nel calendario le ore sono barrate in grigio. Con «Inserisci automaticamente» l'app segnala da sola l'assenza nel registro appena è iniziata la prima ora – {0}.",
-  "Vorgemerkte Tage und wann sie eingetragen werden": "Giorni annotati e quando verranno inseriti",
+  "Vorgemerkte Tage liegen als unsichtbare Notiz im Register, so kennen sie auch deine anderen Geräte. Im Kalender sind die Stunden grau durchgestrichen. Mit „Automatisch eintragen“ meldet die App die Abwesenheit selbst im Register, sobald die erste Stunde begonnen hat – {0}.":
+      "",
+  "Vorgemerkte Tage und wann sie eingetragen werden":
+      "Giorni annotati e quando verranno inseriti",
   "Vorschau: {0} Tage": "Anteprima: {0} giorni",
   "Vorschlag oder Fehler melden": "Fai una proposta o segnala un errore",
-  "Wann die Stunden beginnen und enden – die Abstände zeigen die Pausen": "Quando iniziano e finiscono le ore – gli spazi mostrano le pause",
+  "Wann die Stunden beginnen und enden – die Abstände zeigen die Pausen":
+      "Quando iniziano e finiscono le ore – gli spazi mostrano le pause",
   "Wann eintragen": "Quando inserire",
   "Warnen ab {0} % versäumten Stunden": "Avvisa dal {0} % di ore perse",
   "Warnschwelle": "Soglia di avviso",
   "Was brauche ich noch?": "Di cosa ho ancora bisogno?",
   "Was du dir selbst eingetragen hast": "Ciò che hai inserito tu",
-  "Was hast du gemacht, was ist passiert, was hättest du erwartet?": "Cosa hai fatto, cosa è successo, cosa ti saresti aspettato?",
-  "Was nicht jeder braucht. Seiten davon findest du unter „Mehr …“.": "Ciò che non serve a tutti. Le sue pagine sono in «Altro …».",
-  "Was soll die App können, und wofür brauchst du es?": "Cosa dovrebbe saper fare l'app, e a cosa ti serve?",
+  "Was hast du gemacht, was ist passiert, was hättest du erwartet?":
+      "Cosa hai fatto, cosa è successo, cosa ti saresti aspettato?",
+  "Was nicht jeder braucht. Seiten davon findest du unter „Mehr …“.":
+      "Ciò che non serve a tutti. Le sue pagine sono in «Altro …».",
+  "Was soll die App können, und wofür brauchst du es?":
+      "Cosa dovrebbe saper fare l'app, e a cosa ti serve?",
   "Was zeigen": "Cosa mostrare",
   "Weihnachtsferien": "Vacanze di Natale",
   "Weiter": "Avanti",
@@ -937,7 +1123,8 @@ const it = <String, String>{
   "Widget anpassen": "Personalizza widget",
   "Widgets": "Widget",
   "Wie beim Melden einer Abwesenheit": "Come quando si segnala un'assenza",
-  "Wie eine Hausaufgabe: zum Abhaken, zählt bei „Demnächst“ und im Wochenfortschritt.": "Come un compito: da spuntare, conta in «Prossimamente» e nel progresso settimanale.",
+  "Wie eine Hausaufgabe: zum Abhaken, zählt bei „Demnächst“ und im Wochenfortschritt.":
+      "Come un compito: da spuntare, conta in «Prossimamente» e nel progresso settimanale.",
   "Wie oft soll geprüft werden?": "Con quale frequenza controllare?",
   "Wie viel noch geht": "Quanto è ancora possibile",
   "Wiederhergestellt": "Ripristinata",
@@ -946,8 +1133,10 @@ const it = <String, String>{
   "Windows-Widgets": "Widget di Windows",
   "Winterferien": "Vacanze invernali",
   "Wird am {0} eingetragen": "Verrà inserita il {0}",
-  "Wird angezeigt, wenn für ein Fach kein Kürzel vorhanden ist": "Mostrato quando una materia non ha un'abbreviazione",
-  "Wird aus dem Stundenplan ermittelt, sobald der Kalender geladen ist": "Ricavato dall'orario non appena il calendario è caricato",
+  "Wird angezeigt, wenn für ein Fach kein Kürzel vorhanden ist":
+      "Mostrato quando una materia non ha un'abbreviazione",
+  "Wird aus dem Stundenplan ermittelt, sobald der Kalender geladen ist":
+      "Ricavato dall'orario non appena il calendario è caricato",
   "Wird automatisch eingetragen": "Verrà inserita automaticamente",
   "Wird heruntergeladen …": "Download in corso …",
   "Wird hochgeladen …": "Caricamento in corso …",
@@ -966,7 +1155,8 @@ const it = <String, String>{
   "Zufällig bis": "Casuale fino a",
   "Zukunft": "Futuro",
   "Zuletzt synchronisiert {0}": "Ultima sincronizzazione {0}",
-  "Zuletzt synchronisiert {0} (1. Semester) / {1} (2. Semester)": "Ultima sincronizzazione {0} (1° quadrimestre) / {1} (2° quadrimestre)",
+  "Zuletzt synchronisiert {0} (1. Semester) / {1} (2. Semester)":
+      "Ultima sincronizzazione {0} (1° quadrimestre) / {1} (2° quadrimestre)",
   "Zuletzt synchronisiert {0}.": "Ultima sincronizzazione {0}.",
   "Zum Quellcode": "Al codice sorgente",
   "Zum Schulende": "Alla fine della scuola",
@@ -982,15 +1172,19 @@ const it = <String, String>{
   "aktuell": "attuale",
   "alle": "tutte",
   "auch wenn die App geschlossen ist": "anche quando l'app è chiusa",
-  "aus dem Stundenplan gezählt, nicht geschätzt": "contato dall'orario, non stimato",
+  "aus dem Stundenplan gezählt, nicht geschätzt":
+      "contato dall'orario, non stimato",
   "bearbeiten": "modifica",
   "bei rund {0} Stunden am Tag": "con circa {0} ore al giorno",
   "bis ": "fino alle ",
-  "bis zum Schulende – Grenze {0} % des Schuljahres": "fino alla fine della scuola – limite {0} % dell'anno scolastico",
+  "bis zum Schulende – Grenze {0} % des Schuljahres":
+      "fino alla fine della scuola – limite {0} % dell'anno scolastico",
   "bis zur Grenze von ": "fino al limite del ",
   "bis zur Grenze von {0} %": "fino al limite del {0} %",
   "bis {0}": "fino alle {0}",
-  "dafür muss die App offen sein oder der Hintergrunddienst laufen (Einstellungen → Benachrichtigungen)": "per questo l'app deve essere aperta o il servizio in background attivo (Impostazioni → Notifiche)",
+  "dafür muss die App offen sein oder der Hintergrunddienst laufen (Einstellungen → Benachrichtigungen)":
+      "per questo l'app deve essere aperta o il servizio in background attivo (Impostazioni → Notifiche)",
+  "dazu {0} Stunden geplant": "più {0} ore pianificate",
   "einer Note": "un voto",
   "entschuldigt": "giustificata",
   "geht's los": "si parte",
@@ -1023,8 +1217,10 @@ const it = <String, String>{
   "schulisch": "per conto della scuola",
   "so wenige wie nötig": "il minimo necessario",
   "um ": "alle ",
-  "von allen {0} Stunden des Schuljahres": "di tutte le {0} ore dell'anno scolastico",
-  "von den {0} Stunden, die bisher stattgefunden haben": "delle {0} ore svolte finora",
+  "von allen {0} Stunden des Schuljahres":
+      "di tutte le {0} ore dell'anno scolastico",
+  "von den {0} Stunden, die bisher stattgefunden haben":
+      "delle {0} ore svolte finora",
   "von {0} Stunden bis heute": "di {0} ore fino a oggi",
   "vor {0} {1}": "{0} {1} fa",
   "z. B. Kalender lädt nicht": "per es. il calendario non si carica",
@@ -1036,11 +1232,13 @@ const it = <String, String>{
   "zB. Turnsachen mitnehmen": "per es. portare il materiale per ginnastica",
   "zB. prüft jeden Dienstag mündlich": "per es. interroga ogni martedì",
   "zu Stundenbeginn": "all'inizio dell'ora",
-  "{0} % der Stunden gefehlt": "{0} % delle ore perse",
   "{0} & Simon Wachtler": "{0} e Simon Wachtler",
   "{0} (GitHub-Releases)": "{0} (release di GitHub)",
-  "{0} Absenzen warten auf eine Entschuldigung": "{0} assenze aspettano di essere giustificate",
-  "{0} Absenzen warten noch auf eine Entschuldigung.": "{0} assenze aspettano ancora di essere giustificate.",
+  "{0} ({1} % mit geplanten)": "{0} ({1} % con le pianificate)",
+  "{0} Absenzen warten auf eine Entschuldigung":
+      "{0} assenze aspettano di essere giustificate",
+  "{0} Absenzen warten noch auf eine Entschuldigung.":
+      "{0} assenze aspettano ancora di essere giustificate.",
   "{0} Einträge": "{0} voci",
   "{0} Erinnerungen": "{0} promemoria",
   "{0} Fächer": "{0} materie",
@@ -1051,14 +1249,17 @@ const it = <String, String>{
   "{0} Prüfungen in den nächsten Monaten": "{0} verifiche nei prossimi mesi",
   "{0} Prüfungen in dieser Woche": "{0} verifiche questa settimana",
   "{0} Schulstunden": "{0} ore di lezione",
-  "{0} Schultage laut Schulkalender": "{0} giorni di scuola secondo il calendario scolastico",
-  "{0} Schultage laut Schulkalender, Stunden aus dem Stundenplan": "{0} giorni di scuola secondo il calendario scolastico, ore dall'orario",
+  "{0} Schultage laut Schulkalender":
+      "{0} giorni di scuola secondo il calendario scolastico",
+  "{0} Schultage laut Schulkalender, Stunden aus dem Stundenplan":
+      "{0} giorni di scuola secondo il calendario scolastico, ore dall'orario",
   "{0} Schulwochen bis zum {1}": "{0} settimane di scuola fino al {1}",
   "{0} Std. versäumt": "{0} ore perse",
   "{0} Stunden": "{0} ore",
   "{0} Stunden betroffen": "{0} ore interessate",
   "{0} Stunden pro Woche": "{0} ore a settimana",
-  "{0} Stunden pro Woche (aus dem Stundenplan)": "{0} ore a settimana (dall'orario)",
+  "{0} Stunden pro Woche (aus dem Stundenplan)":
+      "{0} ore a settimana (dall'orario)",
   "{0} Stunden pro Woche (eingestellt)": "{0} ore a settimana (impostate)",
   "{0} T.": "{0} g",
   "{0} Tage": "{0} giorni",
@@ -1070,7 +1271,9 @@ const it = <String, String>{
   "{0} als „{1}“ eingetragen": "{0} inserita come «{1}»",
   "{0} als „{1}“ entschuldigt": "{0} giustificata come «{1}»",
   "{0} ausgeblendet": "{0} nascoste",
-  "{0} der ersten Stunde, plus zufällig bis zu {1} min": "{0} della prima ora, più in modo casuale fino a {1} min",
+  "{0} der Stunden gefehlt": "{0} delle ore perse",
+  "{0} der ersten Stunde, plus zufällig bis zu {1} min":
+      "{0} della prima ora, più in modo casuale fino a {1} min",
   "{0} eingetragen.": "{0} inserito.",
   "{0} ganze Schultage": "{0} giorni di scuola interi",
   "{0} ganze Schulwochen": "{0} settimane di scuola intere",
@@ -1085,7 +1288,8 @@ const it = <String, String>{
   "{0} offen": "{0} aperte",
   "{0} von rund {1} Stunden versäumt": "{0} su circa {1} ore perse",
   "{0} von {1} ausgewählt": "{0} di {1} selezionati",
-  "{0} von {1} eingeschaltet – in den Einstellungen": "{0} di {1} attive – nelle impostazioni",
+  "{0} von {1} eingeschaltet – in den Einstellungen":
+      "{0} di {1} attive – nelle impostazioni",
   "{0} weitere Tage": "altri {0} giorni",
   "{0} wiederhergestellt.": "{0} ripristinato.",
   "{0} · Heute": "{0} · Oggi",
@@ -1094,21 +1298,25 @@ const it = <String, String>{
   "{0} · noch {1}": "{0} · ancora {1}",
   "{0} – Unterricht wie {1}{2}": "{0} – lezioni come il {1}{2}",
   "{0} – ausnahmsweise Schule": "{0} – eccezionalmente scuola",
-  "{0}, {1}.–{2}. Stunde – wie geplant.": "{0}, ore {1}–{2} – come pianificato.",
+  "{0}, {1}.–{2}. Stunde – wie geplant.":
+      "{0}, ore {1}–{2} – come pianificato.",
   "{0}. Stunde": "{0}ª ora",
   "{0}. Stunde ({1})": "{0}ª ora ({1})",
   "{0}. – {1}. Stunde": "Ore {0} – {1}",
   "{0}.–{1}. Stunde": "Ore {0}–{1}",
   "{0}: ausnahmsweise Schule{1}": "{0}: eccezionalmente scuola{1}",
   "{0}: {1} Prüfungen": "{0}: {1} verifiche",
-  "Öffne die App einmal, dann erscheinen hier deine Daten.": "Apri l'app una volta, poi qui compaiono i tuoi dati.",
+  "Öffne die App einmal, dann erscheinen hier deine Daten.":
+      "Apri l'app una volta, poi qui compaiono i tuoi dati.",
   "Öffnen": "Apri",
-  "Öffnet GitHub im Browser, mit allem schon ausgefüllt. Dort nur noch mit deinem GitHub-Konto auf „Create“ tippen. App-Version und Gerät werden angehängt, sonst nichts.": "Apre GitHub nel browser con tutto già compilato. Lì basta toccare «Create» con il tuo account GitHub. Vengono allegati la versione dell'app e il dispositivo, nient'altro.",
+  "Öffnet GitHub im Browser, mit allem schon ausgefüllt. Dort nur noch mit deinem GitHub-Konto auf „Create“ tippen. App-Version und Gerät werden angehängt, sonst nichts.":
+      "Apre GitHub nel browser con tutto già compilato. Lì basta toccare «Create» con il tuo account GitHub. Vengono allegati la versione dell'app e il dispositivo, nient'altro.",
   "Über der Grenze": "Oltre il limite",
   "Über die App": "Informazioni sull'app",
   "Über diese App": "Informazioni su questa app",
   "über der Grenze von {0} %": "oltre il limite del {0} %",
-  "„Schulschluss in 2:15:00“ neben dem Countdown oben – im Tooltip steht er immer": "«Fine della scuola tra 2:15:00» accanto al conto alla rovescia in alto – nel tooltip c'è sempre",
+  "„Schulschluss in 2:15:00“ neben dem Countdown oben – im Tooltip steht er immer":
+      "«Fine della scuola tra 2:15:00» accanto al conto alla rovescia in alto – nel tooltip c'è sempre",
   "⌘+Enter speichert": "⌘+Invio salva",
   "⌘+Klick öffnet den Link": "⌘+clic apre il link",
 };

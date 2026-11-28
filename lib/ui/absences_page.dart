@@ -28,8 +28,9 @@ import 'package:dr/ui/absence_entry.dart';
 import 'package:dr/ui/insights.dart';
 import 'package:dr/ui/last_fetched_overlay.dart';
 import 'package:dr/ui/no_internet.dart';
+import 'package:dr/planned_absences.dart';
 import 'package:dr/ui/planned_absences_page.dart'
-    show plannedAbsenceColor, showPlanAbsenceDialog;
+    show PlannedAbsenceTile, plannedAbsenceColor, showPlanAbsenceDialog;
 import 'package:dr/utc_date_time.dart';
 import 'package:dr/util.dart';
 import 'package:flutter/material.dart';
@@ -98,6 +99,7 @@ class AbsencesPage extends StatelessWidget {
           lastSchoolDay: lastSchoolDay,
           calendar: calendar,
           signatureName: signatureName,
+          planEnabled: planEnabled,
           onRemoveFutureAbsence: onRemoveFutureAbsence,
           onJustifyAbsence: onJustifyAbsence,
         ),
@@ -181,6 +183,9 @@ class AbsencesBody extends StatelessWidget {
   final UtcDateTime? lastSchoolDay;
   final CalendarState calendar;
   final String? signatureName;
+
+  /// Lists the planned absences and counts them in the percentages (#30).
+  final bool planEnabled;
   final void Function(FutureAbsence) onRemoveFutureAbsence;
   final void Function(JustifyAbsencePayload) onJustifyAbsence;
 
@@ -197,12 +202,46 @@ class AbsencesBody extends StatelessWidget {
     this.lastSchoolDay,
     required this.calendar,
     this.signatureName,
+    this.planEnabled = false,
     required this.onRemoveFutureAbsence,
     required this.onJustifyAbsence,
   });
 
   @override
   Widget build(BuildContext context) {
+    if (!planEnabled) return _build(context, const []);
+    return ValueListenableBuilder<List<PlannedAbsence>>(
+      valueListenable: PlannedAbsenceStore.current,
+      builder: (context, planned, _) => _build(
+        context,
+        // Still to come and not in the register yet: what the plan adds.
+        [
+          for (final p in planned)
+            if (p.status != PlannedAbsenceStatus.entered && !p.isOver) p
+        ],
+      ),
+    );
+  }
+
+  /// Lessons of [planned], counted in the calendar where the day is loaded.
+  int _plannedLessons(List<PlannedAbsence> planned) {
+    var sum = 0;
+    for (final p in planned) {
+      final day = calendar.days[p.date];
+      if (day != null && day.hours.isNotEmpty) {
+        for (final hour in day.hours) {
+          for (var h = hour.fromHour; h <= hour.toHour; h++) {
+            if (h >= p.fromHour && h <= p.toHour) sum++;
+          }
+        }
+      } else {
+        sum += p.toHour - p.fromHour + 1;
+      }
+    }
+    return sum;
+  }
+
+  Widget _build(BuildContext context, List<PlannedAbsence> planned) {
     if (state.statistic == null) {
       return noInternet
           ? const NoInternet()
@@ -228,9 +267,12 @@ class AbsencesBody extends StatelessWidget {
       lastSchoolDay: lastSchoolDay,
       calendar: calendar,
       showBudget: budgetEnabled,
+      plannedLessons: _plannedLessons(planned),
     );
 
-    if (state.absences.isEmpty && state.futureAbsences.isEmpty) {
+    if (state.absences.isEmpty &&
+        state.futureAbsences.isEmpty &&
+        planned.isEmpty) {
       return ListView(
         children: [
           warning,
@@ -249,6 +291,16 @@ class AbsencesBody extends StatelessWidget {
     return ListView(children: <Widget>[
       warning,
       overview,
+      if (planned.isNotEmpty) ...[
+        Padding(
+          padding: const EdgeInsets.all(8.0).copyWith(top: 16),
+          child: Text(
+            tr("Geplante Abwesenheiten"),
+            style: Theme.of(context).textTheme.titleMedium,
+          ),
+        ),
+        for (final p in planned) PlannedAbsenceTile(absence: p),
+      ],
       if (state.futureAbsences.isNotEmpty)
         Padding(
           padding: const EdgeInsets.all(8.0).copyWith(top: 16),
@@ -344,7 +396,20 @@ class AbsenceBudgetCard extends StatelessWidget {
     required this.lastSchoolDay,
     required this.calendar,
     this.showBudget = true,
+    this.plannedLessons = 0,
   });
+
+  /// Lessons of the planned absences still to come (#30).
+  final int plannedLessons;
+
+  /// "12,3 %", with the planned ones in brackets: "12,3 % (14,0 % mit geplanten)".
+  String _withPlanned(double percentage, double missed) {
+    final base = "${gradeAverageFormat.format(percentage)} %";
+    if (plannedLessons <= 0 || missed <= 0) return base;
+    final planned = percentage * (missed + plannedLessons) / missed;
+    return tr("{0} ({1} % mit geplanten)",
+        [base, gradeAverageFormat.format(planned)]);
+  }
 
   final AbsenceStatistic? statistic;
 
@@ -405,8 +470,8 @@ class AbsenceBudgetCard extends StatelessWidget {
           title: Text(tr("Statistik")),
           subtitle: registerPercentage == null
               ? null
-              : Text(tr("{0} % " "der Stunden gefehlt",
-                  [gradeAverageFormat.format(registerPercentage)])),
+              : Text(tr("{0} der Stunden gefehlt",
+                  [_withPlanned(registerPercentage, missed)])),
           children: [
             ..._registerRows(context, statistic!),
             const SizedBox(height: 8),
@@ -442,7 +507,10 @@ class AbsenceBudgetCard extends StatelessWidget {
         ),
         children: [
           _row(context, tr("Bisher versäumt"),
-              tr("{0} Stunden", [missed.round()])),
+              tr("{0} Stunden", [missed.round()]),
+              hint: plannedLessons > 0
+                  ? tr("dazu {0} Stunden geplant", [plannedLessons])
+                  : null),
           if (year != null) ...[
             // The register's figure when there is one: the limit is checked
             // against it, and it only counts lessons up to a cut-off of its
@@ -450,7 +518,7 @@ class AbsenceBudgetCard extends StatelessWidget {
             _row(
               context,
               tr("Anteil bisher"),
-              "${gradeAverageFormat.format(registerPercentage ?? year.percentageSoFar)} %",
+              _withPlanned(registerPercentage ?? year.percentageSoFar, missed),
               hint: registerPercentage != null
                   ? tr("laut Register")
                   : tr("von {0} Stunden bis heute", [year.census.elapsed]),
@@ -458,7 +526,7 @@ class AbsenceBudgetCard extends StatelessWidget {
             _row(
               context,
               tr("Anteil am Schuljahr"),
-              "${gradeAverageFormat.format(year.percentageOfYear)} %",
+              _withPlanned(year.percentageOfYear, missed),
             ),
             _row(
               context,
@@ -473,7 +541,7 @@ class AbsenceBudgetCard extends StatelessWidget {
             _row(
               context,
               tr("Anteil bisher"),
-              "${gradeAverageFormat.format(budget!.percentage)} %",
+              _withPlanned(budget!.percentage, missed),
               hint: tr("laut Register"),
             ),
             _row(

@@ -588,18 +588,19 @@ class AbsenceStripes extends CustomPainter {
       ..color = color.withValues(alpha: 0.85)
       ..strokeWidth = 2
       ..strokeCap = StrokeCap.round;
-    // Five strokes across the middle of the cell, whatever its shape.
-    final d = size.shortestSide;
-    final cx = size.width / 2, cy = size.height / 2;
-    const gap = 6.0;
-    for (var i = -2; i <= 2; i++) {
-      final o = i * gap;
+    // Strokes at 45° over the whole lesson, from corner to corner; the cell
+    // clips what reaches beyond it.
+    canvas.save();
+    canvas.clipRect(Offset.zero & size);
+    const gap = 9.0;
+    for (var x = -size.height; x < size.width + gap; x += gap) {
       canvas.drawLine(
-        Offset(cx - d / 2 + o, cy + d / 2 + o),
-        Offset(cx + d / 2 + o, cy - d / 2 + o),
+        Offset(x, size.height),
+        Offset(x + size.height, 0),
         paint,
       );
     }
+    canvas.restore();
     // A faint wash, so the lesson reads as "away" at a glance.
     canvas.drawRect(
         Offset.zero & size, Paint()..color = color.withValues(alpha: 0.10));

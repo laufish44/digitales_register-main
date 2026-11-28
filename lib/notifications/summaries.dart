@@ -34,6 +34,7 @@ import 'package:dr/notifications/notification_service.dart';
 import 'package:dr/notifications/notification_store.dart';
 import 'package:dr/reducer/calendar.dart' show parseCalendarResponse;
 import 'package:dr/reducer/grades.dart' show parseGradeAll;
+import 'package:dr/planned_absence_sync.dart' show isPlanMarkerText;
 import 'package:dr/reminder_kind.dart';
 import 'package:dr/settings_sync.dart' show isSettingsSyncText;
 import 'package:dr/stats.dart';
@@ -118,7 +119,7 @@ class EveningSummary {
           homework.add(subject);
         } else if (type == "homework") {
           final text = getString(rawItem["subtitle"]) ?? "";
-          if (isSettingsSyncText(text)) continue;
+          if (isSettingsSyncText(text) || isPlanMarkerText(text)) continue;
           // #32: a test one entered counts as a test, a plain reminder not
           // at all.
           switch (reminderKindOfText(text)) {

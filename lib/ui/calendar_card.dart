@@ -97,6 +97,9 @@ class CalendarCard extends StatelessWidget {
   /// Whether the student is (or will be) away during this lesson.
   final AbsenceMark absenceMark;
 
+  /// Shown at the bottom, inside the card: the lesson's notes (#29).
+  final Widget? footer;
+
   const CalendarCard({
     super.key,
     required this.hour,
@@ -111,6 +114,7 @@ class CalendarCard extends StatelessWidget {
     this.onSaveAttachmentAs,
     this.onCopyAttachment,
     this.absenceMark = AbsenceMark.none,
+    this.footer,
   });
 
   String formatTime(UtcDateTime dateTime) {
@@ -295,6 +299,7 @@ class CalendarCard extends StatelessWidget {
                     ),
                   ),
             ],
+            if (footer != null) footer!,
           ]
               .expand(
                 (element) => [

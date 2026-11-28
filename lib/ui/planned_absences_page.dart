@@ -21,6 +21,7 @@ import 'dart:io';
 import 'package:dr/app_state.dart';
 import 'package:dr/lesson_times.dart';
 import 'package:dr/main.dart' show navigatorKey;
+import 'package:dr/planned_absence_sync.dart';
 import 'package:dr/planned_absences.dart';
 import 'package:dr/planned_absences_runner.dart';
 import 'package:dr/utc_date_time.dart';
@@ -84,7 +85,8 @@ class _PlannedAbsencesPageState extends State<PlannedAbsencesPage> {
                 padding: const EdgeInsets.all(16),
                 child: Text(
                   tr(
-                      "Vorgemerkte Tage stehen nur in der App, nicht im Register. "
+                      "Vorgemerkte Tage liegen als unsichtbare Notiz im Register, so "
+                      "kennen sie auch deine anderen Geräte. "
                       "Im Kalender sind die Stunden grau durchgestrichen. Mit "
                       "„Automatisch eintragen“ meldet die App die Abwesenheit "
                       "selbst im Register, sobald die erste Stunde begonnen hat – "
@@ -158,7 +160,8 @@ class _PlannedAbsencesPageState extends State<PlannedAbsencesPage> {
                     style: theme.textTheme.titleMedium,
                   ),
                 ),
-              for (final absence in planned) _PlannedTile(absence: absence),
+              for (final absence in planned)
+                PlannedAbsenceTile(absence: absence),
             ],
           ),
         ),
@@ -205,8 +208,8 @@ class _PlanContext {
   int get hashCode => Object.hash(signature, lessonTimes.length);
 }
 
-class _PlannedTile extends StatelessWidget {
-  const _PlannedTile({required this.absence});
+class PlannedAbsenceTile extends StatelessWidget {
+  const PlannedAbsenceTile({required this.absence});
 
   final PlannedAbsence absence;
 
@@ -259,8 +262,10 @@ class _PlannedTile extends StatelessWidget {
                 child: Switch(
                   value: absence.autoEnter,
                   onChanged: (v) async {
-                    await PlannedAbsenceStore.replace(
-                        absence.copyWith(autoEnter: v, attempts: 0));
+                    // A new reminder for the other devices (#30).
+                    await PlannedAbsenceSync.forget(absence);
+                    await PlannedAbsenceStore.replace(absence.copyWith(
+                        autoEnter: v, attempts: 0, clearRemote: true));
                     await schedulePlannedAbsenceWakeups();
                   },
                 ),
@@ -269,6 +274,7 @@ class _PlannedTile extends StatelessWidget {
               tooltip: tr("Entfernen"),
               icon: const Icon(Icons.delete_outline),
               onPressed: () async {
+                await PlannedAbsenceSync.forget(absence);
                 await PlannedAbsenceStore.remove(absence.id);
                 await schedulePlannedAbsenceWakeups();
               },
@@ -450,6 +456,7 @@ Future<void> showPlanAbsenceDialog(
   );
   if (ok != true) return;
   final start = LessonTimes.forHour(lessonTimes, from)?.startMinutes ?? 8 * 60;
+  PlannedAbsenceSync.dirty = true;
   await PlannedAbsenceStore.add(PlannedAbsence(
     id: newPlannedAbsenceId(),
     date: day,

@@ -106,7 +106,7 @@ Future<void> runWindowsBackgroundService() async {
       }
 
       // Planned absences (#30) first: they are tied to the minute.
-      await runDuePlannedAbsences(api);
+      await syncAndRunPlannedAbsences(api);
       final nextAbsence = await PlannedAbsenceStore.nextSendAt();
       if (nextAbsence != null) {
         final until = nextAbsence.difference(DateTime.now());

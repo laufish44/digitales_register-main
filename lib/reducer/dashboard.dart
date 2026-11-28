@@ -25,6 +25,7 @@ import 'package:dr/actions/dashboard_actions.dart';
 import 'package:dr/app_state.dart';
 import 'package:dr/settings_sync.dart' show isSettingsSyncText;
 import 'package:dr/data.dart';
+import 'package:dr/planned_absence_sync.dart' show isPlanMarkerText;
 import 'package:dr/reminder_kind.dart';
 import 'package:dr/utc_date_time.dart';
 import 'package:dr/util.dart';
@@ -180,8 +181,10 @@ Day _parseDay(Map data, bool deduplicate) {
   final ListBuilder<Homework> items = ListBuilder(
     getList(data["items"])!
         // The synced settings are stored as reminders; they are not entries.
+        // Nor are the planned absences travelling between devices.
         .where((dynamic m) =>
-            !isSettingsSyncText(getString(getMap(m)?["subtitle"])))
+            !isSettingsSyncText(getString(getMap(m)?["subtitle"])) &&
+            !isPlanMarkerText(getString(getMap(m)?["subtitle"])))
         .map<Homework>(
           (dynamic m) => tryParse(getMap(m)!, _parseHomework),
         ),

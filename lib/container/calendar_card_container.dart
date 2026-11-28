@@ -35,7 +35,11 @@ class CalendarCardContainer extends StatelessWidget {
     super.key,
     required this.hourIndex,
     required this.day,
+    this.footer,
   });
+
+  /// Passed on to [CalendarCard.footer].
+  final Widget? footer;
 
   @override
   Widget build(BuildContext context) {
@@ -56,6 +60,7 @@ class CalendarCardContainer extends StatelessWidget {
           onCopyAttachment: actions.dashboardActions.copyAttachment.call,
           noInternet: state.noInternet,
           absenceMark: state.absenceMark,
+          footer: footer,
         );
       },
       connect: (state) {

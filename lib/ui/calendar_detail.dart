@@ -366,20 +366,16 @@ class _CalendarDetailState extends State<CalendarDetail> {
                   horizontal: 8.0,
                   vertical: 4,
                 ),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    CalendarCardContainer(
-                      hourIndex: index,
-                      day: widget.day.date,
-                    ),
-                    LessonNotesStrip(
-                      date: widget.day.date,
-                      fromHour: hour.fromHour,
-                      toHour: hour.toHour,
-                      subject: hour.subject,
-                    ),
-                  ],
+                // The lesson's notes sit inside its card (#29).
+                child: CalendarCardContainer(
+                  hourIndex: index,
+                  day: widget.day.date,
+                  footer: LessonNotesStrip(
+                    date: widget.day.date,
+                    fromHour: hour.fromHour,
+                    toHour: hour.toHour,
+                    subject: hour.subject,
+                  ),
                 ),
               );
             },

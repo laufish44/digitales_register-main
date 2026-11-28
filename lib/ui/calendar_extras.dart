@@ -27,6 +27,7 @@ import 'package:dr/extras.dart';
 import 'package:dr/lesson_notes.dart';
 import 'package:dr/lesson_times.dart';
 import 'package:dr/main.dart' show actions;
+import 'package:dr/planned_absence_sync.dart';
 import 'package:dr/planned_absences.dart';
 import 'package:dr/planned_absences_runner.dart';
 import 'package:dr/ui/planned_absences_page.dart';
@@ -113,6 +114,7 @@ class CalendarDayExtras extends StatelessWidget {
                           tooltip: tr("Entfernen"),
                           icon: const Icon(Icons.close),
                           onPressed: () async {
+                            await PlannedAbsenceSync.forget(p);
                             await PlannedAbsenceStore.remove(p.id);
                             await schedulePlannedAbsenceWakeups();
                           },
