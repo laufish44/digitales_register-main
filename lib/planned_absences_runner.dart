@@ -34,6 +34,7 @@ import 'package:dr/planned_absence_sync.dart';
 import 'package:dr/planned_absences.dart';
 import 'package:flutter/widgets.dart';
 import 'package:intl/intl.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 const _alarmId = 2411;
 
@@ -56,14 +57,14 @@ Future<void> announceEntered(List<PlannedAbsence> entered) async {
   }
 }
 
-/// Logs in with the stored credentials and sends what is due. For the
-/// background, where the app's own connection does not exist.
 /// For the background checks, logged in already: take over the plans made
-/// on other devices, put the next one on the alarm clock, send what is due.
-Future<void> syncAndRunPlannedAbsences(RegisterApi api) async {
+/// on other devices, send what is due, put the next one on the alarm clock.
+Future<void> syncAndRunPlannedAbsences(RegisterApi api,
+    {bool forceSync = false}) async {
   RegisterPost post =
       (path, args) => api.post(path, Map<String, dynamic>.from(args));
-  if (await PlannedAbsenceSync.isDue(every: const Duration(minutes: 10))) {
+  if (forceSync ||
+      await PlannedAbsenceSync.isDue(every: const Duration(minutes: 10))) {
     await PlannedAbsenceSync.run(post);
   }
   await runDuePlannedAbsences(api);
@@ -96,13 +97,52 @@ Future<List<PlannedAbsence>> runDuePlannedAbsences(
   }
 }
 
+const _watchKey = "planned_absences_watch";
+
+/// Whether planned absences are switched on in the app; remembered for the
+/// background, which has no settings of its own.
+Future<void> rememberPlannedAbsencesOn(bool on) async {
+  final prefs = await SharedPreferences.getInstance();
+  if (prefs.getBool(_watchKey) == on) return;
+  await prefs.setBool(_watchKey, on);
+  await schedulePlannedAbsenceWakeups();
+}
+
+Future<bool> plannedAbsencesWatched() async {
+  final prefs = await SharedPreferences.getInstance();
+  await prefs.reload();
+  return prefs.getBool(_watchKey) == true;
+}
+
+/// Android's regular check does not wake a sleeping phone, so a plan made on
+/// the laptop in the evening could stay unknown to the phone until long after
+/// the first lesson. With planned absences on, the phone therefore also
+/// wakes up before school (6:30 and 7:35) to look for new plans.
+Future<DateTime?> _nextMorningLook() async {
+  if (!await plannedAbsencesWatched()) return null;
+  final now = DateTime.now();
+  for (var d = 0; d < 8; d++) {
+    for (final (h, m) in const [(6, 30), (7, 35)]) {
+      final t = DateTime(now.year, now.month, now.day + d, h, m);
+      if (t.isAfter(now) && t.weekday != DateTime.sunday) return t;
+    }
+  }
+  return null;
+}
+
 /// Puts the next due moment on Android's alarm clock. Elsewhere the app's
 /// timer and the Windows service look by themselves.
 Future<void> schedulePlannedAbsenceWakeups() async {
   if (!Platform.isAndroid) return;
   try {
     await AndroidAlarmManager.initialize();
-    final next = await PlannedAbsenceStore.nextSendAt();
+    final due = await PlannedAbsenceStore.nextSendAt();
+    final look = await _nextMorningLook();
+    final next = due == null
+        ? look
+        : look == null || due.isBefore(look)
+            ? due
+            : look;
     if (next == null) {
       await AndroidAlarmManager.cancel(_alarmId);
       return;
@@ -143,13 +183,20 @@ Future<void> schedulePlannedAbsenceWakeups() async {
 Future<void> plannedAbsenceAlarm() async {
   WidgetsFlutterBinding.ensureInitialized();
   DartPluginRegistrant.ensureInitialized();
+  RegisterApi? api;
   try {
     await applyRememberedLanguage();
     await LocalNotificationService.init();
-    await runDuePlannedAbsences();
+    final credentials = await readStoredCredentials();
+    if (credentials == null) return;
+    api = RegisterApi(url: credentials.url);
+    if (!await api.login(credentials.user, credentials.pass)) return;
+    // New plans from the other devices first, then what is due.
+    await syncAndRunPlannedAbsences(api, forceSync: true);
   } catch (e, trace) {
     log("planned absence alarm failed", error: e, stackTrace: trace);
   } finally {
+    api?.close();
     // The next one, or a retry of a failed one.
     await schedulePlannedAbsenceWakeups();
   }
@@ -163,11 +210,13 @@ void startPlannedAbsenceTimer(
   Future<dynamic> Function(String path, Map<String, Object?> args) send, {
   void Function(List<PlannedAbsence> entered)? onEntered,
   bool Function()? ready,
+  bool Function()? switchedOn,
 }) {
   _timer?.cancel();
   Future<void> tick() async {
     if (ready != null && !ready()) return;
     try {
+      if (switchedOn != null) await rememberPlannedAbsencesOn(switchedOn());
       // Plans from the other devices, and this one's to them.
       if (await PlannedAbsenceSync.isDue()) {
         await PlannedAbsenceSync.run(send);

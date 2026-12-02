@@ -37,6 +37,7 @@ import 'package:dr/desktop.dart';
 import 'package:dr/diagnostics.dart';
 import 'package:dr/i18n.dart';
 import 'package:dr/middleware/middleware.dart';
+import 'package:dr/extras.dart' show ExtrasOfSettings, extraPlannedAbsences;
 import 'package:dr/planned_absences_runner.dart';
 import 'package:intl/date_symbol_data_local.dart';
 import 'package:dr/reducer/reducer.dart';
@@ -139,6 +140,8 @@ Future<void> main(List<String> args) async {
   startPlannedAbsenceTimer(
     (path, args) => sendApiRequest(path, args: args),
     ready: () => store.state.loginState.loggedIn && !store.state.noInternet,
+    switchedOn: () =>
+        store.state.settingsState.hasExtra(extraPlannedAbsences),
     onEntered: (_) => store.actions.absencesActions.load(),
   );
   unawaited(schedulePlannedAbsenceWakeups());

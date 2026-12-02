@@ -455,6 +455,9 @@ const en = <String, String>{
   "Eintragen": "Enter",
   "Eintragen fehlgeschlagen": "Entering failed",
   "Eintragen fehlgeschlagen ({0}×){1}": "Entering failed ({0}×){1}",
+  "Noch nicht eingetragen ({0}×){1} – nächster Versuch um {2}":
+      "Not entered yet ({0}×){1} – next try at {2}",
+  "Absenzen nicht lesbar": "Absences could not be read",
   "Einträge": "Entries",
   "Einträge und Stunden": "Entries and lessons",
   "Email-Adresse": "Email address",

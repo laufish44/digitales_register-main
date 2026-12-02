@@ -44,8 +44,19 @@ void main() {
     expect(encodePlanMarker(long).length, lessThanOrEqualTo(210));
   });
 
-  test("a recorded or announced absence counts as already entered", () {
-    final registered = {
+  Map<String, Object?> group(List<int> hours, String? reason,
+          [String date = "2026-12-04"]) =>
+      {
+        "date": date,
+        "reason": reason,
+        "justified": reason == null ? 0 : 1,
+        "group": [
+          for (final h in hours) {"id": h, "date": date, "hour": h}
+        ],
+      };
+
+  test("announced lessons are covered, the others are left", () {
+    final state = registerCoverage({
       "futureAbsences": [
         {
           "startDate": "2026-12-04",
@@ -55,9 +66,46 @@ void main() {
         }
       ],
       "absences": [],
-    };
-    expect(alreadyInRegister(registered, plan), isTrue);
-    expect(alreadyInRegister({"futureAbsences": [], "absences": []}, plan),
-        isFalse);
+    }, plan);
+    expect(state.covered, {3, 4});
+    expect(state.unjustified, isEmpty);
+  });
+
+  test("a lesson the teacher recorded is justified, not taken as done", () {
+    // 8:05, the plan is due: the teacher has just recorded the first lesson.
+    final recorded = group([1], null);
+    final state = registerCoverage({
+      "futureAbsences": [],
+      "absences": [
+        recorded,
+        group([5, 6], null, "2026-12-03"),
+      ],
+    }, plan);
+    expect(state.covered, isEmpty);
+    expect(state.unjustified, [recorded]);
+    expect(hoursOfGroup(recorded, plan), {1});
+    final sent = justifiedGroup(recorded, plan);
+    expect(sent["reason"], plan.reason);
+    expect(sent["reason_signature"], "Max Muster");
+    expect(sent["group"], recorded["group"]);
+  });
+
+  test("a recorded lesson with a reason is covered", () {
+    final state = registerCoverage({
+      "futureAbsences": [],
+      "absences": [
+        group([1, 2], "Krankheit")
+      ],
+    }, plan);
+    expect(state.covered, {1, 2});
+    expect(state.unjustified, isEmpty);
+  });
+
+  test("a failed try is repeated ten minutes later, until the day after", () {
+    final failed = plan.copyWith(
+        status: PlannedAbsenceStatus.failed,
+        attempts: 9,
+        lastAttempt: DateTime(2026, 12, 4, 8, 30));
+    expect(failed.nextTry, DateTime(2026, 12, 4, 8, 40));
   });
 }

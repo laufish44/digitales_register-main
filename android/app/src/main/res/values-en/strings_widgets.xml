@@ -2,7 +2,7 @@
 <!-- The widget picker in English (#35). Android picks it by the system language. -->
 <resources>
     <string name="widget_name_today">Today</string>
-    <string name="widget_desc_today">Today's tests, homework and lessons</string>
+    <string name="widget_desc_today">Today\'s tests, homework and lessons</string>
     <string name="widget_name_tomorrow">Tomorrow</string>
     <string name="widget_desc_tomorrow">What is coming up tomorrow, with the timetable</string>
     <string name="widget_name_upcoming">Coming up</string>
@@ -16,9 +16,9 @@
     <string name="widget_name_week">Week</string>
     <string name="widget_desc_week">Monday to Friday at a glance</string>
     <string name="widget_name_timetable_today">Timetable today</string>
-    <string name="widget_desc_timetable_today">Today's lessons with room and time</string>
+    <string name="widget_desc_timetable_today">Today\'s lessons with room and time</string>
     <string name="widget_name_timetable_tomorrow">Timetable tomorrow</string>
-    <string name="widget_desc_timetable_tomorrow">Tomorrow's lessons</string>
+    <string name="widget_desc_timetable_tomorrow">Tomorrow\'s lessons</string>
     <string name="widget_name_next_lesson">Next lesson</string>
     <string name="widget_desc_next_lesson">Which subject is on now or next</string>
     <string name="widget_name_grades_subjects">Grades by subject</string>

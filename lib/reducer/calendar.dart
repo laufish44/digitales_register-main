@@ -56,8 +56,28 @@ void _loaded(CalendarState state, Action<Map<String, dynamic>> action,
       );
     },
   );
+  _dropStaleDays(t.keys, builder);
   builder.days.addAll(t);
   _fillExtraSchoolDays(t.keys, builder);
+}
+
+/// The register's answer is the whole week: a day of a loaded week that is
+/// not in it does not exist (any more). Without this, weekend days kept from
+/// earlier versions stayed forever and every week showed a free Saturday.
+void _dropStaleDays(
+    Iterable<UtcDateTime> loaded, CalendarStateBuilder builder) {
+  if (loaded.isEmpty) return;
+  // Not toMonday: that one counts the weekend to the coming week.
+  UtcDateTime weekOf(UtcDateTime d) =>
+      _dayOnly(d).subtract(Duration(days: d.weekday - 1));
+  final keep = {for (final date in loaded) _dayOnly(date)};
+  final weeks = {for (final date in keep) weekOf(date)};
+  builder.days.removeWhere((key, day) {
+    final date = _dayOnly(day.date);
+    return weeks.contains(weekOf(date)) &&
+        !keep.contains(date) &&
+        extraSchoolDay(date) == null;
+  });
 }
 
 /// An extra school day (the Saturday 28 November 2026) the register has no

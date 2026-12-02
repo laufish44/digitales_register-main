@@ -24,10 +24,10 @@
 /// the first planned lesson has begun — by the app while it is open, or by
 /// the background check (Android's AlarmManager, the Windows service).
 ///
-/// The plans stay on this device on purpose: they are not part of the
-/// settings that travel through the register (settings_sync.dart). The
-/// background isolates have no store, so everything lives in
-/// shared_preferences as JSON.
+/// The plans are not part of the settings that travel through the register
+/// (settings_sync.dart); they have their own invisible reminders
+/// (planned_absence_sync.dart). The background isolates have no store, so
+/// everything lives in shared_preferences as JSON.
 ///
 /// The moment of sending is fixed when the absence is planned: the start of
 /// the first lesson, plus the chosen offset, plus a random delay of up to the
@@ -91,14 +91,22 @@ class PlannedAbsence {
   /// other devices (planned_absence_sync.dart); null until it is written.
   final int? remoteId;
 
-  bool get isDue =>
-      autoEnter &&
-      status != PlannedAbsenceStatus.entered &&
-      attempts < maxAttempts &&
-      !DateTime.now().isBefore(sendAt) &&
-      (lastAttempt == null ||
-          DateTime.now().difference(lastAttempt!) >=
-              const Duration(minutes: 5));
+  bool get isDue => isPending && !DateTime.now().isBefore(nextTry);
+
+  /// Not done yet: tried again and again until the day after the absence,
+  /// since teachers enter absences whenever they get round to it.
+  bool get isPending =>
+      autoEnter && status != PlannedAbsenceStatus.entered && !isOver;
+
+  /// [sendAt], or after a failed try [retryInterval] later.
+  DateTime get nextTry {
+    final last = lastAttempt;
+    if (last == null) return sendAt;
+    final again = last.add(retryInterval);
+    return again.isAfter(sendAt) ? again : sendAt;
+  }
+
+  static const retryInterval = Duration(minutes: 10);
 
   /// Whether the lesson [hour] of [day] is covered.
   bool covers(UtcDateTime day, int hour) =>
@@ -185,8 +193,6 @@ class PlannedAbsence {
       return null;
     }
   }
-
-  static const maxAttempts = 6;
 }
 
 /// When the announcement is sent, relative to the first planned lesson.
@@ -294,77 +300,113 @@ class PlannedAbsenceStore {
 
   /// The next moment something is due, for scheduling the next wake-up.
   static Future<DateTime?> nextSendAt() async {
-    final pending = (await load()).where((a) =>
-        a.autoEnter &&
-        a.status != PlannedAbsenceStatus.entered &&
-        a.attempts < PlannedAbsence.maxAttempts);
+    final pending = (await load()).where((a) => a.isPending);
     if (pending.isEmpty) return null;
-    return pending.map((a) => a.sendAt).reduce((a, b) => a.isBefore(b) ? a : b);
+    return pending.map((a) => a.nextTry).reduce((a, b) => a.isBefore(b) ? a : b);
   }
 
-  /// Sends every announcement that is due, through [post] (a logged in
+  /// Takes care of every plan that is due, through [post] (a logged in
   /// client: the app's wrapper or the background's RegisterApi).
   ///
-  /// Returns the absences that were entered now.
+  /// At the first lesson the teacher has often recorded the absence already,
+  /// and an announcement for a lesson that has begun may be refused. So, per
+  /// plan, with a fresh look at the register each time:
+  ///  * lessons announced already, or recorded with a reason, are done;
+  ///  * lessons recorded without a reason get the plan's reason and
+  ///    signature, as "Entschuldigen" does;
+  ///  * the lessons left are announced.
+  /// Whatever does not work is tried again ten minutes later, until the day
+  /// after the absence — absences recorded later are justified then.
+  ///
+  /// Returns the absences that are complete now.
   static Future<List<PlannedAbsence>> runDue(
     Future<dynamic> Function(String path, Map<String, Object?> args) post,
   ) async {
     final entered = <PlannedAbsence>[];
     final due = (await load()).where((a) => a.isDue).toList();
     if (due.isEmpty) return entered;
-    // Another device may have entered it already (the plans travel through
-    // the register, planned_absence_sync.dart): look before sending.
-    dynamic registered;
-    try {
-      registered = await post("api/student/dashboard/absences", const {});
-    } catch (_) {}
     for (final absence in due) {
-      if (alreadyInRegister(registered, absence)) {
-        final done = absence.copyWith(
-            status: PlannedAbsenceStatus.entered, clearRemote: true);
-        await _dropRemote(post, absence);
-        await replace(done);
-        log("planned absence ${absence.id}: already in the register");
-        continue;
-      }
-      dynamic response;
       String? error;
+      var complete = false;
       try {
-        response = await post(
-          futureAbsencePath,
-          futureAbsenceRequest(
-            startDate: absence.date,
-            endDate: absence.date,
-            startHour: absence.fromHour,
-            endHour: absence.toHour,
-            reason: absence.reason,
-            signature: absence.signature,
-          ),
-        );
+        // Another device may have done it already (the plans travel through
+        // the register, planned_absence_sync.dart): look first, every time.
+        final dynamic registered =
+            await post("api/student/dashboard/absences", const {});
+        if (registered is! Map) {
+          error = tr("Absenzen nicht lesbar");
+        } else {
+          final state = registerCoverage(registered, absence);
+          for (final group in state.unjustified) {
+            final dynamic r = await post(
+                "api/student/dashboard/absence_reason",
+                {"absenceGroup": justifiedGroup(group, absence)});
+            final problem = _problem(r);
+            if (problem == null) {
+              state.covered.addAll(hoursOfGroup(group, absence));
+              log("planned absence ${absence.id}: justified recorded lessons");
+            } else {
+              error = problem;
+            }
+          }
+          final left = [
+            for (var h = absence.fromHour; h <= absence.toHour; h++)
+              if (!state.covered.contains(h)) h
+          ];
+          if (left.isNotEmpty) {
+            final dynamic r = await post(
+              futureAbsencePath,
+              futureAbsenceRequest(
+                startDate: absence.date,
+                endDate: absence.date,
+                startHour: left.first,
+                endHour: left.last,
+                reason: absence.reason,
+                signature: absence.signature,
+              ),
+            );
+            final problem = _problem(r);
+            if (problem == null) {
+              left.clear();
+              log("planned absence ${absence.id}: announced");
+            } else {
+              error = problem;
+            }
+          }
+          complete = left.isEmpty && error == null;
+        }
       } catch (e) {
         error = e.toString();
       }
-      final map = response is Map ? response : null;
-      final serverError = map?["error"];
-      final ok = error == null &&
-          response != null &&
-          response != false &&
-          (serverError == null || serverError == false || serverError == "");
       final updated = absence.copyWith(
-        status: ok ? PlannedAbsenceStatus.entered : PlannedAbsenceStatus.failed,
+        status: complete
+            ? PlannedAbsenceStatus.entered
+            : PlannedAbsenceStatus.failed,
         attempts: absence.attempts + 1,
         lastAttempt: DateTime.now(),
-        lastError: ok
-            ? null
-            : (error ?? serverError?.toString() ?? tr("keine Antwort")),
+        lastError: complete ? null : error ?? tr("keine Antwort"),
       );
-      if (ok) await _dropRemote(post, absence);
-      await replace(ok ? updated.copyWith(clearRemote: true) : updated);
-      if (ok) entered.add(updated);
-      log("planned absence ${absence.id}: ${ok ? "entered" : "failed"}");
+      if (complete) await _dropRemote(post, absence);
+      await replace(complete ? updated.copyWith(clearRemote: true) : updated);
+      if (complete) entered.add(updated);
+      log("planned absence ${absence.id}: "
+          "${complete ? "complete" : "not yet: $error"}");
     }
     return entered;
   }
+}
+
+/// What went wrong according to the register's answer [response], or null.
+String? _problem(dynamic response) {
+  if (response == null || response == false) return tr("keine Antwort");
+  if (response is Map) {
+    final error = response["error"];
+    if (error != null && error != false && error != "") {
+      final message = response["message"];
+      return message is String && message.isNotEmpty ? message : "$error";
+    }
+  }
+  return null;
 }
 
 /// Entered: the invisible reminder has done its job, the other devices drop
@@ -380,38 +422,71 @@ Future<void> _dropRemote(
   } catch (_) {}
 }
 
-/// Whether the answer of `api/student/dashboard/absences` already has
-/// [absence]: an announcement covering one of its lessons, or a recorded
-/// absence in one of them.
-bool alreadyInRegister(dynamic registered, PlannedAbsence absence) {
-  if (registered is! Map) return false;
+/// What the answer of `api/student/dashboard/absences` already has of
+/// [absence]: [covered] are its lessons that are announced or recorded with
+/// a reason; [unjustified] the recorded groups touching it without one.
+({Set<int> covered, List<Map<dynamic, dynamic>> unjustified}) registerCoverage(
+    Map<dynamic, dynamic> registered, PlannedAbsence absence) {
+  final covered = <int>{};
+  final unjustified = <Map<dynamic, dynamic>>[];
   final day = absenceDate(absence.date);
-  bool overlaps(int? from, int? to) =>
-      from != null &&
-      to != null &&
-      from <= absence.toHour &&
-      to >= absence.fromHour;
+  String dateOf(Object? v) {
+    final s = "${v ?? ""}";
+    return s.length >= 10 ? s.substring(0, 10) : s;
+  }
+
   for (final dynamic f in registered["futureAbsences"] as List? ?? const []) {
     if (f is! Map) continue;
-    final start = "${f["startDate"]}".substring(0, 10);
-    final end = "${f["endDate"] ?? f["startDate"]}".substring(0, 10);
-    if (day.compareTo(start) < 0 || day.compareTo(end) > 0) continue;
-    final from = start == day ? int.tryParse("${f["startTime"]}") : 1;
-    final to = end == day ? int.tryParse("${f["endTime"]}") : 99;
-    if (overlaps(from, to)) return true;
+    final start = dateOf(f["startDate"]);
+    final end = dateOf(f["endDate"] ?? f["startDate"]);
+    if (start.isEmpty || day.compareTo(start) < 0 || day.compareTo(end) > 0) {
+      continue;
+    }
+    final from = start == day ? int.tryParse("${f["startTime"]}") ?? 1 : 1;
+    final to = end == day ? int.tryParse("${f["endTime"]}") ?? 99 : 99;
+    for (var h = absence.fromHour; h <= absence.toHour; h++) {
+      if (h >= from && h <= to) covered.add(h);
+    }
   }
   for (final dynamic g in registered["absences"] as List? ?? const []) {
     if (g is! Map) continue;
-    for (final dynamic a
-        in g["group"] as List? ?? g["absences"] as List? ?? const []) {
-      if (a is! Map) continue;
-      final date = "${a["date"]}";
-      final hour = int.tryParse("${a["hour"]}");
-      if (date.startsWith(day) && overlaps(hour, hour)) return true;
+    final hours = hoursOfGroup(g, absence);
+    if (hours.isEmpty) continue;
+    final reason = "${g["reason"] ?? ""}".trim();
+    if (reason.isNotEmpty) {
+      covered.addAll(hours);
+    } else {
+      unjustified.add(g);
     }
   }
-  return false;
+  return (covered: covered, unjustified: unjustified);
 }
+
+/// The lessons of [absence] that the recorded [group] contains.
+Set<int> hoursOfGroup(Map<dynamic, dynamic> group, PlannedAbsence absence) {
+  final day = absenceDate(absence.date);
+  return {
+    for (final dynamic a in group["group"] as List? ?? const [])
+      if (a is Map && "${a["date"]}".startsWith(day))
+        if (int.tryParse("${a["hour"]}") case final int h
+            when h >= absence.fromHour && h <= absence.toHour)
+          h
+  };
+}
+
+/// [group] handed back the way the register sent it, with the plan's reason
+/// and signature — what "Entschuldigen" in the app sends.
+Map<String, Object?> justifiedGroup(
+        Map<dynamic, dynamic> group, PlannedAbsence absence) =>
+    {
+      ...group.cast<String, Object?>(),
+      "reason": absence.reason,
+      "reason_signature": absence.signature,
+      "reason_timestamp": DateTime.now().toIso8601String(),
+      "selfdecl_id": 0,
+      "selfdecl_item": null,
+      "selfdecl_input": "",
+    };
 
 String newPlannedAbsenceId() =>
     "${DateTime.now().microsecondsSinceEpoch}-${Random().nextInt(1 << 20)}";

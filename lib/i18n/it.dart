@@ -470,6 +470,9 @@ const it = <String, String>{
   "Eintragen": "Inserisci",
   "Eintragen fehlgeschlagen": "Inserimento non riuscito",
   "Eintragen fehlgeschlagen ({0}×){1}": "Inserimento non riuscito ({0}×){1}",
+  "Noch nicht eingetragen ({0}×){1} – nächster Versuch um {2}":
+      "Non ancora inserita ({0}×){1} – prossimo tentativo alle {2}",
+  "Absenzen nicht lesbar": "Impossibile leggere le assenze",
   "Einträge": "Voci",
   "Einträge und Stunden": "Voci e ore",
   "Email-Adresse": "Indirizzo e-mail",

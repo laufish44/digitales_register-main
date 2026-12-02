@@ -218,11 +218,16 @@ class PlannedAbsenceTile extends StatelessWidget {
     final theme = Theme.of(context);
     final status = switch (absence.status) {
       PlannedAbsenceStatus.entered => tr("Im Register eingetragen"),
-      PlannedAbsenceStatus.failed => tr(
-            "Eintragen fehlgeschlagen ({0}×)" "{1}", [
-          absence.attempts,
-          absence.lastError == null ? "" : ": ${absence.lastError}"
-        ]),
+      PlannedAbsenceStatus.failed => absence.isPending
+          ? tr("Noch nicht eingetragen ({0}×){1} – nächster Versuch um {2}", [
+              absence.attempts,
+              absence.lastError == null ? "" : ": ${absence.lastError}",
+              DateFormat("HH:mm", dateLocale).format(absence.nextTry),
+            ])
+          : tr("Eintragen fehlgeschlagen ({0}×)" "{1}", [
+              absence.attempts,
+              absence.lastError == null ? "" : ": ${absence.lastError}"
+            ]),
       PlannedAbsenceStatus.planned => absence.autoEnter
           ? tr("Wird am {0} eingetragen", [
               DateFormat("E d.M. 'um' HH:mm", dateLocale).format(absence.sendAt)

@@ -110,7 +110,7 @@ Future<void> androidBackgroundCheck() async {
 
   RegisterApi? api;
   try {
-    if (!await NotificationStore.enabled) {
+    if (!await NotificationStore.enabled && !await plannedAbsencesWatched()) {
       log("background check: notifications are switched off");
       return;
     }
@@ -129,8 +129,14 @@ Future<void> androidBackgroundCheck() async {
       return;
     }
 
-    // A planned absence whose exact alarm was missed (#30).
+    // Planned absences (#30) even with notifications off: plans from the
+    // other devices, and one whose exact alarm was missed.
     await syncAndRunPlannedAbsences(api);
+
+    if (!await NotificationStore.enabled) {
+      log("background check: notifications are switched off");
+      return;
+    }
 
     final unread = await api.unreadNotifications();
     if (unread == null) {
