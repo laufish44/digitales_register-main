@@ -55,7 +55,9 @@ Future<void> _updateRegisterLanguage(
   try {
     final dynamic result = await wrapper.send(
       "api/profile/updateLanguage",
-      args: {"language": currentLanguage},
+      // The language just chosen: the app switches to it only on its next
+      // frame, so currentLanguage may still be the old one here.
+      args: {"language": resolveLanguage(languageSetting.value)},
     );
     if (result == null || (result is Map && result["error"] != null)) {
       showSnackBar(tr("Die Sprache im Register konnte nicht geändert werden."));

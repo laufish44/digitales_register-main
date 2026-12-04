@@ -284,6 +284,51 @@ class PlannedAbsenceStore {
     await _save(list);
   }
 
+  static const _ownerKey = "planned_absences_owner";
+
+  /// What belongs to one account and is put aside on a switch (#42): the
+  /// plans, and what planned_absence_sync.dart keeps for them.
+  static const _perAccount = [
+    _key,
+    "planned_absences_deleted_remote",
+    "planned_absences_last_sync",
+  ];
+
+  /// Makes [owner] ("user@school") the account the plans belong to. On a
+  /// switch the plans of the account before are put aside, and those of
+  /// [owner] come back — none yet: then the register's reminders bring them
+  /// in on the next sync. Returns true when the account changed.
+  static Future<bool> switchOwner(String owner) async {
+    final prefs = await _prefs;
+    final before = prefs.getString(_ownerKey);
+    if (before == owner) return false;
+    if (before == null) {
+      // The first time (before 10.1.0 nobody kept track): what is there
+      // belongs to the account logged in now.
+      await prefs.setString(_ownerKey, owner);
+      return false;
+    }
+    Future<void> move(String from, String to) async {
+      final value = prefs.get(from);
+      await prefs.remove(to);
+      if (value is String) await prefs.setString(to, value);
+      if (value is int) await prefs.setInt(to, value);
+      if (value is List) {
+        await prefs.setStringList(to, value.cast<String>());
+      }
+      await prefs.remove(from);
+    }
+
+    for (final key in _perAccount) {
+      await move(key, "$key@$before");
+      await move("$key@$owner", key);
+    }
+    await prefs.setString(_ownerKey, owner);
+    await load();
+    log("planned absences: switched from $before to $owner");
+    return true;
+  }
+
   static Future<PlannedAbsenceTiming> timing() async {
     final prefs = await _prefs;
     return PlannedAbsenceTiming(

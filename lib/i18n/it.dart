@@ -993,6 +993,15 @@ const it = <String, String>{
   "Std": "h",
   "Std. Luft": "ore di margine",
   "Stimme nicht zu": "Non sono d'accordo",
+  "Bestätigt mit „{0}“.": "Confermato come «{0}».",
+  "Bitte bestätige mit deinem Vor- und Nachnamen":
+      "Conferma con il tuo nome e cognome",
+  "Bitte gib deinen Vor- und Nachnamen ein":
+      "Inserisci il tuo nome e cognome",
+  "Diese Mitteilung kann nur von einem Erziehungsberechtigten bestätigt werden.":
+      "Solo un genitore o tutore può confermare questa comunicazione.",
+  "Diese Mitteilung muss unterschrieben werden:":
+      "Questa comunicazione deve essere firmata:",
   "Stimme zu": "Sono d'accordo",
   "Streuung": "Dispersione",
   "Strg+Enter speichert": "Ctrl+Invio salva",

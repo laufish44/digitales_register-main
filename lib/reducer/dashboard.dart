@@ -179,15 +179,15 @@ void _loaded(DashboardState state, Action<DaysLoadedPayload> action,
 
 Day _parseDay(Map data, bool deduplicate) {
   final ListBuilder<Homework> items = ListBuilder(
-    getList(data["items"])!
-        // The synced settings are stored as reminders; they are not entries.
-        // Nor are the planned absences travelling between devices.
-        .where((dynamic m) =>
-            !isSettingsSyncText(getString(getMap(m)?["subtitle"])) &&
-            !isPlanMarkerText(getString(getMap(m)?["subtitle"])))
-        .map<Homework>(
-          (dynamic m) => tryParse(getMap(m)!, _parseHomework),
-        ),
+    parseEach<Homework>(
+      getList(data["items"])!
+          // The synced settings are stored as reminders; they are not entries.
+          // Nor are the planned absences travelling between devices.
+          .where((dynamic m) =>
+              !isSettingsSyncText(getString(getMap(m)?["subtitle"])) &&
+              !isPlanMarkerText(getString(getMap(m)?["subtitle"]))),
+      (dynamic m) => tryParse(getMap(m)!, _parseHomework),
+    ),
   );
   if (deduplicate) {
     for (var i = 0; i < items.length; i++) {

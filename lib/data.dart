@@ -589,7 +589,9 @@ abstract class CalendarDay implements Built<CalendarDay, CalendarDayBuilder> {
   UtcDateTime get date;
   BuiltList<CalendarHour> get hours;
   int get fromHour => hours.firstOrNull?.fromHour ?? 0;
-  int get toHour => hours.lastOrNull?.toHour ?? 0;
+  // With parallel lessons (#43) the last one need not end last.
+  int get toHour =>
+      hours.fold(0, (end, h) => h.toHour > end ? h.toHour : end);
 
   UtcDateTime? get lastFetched;
 
@@ -791,7 +793,33 @@ abstract class Message implements Built<Message, MessageBuilder> {
   /// "Mit „Stimme zu“ beantwortet." and the like, as the register words it.
   String? get historyString;
 
-  bool get canReply => showReply == true && needsResponse == true;
+  /// `agree` ("Stimme zu" / "Stimme nicht zu") or `read` (only confirming),
+  /// as the register's `responseType` says.
+  String? get responseType;
+
+  /// The register's own "still to be signed" flag (`needsSignature`).
+  bool? get needsSignature;
+
+  /// Waiting for "Stimme zu" / "Stimme nicht zu".
+  bool get awaitsAgreement =>
+      showReply == true &&
+      (needsResponse ?? (responseRequired && response == null)) &&
+      !needsParentSignature;
+
+  /// Waiting for the user's name as a signature (#39) — with the agreement
+  /// buttons, or with "Bestätigen" alone, as on the website.
+  bool get awaitsSignature =>
+      showReply == true &&
+      signatureRequired &&
+      !needsParentSignature &&
+      (needsSignature ?? responseSignature == null);
+
+  /// The website's reply box is open for this message.
+  bool get canReply => awaitsAgreement || awaitsSignature;
+
+  /// Whether the answer is "Stimme zu" / "Stimme nicht zu"; otherwise there is
+  /// one "Bestätigen" button.
+  bool get asksForAgreement => responseType == "agree" || responseRequired;
 
   @BuiltValueField(serialize: false)
   bool get replying;

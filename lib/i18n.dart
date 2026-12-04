@@ -30,6 +30,7 @@
 /// lists the keys that are missing in them.
 library;
 
+import 'dart:io' show Platform;
 import 'dart:ui' show PlatformDispatcher;
 
 import 'package:dr/i18n/en.dart';
@@ -59,10 +60,45 @@ String get dateLocale => _language;
 Map<String, String> _table = const {};
 
 /// [setting] as stored ("system", "de", …) to the language in use.
-String resolveLanguage(String setting) {
+///
+/// "Wie das Gerät" (#41) takes the first supported language of the device's
+/// list, not only the first entry. When Flutter knows no language yet (on
+/// Windows the list can be empty at start, and is empty for good when the
+/// Windows language list is), the system's own locale name decides.
+String resolveLanguage(String setting, {List<String>? device}) {
   if (supportedLanguages.contains(setting)) return setting;
-  final device = PlatformDispatcher.instance.locale.languageCode;
-  return supportedLanguages.contains(device) ? device : "de";
+  final languages = device ??
+      [
+        for (final l in PlatformDispatcher.instance.locales) l.languageCode,
+        _platformLanguage(),
+      ];
+  for (final l in languages) {
+    final code = l.toLowerCase();
+    if (supportedLanguages.contains(code)) return code;
+  }
+  return "de";
+}
+
+/// "en" from "en-US" or "en_US.UTF-8"; empty when unknown.
+String _platformLanguage() {
+  try {
+    return Platform.localeName.split(RegExp("[-_.]")).first;
+  } catch (_) {
+    return "";
+  }
+}
+
+/// Follows the device when its language changes, or when Windows reports it
+/// only after the start, while "Wie das Gerät" is chosen.
+void followDeviceLanguage() => WidgetsBinding.instance
+    .addObserver(_DeviceLanguageObserver());
+
+class _DeviceLanguageObserver with WidgetsBindingObserver {
+  @override
+  void didChangeLocales(List<Locale>? locales) {
+    if (languageSetting.value != "system") return;
+    if (applyLanguage("system")) rebuildAllWidgets();
+  }
 }
 
 /// Switches the language for everything formatted from now on. Returns true

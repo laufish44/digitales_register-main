@@ -141,6 +141,31 @@ O tryParse<O, I>(
   }
 }
 
+/// Parses every entry of a list on its own: one entry the app cannot read is
+/// left out instead of taking the whole page with it (#43, as in the fork by
+/// Tobias Bucci). Only when every entry fails is the first error thrown, so a
+/// real change of the register's format still shows up.
+List<O> parseEach<O>(Iterable<dynamic> input, O Function(dynamic entry) parse) {
+  final result = <O>[];
+  Object? firstError;
+  StackTrace? firstTrace;
+  var count = 0;
+  for (final dynamic entry in input) {
+    count++;
+    try {
+      result.add(parse(entry));
+    } catch (e, trace) {
+      log("parseEach: skipped an entry: $e");
+      firstError ??= e;
+      firstTrace ??= trace;
+    }
+  }
+  if (count > 0 && result.isEmpty && firstError != null) {
+    Error.throwWithStackTrace(firstError, firstTrace!);
+  }
+  return result;
+}
+
 Never _unexpectedType<T>(dynamic value) {
   assert(T != dynamic);
   assert(value is! T);

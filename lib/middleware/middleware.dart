@@ -57,6 +57,8 @@ import 'package:dr/background/windows_autostart.dart';
 import 'package:dr/main.dart';
 import 'package:dr/extras.dart';
 import 'package:dr/i18n.dart';
+import 'package:dr/planned_absences_runner.dart'
+    show checkPlannedAbsencesNow, plannedAbsencesAfterLogin;
 import 'package:dr/notifications/daily_reminders.dart';
 import 'package:dr/notifications/notification_service.dart';
 import 'package:dr/notifications/notification_store.dart';
@@ -378,6 +380,10 @@ Future<void> _loggedIn(MiddlewareApi<AppState, AppStateBuilder, AppActions> api,
     await api.actions.savePassActions.save();
   }
   deletedData = false;
+  // Planned absences belong to the account (#42): on a switch, the ones of
+  // the account before are put aside before anything can send them.
+  await plannedAbsencesAfterLogin(
+      "${action.payload.username}@${wrapper.loginAddress}");
   final key = getStorageKey(action.payload.username, wrapper.loginAddress);
   if (!api.state.loginState.loggedIn && !action.payload.secondaryOnlineLogin) {
     log("loading state");
@@ -456,6 +462,8 @@ Future<void> _loggedIn(MiddlewareApi<AppState, AppStateBuilder, AppActions> api,
   if (!action.payload.offlineOnly) {
     unawaited(SettingsSync.instance.syncAfterLogin(api, wrapper));
   }
+  // The new account's plans from the register right away (#42).
+  if (!action.payload.offlineOnly) unawaited(checkPlannedAbsencesNow());
   // Not awaited: it takes a minute or so and nothing on screen waits for it.
   if (!action.payload.offlineOnly) unawaited(prefetchWholeCalendar(api));
 }

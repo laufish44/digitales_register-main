@@ -38,8 +38,9 @@ class MessagesPageContainer extends StatelessWidget {
           onCopyFile: actions.messagesActions.copyFile.call,
           onMarkAsRead: (m) => actions.messagesActions.markAsRead(m.id),
           onArchive: (m) => actions.messagesActions.archiveMessage(m.id),
-          onReply: (m, response) => actions.messagesActions
-              .reply(ReplyPayload(messageId: m.id, response: response)),
+          onReply: (m, response, signature) => actions.messagesActions.reply(
+              ReplyPayload(
+                  messageId: m.id, response: response, signature: signature)),
           onMessageSent: actions.messagesActions.load.call,
         );
       },

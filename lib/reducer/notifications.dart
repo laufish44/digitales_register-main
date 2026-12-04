@@ -67,7 +67,8 @@ List<Notification> mergeNotificationHistory(
 
 ListBuilder<Notification> _parseNotifications(List data) {
   return ListBuilder(
-    data.map<Notification>(
+    parseEach<Notification>(
+      data,
       (dynamic n) => tryParse(
         getMap(n),
         (dynamic n) => Notification(

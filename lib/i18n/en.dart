@@ -970,6 +970,15 @@ const en = <String, String>{
   "Std": "h",
   "Std. Luft": "lessons to spare",
   "Stimme nicht zu": "I do not agree",
+  "Bestätigt mit „{0}“.": "Confirmed as “{0}”.",
+  "Bitte bestätige mit deinem Vor- und Nachnamen":
+      "Please confirm with your first and last name",
+  "Bitte gib deinen Vor- und Nachnamen ein":
+      "Please enter your first and last name",
+  "Diese Mitteilung kann nur von einem Erziehungsberechtigten bestätigt werden.":
+      "Only a parent or guardian can confirm this message.",
+  "Diese Mitteilung muss unterschrieben werden:":
+      "This message has to be signed:",
   "Stimme zu": "I agree",
   "Streuung": "Spread",
   "Strg+Enter speichert": "Ctrl+Enter saves",

@@ -53,11 +53,17 @@ final messagesReducerBuilder = NestedReducerBuilder<AppState, AppStateBuilder,
     b.messages[index] = s.messages[index].rebuild((m) {
       m.replying = false;
       if (a.payload.accepted) {
+        final signature = a.payload.signature;
         m
           ..needsResponse = false
-          ..historyString = a.payload.response == "agree"
-              ? tr("Mit „Stimme zu“ beantwortet.")
-              : tr("Mit „Stimme nicht zu“ beantwortet.");
+          ..needsSignature = false
+          ..response = a.payload.response ?? m.response
+          ..responseSignature = signature ?? m.responseSignature
+          ..historyString = switch (a.payload.response) {
+            "agree" => tr("Mit „Stimme zu“ beantwortet."),
+            "not_agree" => tr("Mit „Stimme nicht zu“ beantwortet."),
+            _ => tr("Bestätigt mit „{0}“.", [signature ?? ""]),
+          };
       }
     });
   });
@@ -162,10 +168,10 @@ void _markedAsRead(MessagesState state, Action<MarkedAsReadPayload> action,
 }
 
 MessagesState _parseMessages(List json, MessagesState state) {
-  final messages = json
-      .map((dynamic m) =>
-          tryParse(getMap(m), (Map? m) => _parseMessage(m!, state)))
-      .toList();
+  final messages = parseEach<Message>(
+      json,
+      (dynamic m) =>
+          tryParse(getMap(m), (Map? m) => _parseMessage(m!, state)));
   return MessagesState(
     (b) => b
       ..messages = ListBuilder<Message>(messages)
@@ -191,6 +197,8 @@ Message _parseMessage(Map json, MessagesState state) {
     ..showReply = _flag(json["showReply"])
     ..needsResponse = _flag(json["needsResponse"])
     ..historyString = getString(json["historyString"])
+    ..responseType = getString(json["responseType"])
+    ..needsSignature = _flag(json["needsSignature"])
     // Older register versions send no labels: then the user's own messages
     // (toUserId 0) are the outgoing ones, everything else came in.
     ..outgoing =

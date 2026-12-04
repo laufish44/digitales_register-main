@@ -44,7 +44,8 @@ class MessagesPage extends StatelessWidget {
   final void Function(MessageAttachmentFile message) onCopyFile;
   final void Function(Message message) onMarkAsRead;
   final void Function(Message message) onArchive;
-  final void Function(Message message, String response) onReply;
+  final void Function(Message message, String? response, String? signature)
+      onReply;
   final VoidCallback onMessageSent;
 
   const MessagesPage({
@@ -224,7 +225,8 @@ class MessageWidget extends StatefulWidget {
   final void Function(MessageAttachmentFile message) onCopyFile;
   final void Function(Message message) onMarkAsRead;
   final void Function(Message message)? onArchive;
-  final void Function(Message message, String response)? onReply;
+  final void Function(Message message, String? response, String? signature)?
+      onReply;
   final bool noInternet;
   final bool expand;
 
@@ -253,10 +255,20 @@ class MessageWidget extends StatefulWidget {
 
 class _MessageWidgetState extends State<MessageWidget> {
   late final bool initiallyExpanded;
+  final _signature = TextEditingController();
+  var _signatureMissing = false;
+  final _expansion = ExpansionTileController();
+
   @override
   void initState() {
     initiallyExpanded = widget.expand;
     super.initState();
+  }
+
+  @override
+  void dispose() {
+    _signature.dispose();
+    super.dispose();
   }
 
   @override
@@ -265,19 +277,40 @@ class _MessageWidgetState extends State<MessageWidget> {
       widget.onMarkAsRead(widget.message);
     }
     final textTheme = Theme.of(context).textTheme;
+    // #40: on Android only the arrow opened a message. Subject, sender and
+    // date are one tap target of their own now, over the whole header.
+    void toggle() => _expansion.isExpanded
+        ? _expansion.collapse()
+        : _expansion.expand();
     return ExpansionTile(
+      controller: _expansion,
       initiallyExpanded: initiallyExpanded,
       onExpansionChanged: (expanded) {
         if (expanded && widget.message.isNew) {
           widget.onMarkAsRead(widget.message);
         }
       },
-      title: Row(
+      title: GestureDetector(
+        behavior: HitTestBehavior.opaque,
+        onTap: toggle,
+        child: Row(
         children: <Widget>[
           Expanded(
-            child: Text(
-              widget.message.subject,
-              style: textTheme.titleMedium,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  widget.message.subject,
+                  style: textTheme.titleMedium,
+                ),
+                Text(
+                  "${widget.message.fromName} · "
+                  "${DateFormat("d.M.yy", dateLocale).format(widget.message.timeSent)}",
+                  style: textTheme.bodySmall,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                ),
+              ],
             ),
           ),
           // Only the message's own state decides this. It used to also show
@@ -300,6 +333,7 @@ class _MessageWidgetState extends State<MessageWidget> {
               ),
             )
         ],
+        ),
       ),
       children: [
         Padding(
@@ -360,14 +394,18 @@ class _MessageWidgetState extends State<MessageWidget> {
                             const SizedBox(width: 6),
                             Expanded(
                               child: Text(
-                                widget.message.responseRequired &&
-                                        widget.message.response == null
+                                widget.message.needsParentSignature
                                     ? tr(
-                                        "Diese Mitteilung erwartet eine Antwort. "
-                                        "Bitte über die Website beantworten.")
-                                    : tr(
-                                        "Diese Mitteilung muss noch unterschrieben "
-                                        "werden. Bitte über die Website erledigen."),
+                                        "Diese Mitteilung kann nur von einem "
+                                        "Erziehungsberechtigten bestätigt werden.")
+                                    : widget.message.responseRequired &&
+                                            widget.message.response == null
+                                        ? tr(
+                                            "Diese Mitteilung erwartet eine Antwort. "
+                                            "Bitte über die Website beantworten.")
+                                        : tr(
+                                            "Diese Mitteilung muss noch unterschrieben "
+                                            "werden. Bitte über die Website erledigen."),
                                 style: Theme.of(context).textTheme.bodySmall,
                               ),
                             ),
@@ -408,32 +446,64 @@ class _MessageWidgetState extends State<MessageWidget> {
               if (widget.message.canReply && widget.onReply != null) ...[
                 const Divider(),
                 Text(
-                  tr("Diese Mitteilung erwartet eine Antwort:"),
+                  widget.message.awaitsSignature
+                      ? tr("Diese Mitteilung muss unterschrieben werden:")
+                      : tr("Diese Mitteilung erwartet eine Antwort:"),
                   style: Theme.of(context).textTheme.bodySmall,
                 ),
                 const SizedBox(height: 6),
+                // The website's signature box (#39): first and last name,
+                // at most 128 characters.
+                if (widget.message.awaitsSignature)
+                  Padding(
+                    padding: const EdgeInsets.only(bottom: 8),
+                    child: TextField(
+                      controller: _signature,
+                      maxLength: 128,
+                      textCapitalization: TextCapitalization.words,
+                      decoration: InputDecoration(
+                        labelText: tr("Vor- und Nachname"),
+                        helperText: tr(
+                            "Bitte bestätige mit deinem Vor- und Nachnamen"),
+                        errorText: _signatureMissing
+                            ? tr("Bitte gib deinen Vor- und Nachnamen ein")
+                            : null,
+                        border: const OutlineInputBorder(),
+                        isDense: true,
+                      ),
+                      onChanged: (_) {
+                        if (_signatureMissing) {
+                          setState(() => _signatureMissing = false);
+                        }
+                      },
+                    ),
+                  ),
                 Wrap(
                   spacing: 12,
                   runSpacing: 8,
                   children: [
-                    FilledButton.icon(
-                      style: FilledButton.styleFrom(
-                          backgroundColor: Colors.green.shade700),
-                      onPressed: widget.noInternet || widget.message.replying
-                          ? null
-                          : () => widget.onReply!(widget.message, "agree"),
-                      icon: const Icon(Icons.check),
-                      label: Text(tr("Stimme zu")),
-                    ),
-                    FilledButton.icon(
-                      style: FilledButton.styleFrom(
-                          backgroundColor: Theme.of(context).colorScheme.error),
-                      onPressed: widget.noInternet || widget.message.replying
-                          ? null
-                          : () => widget.onReply!(widget.message, "not_agree"),
-                      icon: const Icon(Icons.close),
-                      label: Text(tr("Stimme nicht zu")),
-                    ),
+                    if (widget.message.asksForAgreement) ...[
+                      FilledButton.icon(
+                        style: FilledButton.styleFrom(
+                            backgroundColor: Colors.green.shade700),
+                        onPressed: _busy ? null : () => _answer("agree"),
+                        icon: const Icon(Icons.check),
+                        label: Text(tr("Stimme zu")),
+                      ),
+                      FilledButton.icon(
+                        style: FilledButton.styleFrom(
+                            backgroundColor:
+                                Theme.of(context).colorScheme.error),
+                        onPressed: _busy ? null : () => _answer("not_agree"),
+                        icon: const Icon(Icons.close),
+                        label: Text(tr("Stimme nicht zu")),
+                      ),
+                    ] else
+                      FilledButton.icon(
+                        onPressed: _busy ? null : () => _answer(null),
+                        icon: const Icon(Icons.draw_outlined),
+                        label: Text(tr("Bestätigen")),
+                      ),
                   ],
                 ),
               ],
@@ -484,6 +554,22 @@ class _MessageWidgetState extends State<MessageWidget> {
         ),
       ],
     );
+  }
+
+  bool get _busy => widget.noInternet || widget.message.replying;
+
+  /// [response] is `agree`, `not_agree` or null for "Bestätigen"; the name
+  /// goes along where a signature is asked for.
+  void _answer(String? response) {
+    String? signature;
+    if (widget.message.awaitsSignature) {
+      signature = _signature.text.trim();
+      if (signature.isEmpty) {
+        setState(() => _signatureMissing = true);
+        return;
+      }
+    }
+    widget.onReply!(widget.message, response, signature);
   }
 
   Future<void> _compose(ComposeMode mode) async {

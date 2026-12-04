@@ -48,7 +48,7 @@ void _loaded(CalendarState state, Action<Map<String, dynamic>> action,
         tryParse<CalendarDayBuilder, dynamic>(
           e,
           (dynamic e) => _parseCalendarDay(
-            getMap(getMap(e)!.values.first.values.first)!,
+            calendarDayEntries(e),
             date,
             state.days[date],
           ),
@@ -161,22 +161,71 @@ void _selectedDay(CalendarState state, Action<CalendarSelection?> action,
   builder.selection = action.payload?.toBuilder();
 }
 
+/// Every entry of a day of `api/calendar/student` (#43, from the fork by
+/// Tobias Bucci).
+///
+/// The register nests a day as `group → column → hour → entry`. A plain day
+/// has one group with one column, but when lessons run in parallel the day is
+/// split into several groups and columns. Only the first one used to be read,
+/// so parallel lessons and everything after them could go missing.
+List<Map> calendarDayEntries(dynamic day) {
+  final entries = <Map>[];
+  void collect(dynamic node, int depth) {
+    if (node == null) return;
+    // An empty group or column arrives as an empty JSON array.
+    if (node is List) {
+      if (depth >= 3) return;
+      for (final dynamic value in node) {
+        collect(value, depth + 1);
+      }
+      return;
+    }
+    final map = getMap(node)!;
+    if (map.containsKey("isLesson") || depth == 3) {
+      entries.add(map);
+      return;
+    }
+    if (depth >= 3) return;
+    for (final dynamic value in map.values) {
+      collect(value, depth + 1);
+    }
+  }
+
+  collect(day, 0);
+  return entries;
+}
+
+/// The same lesson can be listed in more than one column.
+String _lessonIdentity(Map entry) {
+  final lesson = getMap(entry["lesson"]) ?? const <dynamic, dynamic>{};
+  final id = lesson["id"];
+  if (id != null) return "id:$id|${entry["hour"]}";
+  return "${entry["hour"]}|${lesson["toHour"]}|"
+      "${getMap(lesson["subject"])?["name"]}";
+}
+
 CalendarDayBuilder _parseCalendarDay(
-  Map day,
+  List<Map> entries,
   UtcDateTime date,
   CalendarDay? oldDay,
 ) {
+  final seen = <String>{};
   return CalendarDayBuilder()
     ..lastFetched = UtcDateTime.now()
     ..date = date
     ..hours = ListBuilder(
-      (day.values.toList()
-            ..removeWhere((dynamic e) => e == null || e["isLesson"] == 0)
-            ..sort(
-              (dynamic a, dynamic b) => getInt(a["hour"])!.compareTo(
-                getInt(b["hour"])!,
-              ),
-            ))
+      (entries.toList()
+            ..removeWhere((Map e) =>
+                e["isLesson"] == 0 ||
+                e["lesson"] == null ||
+                !seen.add(_lessonIdentity(e)))
+            ..sort((Map a, Map b) {
+              final byHour =
+                  (getInt(a["hour"]) ?? 0).compareTo(getInt(b["hour"]) ?? 0);
+              if (byHour != 0) return byHour;
+              return (getInt(getMap(a["lesson"])?["toHour"]) ?? 0)
+                  .compareTo(getInt(getMap(b["lesson"])?["toHour"]) ?? 0);
+            }))
           .map<CalendarHour>(
         (dynamic h) => tryParse(
           getMap(h)!,

@@ -218,6 +218,11 @@ class _HoursChunk extends StatelessWidget {
   }
 }
 
+/// The last hour a run of lessons covers; with parallel lessons (#43) that is
+/// not always the last lesson's.
+int _lastHour(List<CalendarHour> hours) =>
+    hours.fold(0, (end, h) => h.toHour > end ? h.toHour : end);
+
 class CalendarDayWidget extends StatelessWidget {
   final int max;
   final CalendarDay calendarDay;
@@ -261,7 +266,7 @@ class CalendarDayWidget extends StatelessWidget {
         chunks.add([hour]);
       } else {
         final last = chunks.last;
-        if (last.last.toHour + 1 < hour.fromHour) {
+        if (_lastHour(last) + 1 < hour.fromHour) {
           chunks.add([hour]);
         } else {
           last.add(hour);
@@ -353,12 +358,12 @@ class CalendarDayWidget extends StatelessWidget {
           for (var i = 0; i < chunks.length; i++) ...[
             Expanded(
               flex: chunks[i].first.fromHour -
-                  (i == 0 ? 0 : chunks[i - 1].last.toHour) -
+                  (i == 0 ? 0 : _lastHour(chunks[i - 1])) -
                   1,
               child: Container(),
             ),
             Expanded(
-              flex: chunks[i].last.toHour - chunks[i].first.fromHour + 1,
+              flex: _lastHour(chunks[i]) - chunks[i].first.fromHour + 1,
               child: _HoursChunk(
                 now: now,
                 lessonTimes: lessonTimes,

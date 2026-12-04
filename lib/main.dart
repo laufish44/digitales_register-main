@@ -119,6 +119,7 @@ Future<void> main(List<String> args) async {
   // The language (#35) before the first text is built; the stored settings
   // confirm or change it once they are loaded.
   await applyRememberedLanguage();
+  followDeviceLanguage();
   await initializeDateFormatting();
   // The school calendar and notices fetched last time, in place before the
   // state is loaded (see remote_config.dart).

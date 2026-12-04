@@ -58,12 +58,18 @@ abstract class MessagesActions extends ReduxActions {
 class ReplyPayload {
   const ReplyPayload({
     required this.messageId,
-    required this.response,
+    this.response,
+    this.signature,
     this.accepted = false,
   });
 
   final int messageId;
-  final String response;
+
+  /// `agree` or `not_agree`; null for a message that is only confirmed.
+  final String? response;
+
+  /// First and last name, for a message that has to be signed (#39).
+  final String? signature;
 
   /// Set on [MessagesActions.replyDone]: the register took the answer.
   final bool accepted;

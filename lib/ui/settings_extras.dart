@@ -60,8 +60,11 @@ class LanguageSettings extends StatelessWidget {
                     value: entry.key,
                     // Each language in its own name, so it can be found
                     // whatever the app speaks right now.
-                    child: Text(
-                        entry.key == "system" ? tr(entry.value) : entry.value),
+                    // "Wie das Gerät (English)": which one that is (#41).
+                    child: Text(entry.key == "system"
+                        ? "${tr(entry.value)} "
+                            "(${appLanguageNames[resolveLanguage("system")]})"
+                        : entry.value),
                   ),
               ],
               onChanged: (value) {

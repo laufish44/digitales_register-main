@@ -105,9 +105,7 @@ class QuillDeltaViewer extends StatelessWidget {
 
     final text = op.stringData;
 
-    return TextSpan(
-      text: text,
-      style: TextStyle(
+    final style = TextStyle(
         fontWeight: bold ? FontWeight.bold : null,
         fontStyle: italics ? FontStyle.italic : null,
         decoration: TextDecoration.combine(
@@ -117,16 +115,58 @@ class QuillDeltaViewer extends StatelessWidget {
           ],
         ),
         color: isLink ? Theme.of(context).colorScheme.secondary : null,
-      ),
-      recognizer: isLink
-          ? (TapGestureRecognizer()
-            ..onTap = () {
-              launchUrl(Uri.parse(link!));
-            })
-          : null,
+      );
+    if (isLink) {
+      return TextSpan(
+        text: text,
+        style: style,
+        mouseCursor: SystemMouseCursors.click,
+        recognizer: TapGestureRecognizer()..onTap = () => _open(link!),
+      );
+    }
+    // Teachers often paste an address as plain text; it opens as well.
+    final matches = webAddress.allMatches(text).toList();
+    if (matches.isEmpty) return TextSpan(text: text, style: style);
+    final linkStyle = style.copyWith(
+      color: Theme.of(context).colorScheme.secondary,
+      decoration: TextDecoration.underline,
     );
+    final children = <InlineSpan>[];
+    var at = 0;
+    for (final match in matches) {
+      if (match.start > at) {
+        children.add(TextSpan(text: text.substring(at, match.start)));
+      }
+      final address = match.group(0)!;
+      children.add(TextSpan(
+        text: address,
+        style: linkStyle,
+        mouseCursor: SystemMouseCursors.click,
+        recognizer: TapGestureRecognizer()..onTap = () => _open(address),
+      ));
+      at = match.end;
+    }
+    if (at < text.length) children.add(TextSpan(text: text.substring(at)));
+    return TextSpan(style: style, children: children);
+  }
+
+  static void _open(String address) {
+    final url = address.toLowerCase().startsWith("www.")
+        ? "https://$address"
+        : address;
+    final uri = Uri.tryParse(url);
+    if (uri == null) return;
+    launchUrl(uri, mode: LaunchMode.externalApplication);
   }
 }
+
+/// A web address in plain text: it stops at whitespace and leaves trailing
+/// punctuation out ("…, siehe www.x.it." links www.x.it).
+final webAddress = RegExp(
+  r"(?:https?://|www\.)[^\s<>]*[^\s<>.,;:!?)\]'"
+  '"]',
+  caseSensitive: false,
+);
 
 extension DataHelper on Operation {
   String get stringData => data as String;

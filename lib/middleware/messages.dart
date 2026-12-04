@@ -28,7 +28,9 @@ final _messagesMiddleware =
       ..add(MessagesActionsNames.archiveMessage, _archiveMessage)
       ..add(MessagesActionsNames.reply, _replyMessage);
 
-/// `api/message/reply`, the website's "Stimme zu" / "Stimme nicht zu".
+/// `api/message/reply`, the website's "Stimme zu" / "Stimme nicht zu" and
+/// "Bestätigen", with the name as signature where one is asked for (#39):
+/// `{messageId, response: {signature, response}}`, as the website sends it.
 Future<void> _replyMessage(
     MiddlewareApi<AppState, AppStateBuilder, AppActions> api,
     ActionHandler next,
@@ -38,7 +40,9 @@ Future<void> _replyMessage(
   if (api.state.noInternet ||
       matches.isEmpty ||
       !matches.first.canReply ||
-      matches.first.replying) {
+      matches.first.replying ||
+      (matches.first.awaitsSignature &&
+          (action.payload.signature?.trim().isEmpty ?? true))) {
     return;
   }
   await next(action);
@@ -46,7 +50,12 @@ Future<void> _replyMessage(
     "api/message/reply",
     args: {
       "messageId": action.payload.messageId,
-      "response": {"response": action.payload.response},
+      "response": {
+        if (action.payload.signature != null)
+          "signature": action.payload.signature,
+        if (action.payload.response != null)
+          "response": action.payload.response,
+      },
     },
   );
   final map = getMap(response);
@@ -59,6 +68,7 @@ Future<void> _replyMessage(
   await api.actions.messagesActions.replyDone(ReplyPayload(
     messageId: action.payload.messageId,
     response: action.payload.response,
+    signature: action.payload.signature,
     accepted: accepted,
   ));
   if (!accepted) {

@@ -203,6 +203,28 @@ Future<void> plannedAbsenceAlarm() async {
 }
 
 Timer? _timer;
+Future<void> Function()? _tick;
+
+/// After a login (#42): the plans of that account, synced and checked now
+/// rather than within the minute. A switch to another account puts the
+/// plans of the one before aside.
+Future<void> plannedAbsencesAfterLogin(String owner) async {
+  try {
+    if (await PlannedAbsenceStore.switchOwner(owner)) {
+      PlannedAbsenceSync.dirty = true;
+    }
+    // A plan the old account had due must not be sent by the new one: the
+    // alarm is put on the new list.
+    await schedulePlannedAbsenceWakeups();
+  } catch (e, trace) {
+    log("planned absences after login failed", error: e, stackTrace: trace);
+  }
+}
+
+/// Syncs and sends what is due now instead of within the minute.
+Future<void> checkPlannedAbsencesNow() async => _tick?.call();
+
+var _ticking = false;
 
 /// While the app is open: look every minute, through the app's own
 /// connection [send].
@@ -215,6 +237,9 @@ void startPlannedAbsenceTimer(
   _timer?.cancel();
   Future<void> tick() async {
     if (ready != null && !ready()) return;
+    // One at a time: a tick right after a login meets the regular one.
+    if (_ticking) return;
+    _ticking = true;
     try {
       if (switchedOn != null) await rememberPlannedAbsencesOn(switchedOn());
       // Plans from the other devices, and this one's to them.
@@ -232,9 +257,12 @@ void startPlannedAbsenceTimer(
       await schedulePlannedAbsenceWakeups();
     } catch (e, trace) {
       log("planned absence tick failed", error: e, stackTrace: trace);
+    } finally {
+      _ticking = false;
     }
   }
 
+  _tick = tick;
   unawaited(tick());
   _timer = Timer.periodic(const Duration(minutes: 1), (_) => tick());
 }
